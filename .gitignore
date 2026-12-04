@@ -1,0 +1,22 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next/
+/out/
+/build
+
+# prisma client (sinh bang `prisma generate`)
+/prisma/generated/
+
+# env: chi giu file mau
+.env
+.env*.local
+!.env.example
+
+# misc
+*.tsbuildinfo
+next-env.d.ts
+*.log
+.DS_Store
+Thumbs.db

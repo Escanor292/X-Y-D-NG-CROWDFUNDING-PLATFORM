@@ -1,0 +1,204 @@
+{
+  "exampleCampaigns": [
+    {
+      "id": "1",
+      "title": "English-learning app for children",
+      "mainCategory": "Giáo dục",
+      "starterTags": ["mobile-app", "khoa-hoc", "edtech", "tre-em", "online"],
+      "description": "An interactive AI English-learning app for children ages 6–12"
+    },
+    {
+      "id": "2",
+      "title": "Indie RPG Game - Fantasy World",
+      "mainCategory": "Giải trí",
+      "starterTags": ["video-game", "indie", "unity", "prototype", "gamers"],
+      "description": "An open-world role-playing game with pixel-art graphics"
+    },
+    {
+      "id": "3",
+      "title": "Webtoon: Journey of the Light",
+      "mainCategory": "Nghệ thuật",
+      "starterTags": ["webtoon", "digital", "storytelling", "series", "indie"],
+      "description": "A fantasy comic about an adventure in search of the light"
+    },
+    {
+      "id": "4",
+      "title": "Smart IoT irrigation system",
+      "mainCategory": "Nông nghiệp",
+      "starterTags": ["agritech", "iot", "sensor", "prototype", "nong-dan"],
+      "description": "An automatic irrigation solution based on soil-moisture sensors"
+    },
+    {
+      "id": "5",
+      "title": "Health monitor for older adults",
+      "mainCategory": "Y tế",
+      "starterTags": ["thiet-bi", "wearable", "healthtech", "iot", "nguoi-cao-tuoi"],
+      "description": "A smart wristband that tracks heart rate and blood pressure"
+    },
+    {
+      "id": "6",
+      "title": "Central Vietnam flood relief fund",
+      "mainCategory": "Khẩn cấp & Từ thiện",
+      "starterTags": ["donation", "urgent", "nan-nhan-thien-tai", "regional", "short-term"],
+      "description": "Emergency support for people in flooded areas"
+    },
+    {
+      "id": "7",
+      "title": "Clean farm-produce marketplace",
+      "mainCategory": "Nông nghiệp",
+      "starterTags": ["marketplace", "nong-san", "web-app", "nong-dan", "local"],
+      "description": "A platform connecting farmers and consumers"
+    },
+    {
+      "id": "8",
+      "title": "Products recycled from ocean plastic",
+      "mainCategory": "Môi trường",
+      "starterTags": ["san-pham-vat-ly", "cleantech", "bao-ton", "handmade", "social-impact"],
+      "description": "Bags and accessories made from recycled plastic"
+    },
+    {
+      "id": "9",
+      "title": "Soft-skills workshop for young people",
+      "mainCategory": "Cộng đồng",
+      "starterTags": ["workshop", "chuong-trinh", "community-driven", "sinh-vien", "local"],
+      "description": "A training program in communication and teamwork"
+    },
+    {
+      "id": "10",
+      "title": "Local Coffee Brand - Vietnamese Coffee",
+      "mainCategory": "Kinh doanh",
+      "starterTags": ["thuc-pham", "startup", "handmade", "local", "pre-sale"],
+      "description": "A hand-roasted coffee brand from Đà Lạt"
+    },
+    {
+      "id": "11",
+      "title": "AI chatbot for businesses",
+      "mainCategory": "Công nghệ",
+      "starterTags": ["ai", "saas", "b2b-solution", "mvp", "cloud"],
+      "description": "An AI chatbot that automates customer support"
+    },
+    {
+      "id": "12",
+      "title": "Indie music album - Rainy Days",
+      "mainCategory": "Nghệ thuật",
+      "starterTags": ["album", "am-nhac", "indie", "digital", "streaming"],
+      "description": "A 10-track album about love and longing"
+    },
+    {
+      "id": "13",
+      "title": "Vietnam strategy board game",
+      "mainCategory": "Giải trí",
+      "starterTags": ["board-game", "indie", "physical", "pre-order", "limited-edition"],
+      "description": "A tabletop game about Vietnamese history with a strategy mechanic"
+    },
+    {
+      "id": "14",
+      "title": "Coding platform for children",
+      "mainCategory": "Giáo dục",
+      "starterTags": ["platform", "khoa-hoc", "edtech", "tre-em", "online"],
+      "description": "A platform that teaches programming through games and interactive activities"
+    },
+    {
+      "id": "15",
+      "title": "Farm-monitoring drone",
+      "mainCategory": "Nông nghiệp",
+      "starterTags": ["drone", "agritech", "hardware", "prototype", "nong-dan"],
+      "description": "An autonomous drone that monitors crop health"
+    }
+  ],
+  "apiShapes": {
+    "getCampaigns": {
+      "endpoint": "GET /api/campaigns",
+      "queryParams": {
+        "mainCategory": "string (optional)",
+        "starterTags": "string[] (optional)",
+        "page": "number",
+        "limit": "number"
+      },
+      "response": {
+        "campaigns": [
+          {
+            "id": "string",
+            "title": "string",
+            "slug": "string",
+            "mainCategory": "string",
+            "starterTags": ["string"],
+            "description": "string",
+            "goalAmount": "number",
+            "currentAmount": "number",
+            "createdAt": "string (ISO date)"
+          }
+        ],
+        "pagination": {
+          "total": "number",
+          "page": "number",
+          "limit": "number",
+          "totalPages": "number"
+        }
+      }
+    },
+    "createCampaign": {
+      "endpoint": "POST /api/campaigns",
+      "body": {
+        "title": "string (required)",
+        "description": "string (required)",
+        "mainCategory": "string (required)",
+        "starterTags": ["string (max 5)"],
+        "goalAmount": "number (required)",
+        "endDate": "string (ISO date, required)"
+      },
+      "response": {
+        "success": "boolean",
+        "campaign": {
+          "id": "string",
+          "slug": "string",
+          "mainCategory": "string",
+          "starterTags": ["string"]
+        }
+      }
+    },
+    "getTaxonomy": {
+      "endpoint": "GET /api/taxonomy",
+      "response": {
+        "mainCategories": ["string"],
+        "tagGroups": ["string"],
+        "totalTags": "number"
+      }
+    },
+    "getTaxonomyByCategory": {
+      "endpoint": "GET /api/taxonomy/:category",
+      "response": {
+        "category": "string",
+        "allowedTagGroups": ["string"],
+        "recommendedStarterTags": ["string"],
+        "tagGroups": {
+          "groupName": [
+            {
+              "id": "string",
+              "label": "string",
+              "group": "string",
+              "description": "string"
+            }
+          ]
+        }
+      }
+    },
+    "searchTags": {
+      "endpoint": "GET /api/taxonomy/search",
+      "queryParams": {
+        "q": "string (required)",
+        "category": "string (optional)"
+      },
+      "response": {
+        "tags": [
+          {
+            "id": "string",
+            "label": "string",
+            "group": "string",
+            "description": "string"
+          }
+        ]
+      }
+    }
+  }
+}

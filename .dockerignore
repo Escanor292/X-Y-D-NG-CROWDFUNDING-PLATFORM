@@ -1,0 +1,54 @@
+# Dependencies & build artifacts
+node_modules
+.next
+.swc
+out
+build
+coverage
+test-results
+playwright-report
+playwright/.cache
+tsconfig.tsbuildinfo
+next-env.d.ts
+
+# Env & secrets (VPS uses its own .env)
+.env
+.env.*
+!.env.example
+
+# Git & IDE
+.git
+.gitignore
+.vscode
+.idea
+
+# Logs & temp files
+*.log
+*.tmp
+.temp
+temp
+.tmp-*
+.chk
+.chk3
+.freebuff
+.trash-tmp
+.cloud-attachments
+sweep3.tmp.txt
+dbml-error.log
+
+# Non-runtime thesis, docs, tests, and tooling folders
+BAO_CAO_TOT_NGHIEP
+NOP_BAI_TOT_NGHIEP
+MAU_TRUONG
+SKILLS_TOOLKIT
+qa-suite
+__tests__
+e2e
+docs
+.agents
+.vercel
+ui-check-shots
+deploy-vps
+*.pptx
+*.png
+!public/**/*.png

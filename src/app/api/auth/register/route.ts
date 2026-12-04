@@ -1,0 +1,130 @@
+import { NextRequest, NextResponse } from "next/server";
+import { prisma } from "@/lib/prisma";
+import bcrypt from "bcryptjs";
+import { checkBlacklist } from "@/lib/blacklist";
+import { redisRateLimit } from "@/lib/redis";
+
+const RATE_LIMIT = { limit: 5, windowSeconds: 600 };
+
+export async function POST(req: NextRequest) {
+  try {
+    const ip =
+      req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+      req.headers.get("x-real-ip")?.trim() ||
+      "unknown";
+    const limited = await redisRateLimit(
+      `rate_limit:register:${ip}`,
+      RATE_LIMIT.limit,
+      RATE_LIMIT.windowSeconds
+    );
+    if (limited === "limited") {
+      return NextResponse.json(
+        { error: "Too many sign-up attempts. Please try again in a few minutes." },
+        { status: 429 }
+      );
+    }
+
+    const body = await req.json();
+    const { name, email, password, confirmPassword, isOrganization, acceptTerms } = body;
+
+    if (!name || typeof name !== "string" || name.trim().length === 0) {
+      return NextResponse.json(
+        { error: "Please enter a valid full name" },
+        { status: 400 }
+      );
+    }
+
+    if (!email || typeof email !== "string" || !email.includes("@")) {
+      return NextResponse.json(
+        { error: "Please enter a valid email address" },
+        { status: 400 }
+      );
+    }
+
+    if (!password || typeof password !== "string" || password.length < 6) {
+      return NextResponse.json(
+        { error: "Password must be at least 6 characters" },
+        { status: 400 }
+      );
+    }
+
+    if (confirmPassword && password !== confirmPassword) {
+      return NextResponse.json(
+        { error: "Confirmation password does not match" },
+        { status: 400 }
+      );
+    }
+
+    if (acceptTerms !== true) {
+      return NextResponse.json(
+        { error: "Agree to the Terms of Use and Privacy Policy to create an account." },
+        { status: 400 }
+      );
+    }
+
+    const normalizedEmail = email.toLowerCase().trim();
+
+    const blacklistResult = await checkBlacklist({
+      email: normalizedEmail,
+      ip: ip || undefined,
+    });
+
+    if (blacklistResult.blocked) {
+      return NextResponse.json(
+        { error: "This account or linked address is restricted from signing up." },
+        { status: 403 }
+      );
+    }
+
+    const existingUser = await prisma.users.findUnique({
+      where: { email: normalizedEmail },
+    });
+
+    if (existingUser) {
+      return NextResponse.json(
+        { error: "This email is already in use. Please log in or use another email." },
+        { status: 400 }
+      );
+    }
+
+    const salt = await bcrypt.genSalt(10);
+    const hashedPassword = await bcrypt.hash(password, salt);
+
+    const user = await prisma.users.create({
+      data: {
+        id: crypto.randomUUID(),
+        name: name.trim(),
+        displayName: name.trim(),
+        email: normalizedEmail,
+        password: hashedPassword,
+        role: isOrganization ? "CREATOR" : "BACKER",
+        isOrganization: Boolean(isOrganization),
+        status: "NORMAL",
+        updatedAt: new Date(),
+      },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        role: true,
+        isOrganization: true,
+        createdAt: true,
+      },
+    });
+
+    return NextResponse.json(
+      {
+        success: true,
+        message: "Account created",
+        user,
+      },
+      { status: 201 }
+    );
+  } catch (error: any) {
+    console.error("[POST /api/auth/register] Error:", error);
+    return NextResponse.json(
+      { error: "Something went wrong while creating the account. Please try again later." },
+      { status: 500 }
+    );
+  }
+}

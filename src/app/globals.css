@@ -1,0 +1,1031 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   GIAO DIỆN CẢI TIẾN 1.0  —  UI_IMPROVED_V1
+   ------------------------------------------------------------
+   Mốc phân định phiên bản: <html data-ui-version="1.0">
+   - Giao diện CẢI TIẾN (1.0): có tầng token bo góc / khung trang /
+     thang chữ fluid, tối ưu chung cho web + điện thoại.
+     Bo góc chỉnh được tại Admin → Design System → tab "Bo góc";
+     giá trị lưu trong platform_settings (radius_active) và inject qua
+     <style id="radius-vars"> trong layout.tsx.
+   - Giao diện CŨ (không có data-ui-version): giữ nguyên như trước.
+   Khi gặp lỗi hiển thị, xem data-ui-version trên thẻ <html> để biết
+   đang chạy bản giao diện nào mà sửa đúng chỗ.
+   Toàn bộ token của bản 1.0 nằm trong khối :root ngay bên dưới và
+   được scope theo [data-ui-version="1.0"] để không ảnh hưởng bản cũ.
+   ============================================================ */
+
+/* ============================================================
+   DESIGN TOKENS — kích thước dùng chung cho Web & Mobile
+   1 nguồn chân lý: bo góc, khoảng đệm trang, thang chữ fluid.
+   Đổi --radius hoặc --page-gutter là toàn bộ site đổi theo.
+   ============================================================ */
+@layer base {
+  :root,
+  [data-ui-version="1.0"] {
+    /* Phiên bản giao diện đang chạy (đọc được từ CSS/JS) */
+    --ui-version: "1.0";
+
+    /* --- Bo góc: MỘT thang 8 bậc suy ra từ mốc --radius-base ---
+       Đây là giá trị mặc định (mốc 8px) = đúng bộ bo góc nền tảng đang dùng.
+       Admin chỉnh tại Design System → Bo góc; layout.tsx inject đè khối này. */
+    --radius-base: 8px;
+    --radius-xs: 4px;
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-2xl: 24px;
+    --radius-3xl: 32px;
+    --radius-4xl: 40px;
+    --radius-5xl: 48px;
+    --radius-pill: 999px;
+
+    /* Bán kính theo vai trò: control (nút/input) · card · panel (modal) */
+    --radius-control: var(--radius-lg);
+    --radius-card: var(--radius-xl);
+    --radius-panel: var(--radius-2xl);
+
+    /* Nested radius: R_trong = max(0, R_ngoài - padding) */
+    --card-padding: 0.75rem;
+    --radius-card-inner: max(0px, calc(var(--radius-card) - var(--card-padding)));
+
+    /* --- Khung trang: mobile 100% - tablet - desktop --- */
+    --page-max: 80rem; /* 1280px */
+    --page-max-wide: 90rem; /* 1440px */
+    --page-gutter: clamp(1rem, 0.55rem + 2vw, 2.5rem);
+    --page-gutter-sm: clamp(0.875rem, 0.7rem + 1vw, 1.5rem);
+
+    /* --- Thang chữ fluid: không phóng to/thu nhỏ giật cục --- */
+    --fs-fluid-xs: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+    --fs-fluid-sm: clamp(0.875rem, 0.84rem + 0.18vw, 0.95rem);
+    --fs-fluid-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+    --fs-fluid-lg: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+    --fs-fluid-xl: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+    --fs-fluid-2xl: clamp(1.5rem, 1.3rem + 0.9vw, 1.875rem);
+    --fs-fluid-3xl: clamp(1.75rem, 1.45rem + 1.4vw, 2.35rem);
+    --fs-fluid-4xl: clamp(2rem, 1.6rem + 2vw, 3rem);
+    --fs-fluid-5xl: clamp(2.35rem, 1.75rem + 3vw, 3.75rem);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    /* Chừa chỗ cho navbar sticky khi nhảy tới anchor */
+    scroll-padding-top: 5.5rem;
+    /* Chặn cuộn ngang do phần tử trang trí tràn mép */
+    overflow-x: clip;
+  }
+
+  body {
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  /* Tiêu đề xuống dòng cân đối, không mồ côi 1 chữ trên mobile */
+  :where(h1, h2, h3, h4) {
+    text-wrap: balance;
+  }
+
+  /* iOS Safari tự zoom khi focus input < 16px — chỉ vá trên iOS */
+  @supports (-webkit-touch-callout: none) {
+    @media (max-width: 767px) {
+
+      input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+      select,
+      textarea {
+        font-size: max(16px, 1rem);
+      }
+    }
+  }
+}
+
+@layer utilities {
+
+  /* Khung trang thống nhất cho mọi page */
+  .page-container {
+    width: 100%;
+    max-width: var(--page-max);
+    margin-inline: auto;
+    padding-inline: var(--page-gutter);
+  }
+
+  .page-container-wide {
+    width: 100%;
+    max-width: var(--page-max-wide);
+    margin-inline: auto;
+    padding-inline: var(--page-gutter);
+  }
+
+  .page-gutter-x {
+    padding-inline: var(--page-gutter);
+  }
+
+  /* Dải thẻ lướt ngang trên điện thoại (< 640px).
+     Từ 640px trở lên section tự quay về lưới như cũ, nên không đổi giao diện web.
+     Chỉnh độ rộng thẻ bằng --rail-item (mặc định 84%). */
+  @media (max-width: 639px) {
+    .card-rail {
+      display: flex;
+      gap: 0.75rem;
+      /* tràn ra sát 2 mép màn hình rồi thụt vào đúng gutter */
+      margin-inline: calc(var(--page-gutter) * -1);
+      padding-inline: var(--page-gutter);
+      padding-top: 0.25rem;
+      padding-bottom: 0.75rem;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--page-gutter);
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .card-rail::-webkit-scrollbar {
+      display: none;
+    }
+
+    .card-rail > * {
+      flex: 0 0 var(--rail-item, 84%);
+      max-width: var(--rail-item-max, 26rem);
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+  }
+
+  /* Vùng chạm tối thiểu 44px (iOS HIG) — chỉ áp trên thiết bị cảm ứng */
+  @media (pointer: coarse) {
+    .tap-target {
+      min-height: 2.75rem;
+      min-width: 2.75rem;
+    }
+  }
+
+  /* Safe area cho máy có tai thỏ / thanh cử chỉ */
+  .safe-top {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .safe-x {
+    padding-left: env(safe-area-inset-left, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+  }
+
+  /* Thang chữ fluid dùng trực tiếp trong JSX */
+  .text-fluid-xs {
+    font-size: var(--fs-fluid-xs);
+  }
+
+  .text-fluid-sm {
+    font-size: var(--fs-fluid-sm);
+  }
+
+  .text-fluid-base {
+    font-size: var(--fs-fluid-base);
+  }
+
+  .text-fluid-lg {
+    font-size: var(--fs-fluid-lg);
+  }
+
+  .text-fluid-xl {
+    font-size: var(--fs-fluid-xl);
+  }
+
+  .text-fluid-2xl {
+    font-size: var(--fs-fluid-2xl);
+  }
+
+  .text-fluid-3xl {
+    font-size: var(--fs-fluid-3xl);
+  }
+
+  .text-fluid-4xl {
+    font-size: var(--fs-fluid-4xl);
+  }
+
+  .text-fluid-5xl {
+    font-size: var(--fs-fluid-5xl);
+  }
+}
+
+/* Campaign Growth Progress Animations */
+@layer utilities {
+  @keyframes sway {
+
+    0%,
+    100% {
+      transform: rotate(0deg);
+    }
+
+    50% {
+      transform: rotate(2deg);
+    }
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+
+    50% {
+      transform: translateY(-3px);
+    }
+  }
+
+  @keyframes breathe {
+
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    50% {
+      transform: scale(1.05);
+      opacity: 0.9;
+    }
+  }
+
+  @keyframes twinkle {
+
+    0%,
+    100% {
+      opacity: 0.3;
+      transform: scale(0.8);
+    }
+
+    50% {
+      opacity: 1;
+      transform: scale(1.2);
+    }
+  }
+
+  @keyframes fadeOut {
+    0% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    100% {
+      opacity: 0;
+      transform: translateX(-8px);
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes sparkle {
+
+    0%,
+    100% {
+      opacity: 0;
+      transform: scale(0);
+    }
+
+    50% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes glowPulse {
+
+    0%,
+    100% {
+      opacity: 0.3;
+      transform: scale(1);
+    }
+
+    50% {
+      opacity: 0.6;
+      transform: scale(1.05);
+    }
+  }
+
+  /* Accessibility: Respect reduced motion preference */
+  @media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer base {
+  :root {
+    --background: #F8F7F2;
+    --foreground: #091428;
+    --surface: #ffffff;
+    --muted: #64748b;
+    --border: rgba(15, 23, 42, 0.08);
+    color-scheme: light;
+  }
+
+  .dark {
+    --background: #091428;
+    --foreground: #f1f5f9;
+    --surface: #0f1f38;
+    --muted: #94a3b8;
+    --border: rgba(255, 255, 255, 0.10);
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-blue-100 selection:text-blue-900 dark:selection:bg-pgreen/25 dark:selection:text-slate-100;
+    font-family: var(--app-font-body), var(--font-source-sans), system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--app-font-display), var(--font-playfair), Georgia, serif;
+  }
+
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+}
+
+@layer components {
+
+  /* Glass Morphism Effects */
+  .glass {
+    @apply bg-white/70 backdrop-blur-xl border border-white/50 shadow-soft dark:bg-slate-900/80 dark:border-white/10;
+  }
+
+  .glass-dark {
+    @apply bg-slate-900/90 backdrop-blur-xl border border-white/10;
+  }
+
+  .glass-morphism {
+    @apply bg-white/60 backdrop-blur-2xl border border-white/50 shadow-soft transition-all duration-300 dark:bg-slate-900/70 dark:border-white/10;
+  }
+
+  .glass-morphism:hover {
+    @apply shadow-premium border-white/80 bg-white/80 dark:bg-slate-800/80 dark:border-white/20;
+  }
+
+  /* Gradient Backgrounds — now theme-aware */
+  .gradient-green {
+    background: var(--app-btn-gradient-bg, linear-gradient(135deg, var(--app-btn-gradient-from, var(--app-pgreen, #2E8B57)) 0%, var(--app-btn-gradient-to, var(--app-fgreen, #6BCB77)) 100%));
+  }
+
+  .gradient-blue {
+    background: linear-gradient(135deg, var(--app-tblue, #2F80ED) 0%, var(--app-dblue, #1F4E79) 100%);
+  }
+
+  .gradient-warm {
+    background: linear-gradient(135deg, #F8F7F2 0%, #fef9f0 50%, #fff8e1 100%);
+  }
+
+  .dark .gradient-warm {
+    background: linear-gradient(135deg, #091428 0%, #0f1f38 50%, #13284a 100%);
+  }
+
+  /* Buttons — 5 customizable variants synced with Admin Design System */
+  .btn-gradient,
+  .btn-green {
+    @apply px-6 py-3 font-bold rounded-xl border border-white/20 hover:brightness-110 transition-all duration-300 active:scale-95 inline-flex items-center justify-center gap-2;
+    background: var(--app-btn-gradient-bg, linear-gradient(135deg, var(--app-btn-gradient-from, var(--app-pgreen, #2E8B57)) 0%, var(--app-btn-gradient-to, var(--app-fgreen, #6BCB77)) 100%));
+    color: var(--app-btn-gradient-active-fg, var(--app-btn-gradient-fg, #ffffff));
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--app-btn-gradient-from, var(--app-pgreen, #2E8B57)) 28%, transparent);
+  }
+
+  .btn-green {
+    @apply px-8 py-4 rounded-2xl text-base hover:shadow-2xl hover:-translate-y-1;
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 font-bold rounded-xl transition-all duration-300 active:scale-95 inline-flex items-center justify-center gap-2;
+    background: var(--app-primary, #2563eb);
+    color: var(--app-primary-foreground, #ffffff);
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--app-primary, #2563eb) 28%, transparent);
+  }
+
+  .btn-primary:hover {
+    background: var(--app-primary-hover, #1d4ed8);
+    box-shadow: 0 10px 25px color-mix(in srgb, var(--app-primary, #2563eb) 38%, transparent);
+  }
+
+  .btn-flat {
+    @apply px-6 py-3 font-bold rounded-xl transition-all duration-300 active:scale-95 inline-flex items-center justify-center gap-2;
+    background: var(--app-btn-flat, var(--app-flat, #2563eb));
+    color: var(--app-btn-flat-fg, var(--app-primary-foreground, #ffffff));
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--app-btn-flat, var(--app-flat, #2563eb)) 28%, transparent);
+  }
+
+  .btn-flat:hover {
+    background: var(--app-btn-flat-hover, var(--app-btn-flat, var(--app-flat, #1d4ed8)));
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 font-bold rounded-xl transition-all duration-300 active:scale-95 inline-flex items-center justify-center gap-2;
+    background: var(--app-secondary, #6BCB77);
+    color: var(--app-secondary-foreground, #0f172a);
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--app-secondary, #6BCB77) 24%, transparent);
+  }
+
+  .btn-secondary:hover {
+    background: var(--app-secondary-hover, var(--app-secondary, #57b563));
+  }
+
+  .btn-outline {
+    @apply px-6 py-3 backdrop-blur-md shadow-sm font-bold rounded-xl transition-all duration-300 active:scale-95 inline-flex items-center justify-center gap-2;
+    background: var(--app-btn-outline-bg, var(--app-surface, rgba(255, 255, 255, 0.7)));
+    color: var(--app-btn-outline-text, var(--foreground, #091428));
+    border: 1px solid var(--app-btn-outline-border, var(--border, #e7e2d4));
+  }
+
+  .btn-outline:hover {
+    background: var(--app-btn-outline-hover-bg, #f1f5f9);
+    border-color: var(--app-primary, #2563eb);
+  }
+
+  /* Badges — 3 semantic label groups synced with Admin Design System */
+  .badge-info {
+    background: var(--app-badge-info-bg, rgba(37, 99, 235, 0.12));
+    color: var(--app-badge-info-text, var(--app-primary, #2563eb));
+  }
+
+  .badge-accent {
+    background: var(--app-badge-accent-bg, rgba(47, 128, 237, 0.14));
+    color: var(--app-badge-accent-text, var(--app-accent, #2F80ED));
+  }
+
+  .badge-brand {
+    background: var(--app-badge-brand-bg, rgba(46, 139, 87, 0.14));
+    color: var(--app-badge-brand-text, var(--app-pgreen, #2E8B57));
+  }
+
+  /* Themed Input */
+  .input-themed {
+    background-color: var(--app-input-bg, var(--app-surface, #ffffff));
+    border-color: var(--app-input-border, var(--border, #e7e2d4));
+    color: var(--app-input-text, var(--foreground, #091428));
+  }
+
+  .input-themed:focus,
+  .input-themed:focus-visible {
+    outline: none;
+    border-color: var(--app-input-ring, var(--app-primary, #2563eb));
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--app-input-ring, var(--app-primary, #2563eb)) 25%, transparent);
+  }
+
+  /* Button Mode: Đồng bộ toàn bộ nút chuyển sắc sang nút 1 màu khi ở chế độ Solid */
+  html[data-button-mode="solid"] .gradient-green,
+  html[data-button-mode="solid"] .btn-gradient,
+  html[data-button-mode="solid"] .btn-green,
+  html[data-button-mode="solid"] [data-btn-type="gradient"],
+  body[data-button-mode="solid"] .gradient-green,
+  body[data-button-mode="solid"] .btn-gradient,
+  body[data-button-mode="solid"] .btn-green,
+  body[data-button-mode="solid"] [data-btn-type="gradient"] {
+    background: var(--app-btn-gradient-bg, var(--app-btn-flat, var(--app-flat, var(--app-pgreen, #2E8B57)))) !important;
+    background-image: none !important;
+    color: var(--app-btn-gradient-active-fg, var(--app-btn-flat-fg, #ffffff)) !important;
+  }
+
+  /* Cards */
+  .card-premium {
+    @apply bg-white rounded-3xl border border-gray-100 shadow-soft hover:shadow-premium hover:-translate-y-1 transition-all duration-500 overflow-hidden dark:bg-slate-900/80 dark:border-white/10;
+  }
+
+  .card-hover {
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+  }
+
+  .card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 24px 64px color-mix(in srgb, var(--app-pgreen, #2E8B57) 14%, transparent), 0 8px 24px color-mix(in srgb, var(--app-pgreen, #2E8B57) 8%, transparent);
+  }
+
+  .stat-card {
+    @apply relative overflow-hidden transition-all duration-300;
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--app-fgreen, #6BCB77) 12%, transparent) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .stat-card:hover::before {
+    opacity: 1;
+  }
+
+  /* Progress Bar */
+  .progress-bar {
+    background: linear-gradient(90deg, var(--app-pgreen, #2E8B57) 0%, var(--app-fgreen, #6BCB77) 100%);
+    border-radius: 999px;
+    transition: width 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  /* Pills & Badges */
+  .pill {
+    @apply transition-all duration-300 rounded-full;
+  }
+
+  .pill:hover,
+  .pill.active {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--app-pgreen, #2E8B57) 15%, transparent);
+  }
+
+  .badge {
+    @apply text-xs px-3 py-1.5 rounded-full font-bold uppercase tracking-wider inline-flex items-center gap-1.5;
+  }
+
+  /* Global a11y focus ring for inputs and buttons */
+  .focus-ring {
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-pgreen focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900;
+  }
+
+  /* Sidebar Links */
+  .sidebar-link {
+    @apply transition-all duration-200 border-l-4 border-transparent rounded-xl;
+  }
+
+  .sidebar-link:hover,
+  .sidebar-link.active {
+    @apply bg-pgreen/10 border-l-pgreen text-pgreen dark:bg-pgreen/15 dark:text-fgreen;
+    padding-left: calc(12px - 0.5px);
+  }
+}
+
+/* Animations */
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+  opacity: 0;
+}
+
+.slide-up {
+  animation: slideUp 0.7s ease-out forwards;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.leaf-float {
+  animation: leafFloat 6s ease-in-out infinite;
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradientShift 6s ease infinite;
+}
+
+.glow {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.3;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes glow-pulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 40px color-mix(in srgb, var(--app-pgreen, #2E8B57) 15%, transparent);
+  }
+
+  50% {
+    box-shadow: 0 0 60px color-mix(in srgb, var(--app-pgreen, #2E8B57) 25%, transparent);
+  }
+}
+
+@keyframes leafFloat {
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-15px) rotate(5deg);
+  }
+}
+
+.crane-glide {
+  animation: craneGlide 5.5s ease-in-out infinite;
+  transform-origin: 62% 58%;
+}
+
+@keyframes craneGlide {
+  0%,
+  100% {
+    transform: translate3d(0, 4px, 0) rotate(-7deg);
+  }
+
+  50% {
+    transform: translate3d(10px, -12px, 0) rotate(5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crane-glide {
+    animation: none;
+  }
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-emerald-400;
+}
+
+/* Beautiful modern fintech background grids */
+.bg-grid {
+  background-size: 40px 40px;
+  background-image: linear-gradient(to right, rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+}
+
+.dark .bg-grid {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+}
+
+.glow-subtle {
+  box-shadow: 0 4px 20px color-mix(in srgb, var(--app-pgreen, #2E8B57) 8%, transparent);
+}
+
+.prose h1 {
+  @apply text-4xl font-extrabold text-gray-900 mb-6 mt-8 tracking-tight dark:text-slate-100;
+}
+
+.prose h2 {
+  @apply text-2xl font-bold text-gray-900 mb-4 mt-6 tracking-normal dark:text-slate-100;
+}
+
+.prose p {
+  @apply mb-4 leading-relaxed text-gray-600 dark:text-slate-300;
+}
+
+.prose iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-2xl, 24px);
+  margin-top: 2.5rem;
+  margin-bottom: 2.5rem;
+  @apply shadow-premium border-4 border-white;
+}
+
+.prose .text-center {
+  text-align: center;
+}
+
+.prose .text-right {
+  text-align: right;
+}
+
+.prose .text-left {
+  text-align: left;
+}
+
+.prose blockquote {
+  border-left-width: 4px;
+  border-color: #2563eb;
+  background-color: rgba(239, 246, 255, 0.5);
+  padding: 1.5rem;
+  border-top-right-radius: var(--radius-xl, 16px);
+  border-bottom-right-radius: var(--radius-xl, 16px);
+  font-family: var(--app-font-display), var(--font-playfair), Georgia, serif;
+  font-style: italic;
+  color: #1e3a8a;
+}
+
+.dark .prose blockquote {
+  background-color: rgba(23, 37, 84, 0.4);
+  color: #dbeafe;
+}
+
+/* Callout styles for rendered content */
+.prose .callout {
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  border-radius: var(--radius-lg, 12px);
+  border-left: 4px solid;
+  background-color: #f8f9fa;
+}
+
+/* Nested callout styling for rendered content */
+.prose .callout .callout,
+.prose [data-type="callout"] [data-type="callout"] {
+  margin-top: 0.85rem;
+  margin-bottom: 0.85rem;
+  border-radius: var(--radius-lg, 12px);
+}
+
+.prose .callout .callout .callout,
+.prose [data-type="callout"] [data-type="callout"] [data-type="callout"] {
+  margin-left: 0.25rem;
+}
+
+.prose .callout[data-variant="info"] {
+  border-color: #3b82f6;
+  background-color: #eff6ff;
+  color: #1e40af;
+}
+
+.prose .callout[data-variant="warning"] {
+  border-color: #F59E0B;
+  background-color: #FFFBEB;
+  color: #92400E;
+}
+
+.prose .callout[data-variant="success"] {
+  border-color: #10b981;
+  background-color: #ecfdf5;
+  color: #065f46;
+}
+
+.prose .callout[data-variant="danger"] {
+  border-color: #ef4444;
+  background-color: #fef2f2;
+  color: #991b1b;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+/* Print Styles for Statement */
+@media print {
+  @page {
+    size: A4;
+    margin: 1.5cm;
+  }
+
+  body {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .print\\:hidden {
+    display: none !important;
+  }
+
+  /* Ensure proper page breaks */
+  table {
+    page-break-inside: auto;
+  }
+
+  tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tfoot {
+    display: table-footer-group;
+  }
+}
+
+/* Modal Z-Index Management */
+body.modal-open {
+  overflow: hidden !important;
+}
+
+/* Ensure all page content is behind modal */
+body.modal-open>*:not([data-modal-portal]) {
+  position: relative;
+  z-index: 0 !important;
+}
+
+/* Reset any high z-index elements when modal is open, except navbar */
+body.modal-open [class*="sticky"]:not(nav):not(.navbar),
+body.modal-open [class*="fixed"]:not(nav):not(.navbar),
+body.modal-open [style*="z-index"]:not(nav):not(.navbar) {
+  z-index: 0 !important;
+}
+
+/* Ensure navbar stays functional but behind modal */
+body.modal-open nav,
+body.modal-open .navbar {
+  z-index: 50 !important;
+}
+
+/* Modal portal container should be on top */
+[data-modal-portal] {
+  z-index: 9999 !important;
+}
+
+/* Ensure modal is always properly positioned */
+.modal-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 9999 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 100vh !important;
+  min-height: 100dvh !important;
+  /* Dynamic viewport height for mobile */
+}
+
+.modal-backdrop {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 9999 !important;
+}
+
+.modal-content {
+  position: relative !important;
+  z-index: 10000 !important;
+  max-height: 90vh !important;
+  max-height: 90dvh !important;
+  /* Dynamic viewport height for mobile */
+  width: 100% !important;
+  margin: 0 auto !important;
+}
+
+/* Prevent any parent containers from affecting modal positioning */
+[data-modal-portal] {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  z-index: 9999 !important;
+  pointer-events: none !important;
+}
+
+[data-modal-portal]>* {
+  pointer-events: auto !important;
+}
+
+/* Ensure modal overlay has proper padding */
+.modal-overlay {
+  padding: 1rem !important;
+}
+
+/* Reset any transforms or positioning that might affect modal */
+body.modal-open .modal-overlay,
+body.modal-open .modal-backdrop,
+body.modal-open .modal-content {
+  transform: none !important;
+}
+
+/* On a personal wall, header and footer follow that wall's colors and type. */
+html.profile-chrome .site-frame {
+  background-color: var(--profile-background);
+  color: var(--profile-text);
+}
+
+html.profile-chrome .site-footer {
+  background-color: var(--profile-primary) !important;
+  color: var(--profile-contrast, #fff) !important;
+  font-family: var(--profile-font, inherit);
+}
+
+html.profile-chrome .site-header,
+html.profile-chrome nav[aria-label="Mobile"],
+html.profile-chrome [aria-label="Menu"] {
+  font-family: var(--profile-font, inherit);
+}
+html.profile-chrome .site-header .font-display,
+html.profile-chrome .site-footer .font-display,
+html.profile-chrome [aria-label="Menu"] .font-display {
+  font-family: var(--profile-font-display, var(--app-font-display, inherit)) !important;
+}
+
+html.profile-chrome .site-header .text-dblue,
+html.profile-chrome .site-header .text-gray-900,
+html.profile-chrome .site-header .text-gray-700,
+html.profile-chrome .site-header .text-gray-600,
+html.profile-chrome .site-header .text-gray-500,
+html.profile-chrome .site-header .dark\:text-slate-100,
+html.profile-chrome [aria-label="Menu"] .text-dblue,
+html.profile-chrome [aria-label="Menu"] .text-gray-900,
+html.profile-chrome [aria-label="Menu"] .text-gray-700,
+html.profile-chrome [aria-label="Menu"] .text-gray-600,
+html.profile-chrome [aria-label="Menu"] .text-gray-500 {
+  color: var(--profile-text) !important;
+}
+
+html.profile-chrome .site-header .text-pgreen,
+html.profile-chrome .site-header .text-fgreen,
+html.profile-chrome [aria-label="Menu"] .text-pgreen,
+html.profile-chrome nav[aria-label="Mobile"] .text-pgreen {
+  color: var(--profile-primary) !important;
+}
+
+html.profile-chrome .site-footer .text-white\/60,
+html.profile-chrome .site-footer .text-white\/40 {
+  color: color-mix(in srgb, var(--profile-contrast, #fff) 72%, transparent) !important;
+}
+
+html.profile-chrome .site-footer h4,
+html.profile-chrome .site-footer .font-display {
+  color: var(--profile-contrast, #fff);
+}
+
+html.profile-chrome nav[aria-label="Mobile"] {
+  background-color: color-mix(in srgb, var(--profile-surface, #fff) 94%, transparent) !important;
+  border-color: color-mix(in srgb, var(--profile-primary, #2E8B57) 18%, transparent) !important;
+}
+
+html.profile-chrome [aria-label="Menu"] {
+  background-color: var(--profile-surface, #fff) !important;
+  color: var(--profile-text, inherit);
+  border-color: color-mix(in srgb, var(--profile-primary, #2E8B57) 16%, transparent) !important;
+}

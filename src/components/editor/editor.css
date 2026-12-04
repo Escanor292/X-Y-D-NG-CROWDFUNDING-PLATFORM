@@ -1,0 +1,331 @@
+/**
+ * Rich Text Editor Custom Styles
+ */
+
+/* Editor content area */
+.ProseMirror {
+  outline: none;
+}
+
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #9ca3af;
+  pointer-events: none;
+  height: 0;
+}
+
+/* Link styles */
+.ProseMirror a {
+  cursor: pointer;
+  color: var(--app-pgreen, #2E8B57);
+  /* pgreen */
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  transition: color 0.15s ease;
+}
+
+.ProseMirror a:hover {
+  color: #1F4E79;
+  /* dblue */
+  text-decoration-thickness: 2px;
+}
+
+/* Strikethrough & Underline styling */
+.ProseMirror s,
+.ProseMirror strike,
+.ProseMirror del,
+.prose s,
+.prose strike,
+.prose del,
+s,
+strike,
+del {
+  text-decoration-line: line-through;
+  text-decoration-thickness: 1.5px;
+  text-decoration-skip-ink: auto;
+  text-decoration-color: currentColor;
+}
+
+.ProseMirror u,
+.prose u,
+u {
+  text-decoration-line: underline;
+  text-underline-offset: 0.16em;
+  text-decoration-thickness: 1.5px;
+}
+
+.ProseMirror u s,
+.ProseMirror s u,
+.ProseMirror u del,
+.ProseMirror del u,
+.ProseMirror a s,
+.ProseMirror s a,
+.ProseMirror a u,
+.ProseMirror u a,
+.prose u s,
+.prose s u,
+.prose u del,
+.prose del u,
+.prose a s,
+.prose s a,
+.prose a u,
+.prose u a,
+u s,
+s u,
+u del,
+del u {
+  text-decoration-line: underline line-through;
+}
+
+/* Mark/Highlight styling */
+.ProseMirror mark {
+  border-radius: 0.25rem;
+  padding: 0 0.1em;
+}
+
+/* Link inside callout */
+.ProseMirror .callout a,
+.ProseMirror [data-type="callout"] a,
+.prose .callout a,
+.prose [data-type="callout"] a {
+  color: var(--app-pgreen, #2E8B57);
+  text-decoration-line: underline;
+  text-underline-offset: 0.16em;
+}
+
+/* Selection */
+.ProseMirror ::selection,
+.ProseMirror::selection {
+  background-color: rgba(46, 139, 87, 0.2) !important;
+  /* pgreen/20 */
+}
+
+/* Lists */
+.ProseMirror ul,
+.ProseMirror ol {
+  padding-left: 1.5rem;
+  margin: 0.5rem 0;
+}
+
+.ProseMirror ul {
+  list-style-type: disc;
+}
+
+.ProseMirror ol {
+  list-style-type: decimal;
+}
+
+.ProseMirror li {
+  margin: 0.25rem 0;
+}
+
+/* Task list styling */
+.ProseMirror ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 0.5rem;
+}
+
+.ProseMirror ul[data-type="taskList"] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0.5rem 0;
+}
+
+.ProseMirror ul[data-type="taskList"] li>label {
+  margin-top: 0.25rem;
+  user-select: none;
+}
+
+.ProseMirror ul[data-type="taskList"] li>div {
+  flex: 1;
+}
+
+.ProseMirror ul[data-type="taskList"] input[type="checkbox"] {
+  cursor: pointer;
+  accent-color: var(--app-pgreen, #2E8B57);
+  /* pgreen */
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 4px;
+}
+
+/* Headings */
+.ProseMirror h1 {
+  font-size: 2em;
+  font-weight: bold;
+  margin: 0.67em 0;
+  color: #1F4E79;
+  /* dblue */
+}
+
+.ProseMirror h2 {
+  font-size: 1.5em;
+  font-weight: bold;
+  margin: 0.75em 0;
+  color: #1F4E79;
+  /* dblue */
+}
+
+.ProseMirror h3 {
+  font-size: 1.17em;
+  font-weight: bold;
+  margin: 0.83em 0;
+  color: #1F4E79;
+  /* dblue */
+}
+
+/* Code */
+.ProseMirror code {
+  background-color: #F8F7F2;
+  /* cream */
+  color: #8B6B4A;
+  /* ebrown */
+  border: 1px solid rgba(46, 139, 87, 0.1);
+  padding: 0.2em 0.4em;
+  border-radius: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+/* Blockquote */
+.ProseMirror blockquote {
+  border-left: 4px solid var(--app-pgreen, #2E8B57);
+  /* pgreen */
+  background-color: rgba(248, 247, 242, 0.6);
+  /* cream/60 */
+  padding: 0.5rem 1rem;
+  margin: 1rem 0;
+  color: #6b7280;
+  border-radius: 0 12px 12px 0;
+}
+
+/* Image styling */
+.ProseMirror img {
+  border-radius: 1rem;
+  /* rounded-2xl */
+  max-width: 100%;
+  height: auto;
+}
+
+/* Iframe / video styling */
+.ProseMirror iframe,
+.ProseMirror .video-wrapper {
+  border-radius: 1rem;
+  /* rounded-2xl */
+  overflow: hidden;
+}
+
+/* Dark mode adjustments */
+.dark .ProseMirror p.is-editor-empty:first-child::before {
+  color: #6b7280;
+}
+
+.dark .ProseMirror code {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #F8F7F2;
+}
+
+.dark .ProseMirror blockquote {
+  border-left-color: var(--app-pgreen, #2E8B57);
+  background-color: rgba(0, 0, 0, 0.2);
+  color: #9ca3af;
+}
+
+/* Floating popover animations */
+.floating-link-popover,
+.link-preview-bubble {
+  animation: fadeInScale 0.15s ease-out;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Focus states */
+.floating-link-popover input:focus,
+.floating-link-popover button:focus {
+  outline: none;
+}
+
+/* Keyboard hint styling */
+kbd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* Callout styling */
+.ProseMirror .callout,
+.ProseMirror [data-type="callout"],
+.prose .callout,
+.prose [data-type="callout"],
+.callout {
+  margin: 1rem 0;
+  padding: 1rem 1.25rem;
+  border-radius: 1rem;
+  border-left: 4px solid var(--app-pgreen, #2E8B57);
+  background: #F8F7F2;
+}
+
+/* Nested callout styling */
+.ProseMirror .callout .callout,
+.ProseMirror [data-type="callout"] [data-type="callout"],
+.prose .callout .callout,
+.prose [data-type="callout"] [data-type="callout"] {
+  margin-top: 0.85rem;
+  margin-bottom: 0.85rem;
+  border-radius: 0.9rem;
+}
+
+.ProseMirror .callout .callout .callout,
+.ProseMirror [data-type="callout"] [data-type="callout"] [data-type="callout"],
+.prose .callout .callout .callout,
+.prose [data-type="callout"] [data-type="callout"] [data-type="callout"] {
+  margin-left: 0.25rem;
+}
+
+.ProseMirror .callout[data-variant="info"],
+.ProseMirror [data-type="callout"][data-variant="info"],
+.prose .callout[data-variant="info"],
+.prose [data-type="callout"][data-variant="info"],
+.callout[data-variant="info"] {
+  border-left-color: #2F80ED;
+  background: rgba(47, 128, 237, 0.08);
+}
+
+.ProseMirror .callout[data-variant="warning"],
+.ProseMirror [data-type="callout"][data-variant="warning"],
+.prose .callout[data-variant="warning"],
+.prose [data-type="callout"][data-variant="warning"],
+.callout[data-variant="warning"] {
+  border-left-color: #F59E0B;
+  background: rgba(245, 158, 11, 0.12);
+  color: #92400E;
+}
+
+.ProseMirror .callout[data-variant="success"],
+.ProseMirror [data-type="callout"][data-variant="success"],
+.prose .callout[data-variant="success"],
+.prose [data-type="callout"][data-variant="success"],
+.callout[data-variant="success"] {
+  border-left-color: var(--app-pgreen, #2E8B57);
+  background: rgba(46, 139, 87, 0.10);
+}
+
+.ProseMirror .callout[data-variant="danger"],
+.ProseMirror [data-type="callout"][data-variant="danger"],
+.prose .callout[data-variant="danger"],
+.prose [data-type="callout"][data-variant="danger"],
+.callout[data-variant="danger"] {
+  border-left-color: #dc2626;
+  background: rgba(220, 38, 38, 0.08);
+}
