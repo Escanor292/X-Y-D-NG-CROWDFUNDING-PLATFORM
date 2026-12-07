@@ -67,7 +67,7 @@ export default function CreateUserForm({ initialOpen = false }: { initialOpen?: 
       <div className="grid gap-3 md:grid-cols-2">
         <input value={name} onChange={(e) => setName(e.target.value)} required placeholder="Full name" className="rounded-2xl border border-gray-200 px-4 py-3 text-sm outline-none" />
         <input value={email} onChange={(e) => setEmail(e.target.value)} required type="email" placeholder="Email" className="rounded-2xl border border-gray-200 px-4 py-3 text-sm outline-none" />
-        <input value={password} onChange={(e) => setPassword(e.target.value)} required type="password" minLength={6} placeholder="Temporary password" className="rounded-2xl border border-gray-200 px-4 py-3 text-sm outline-none" />
+        <input value={password} onChange={(e) => setPassword(e.target.value)} required type="password" autoComplete="new-password" minLength={6} placeholder="Temporary password" className="rounded-2xl border border-gray-200 px-4 py-3 text-sm outline-none" />
         <select value={role} onChange={(e) => setRole(e.target.value)} className="rounded-2xl border border-gray-200 px-4 py-3 text-sm outline-none">
           {ROLES.map((item) => (
             <option key={item.value} value={item.value}>{item.label}</option>

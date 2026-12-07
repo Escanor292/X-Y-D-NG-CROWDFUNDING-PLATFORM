@@ -78,7 +78,7 @@ export function FontSelector({ type, value, onChange }: FontSelectorProps) {
                                     if (errorMessage) setErrorMessage("");
                                 }}
                                 onKeyDown={(e) => {
-                                    if (e.key === "Enter") {
+                                    if (e.key === "Enter" && !e.nativeEvent.isComposing) {
                                         e.preventDefault();
                                         handleApplyCustomFont();
                                     }

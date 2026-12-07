@@ -51,26 +51,23 @@ export function isBrokenHttpStatus(status: number | null): boolean {
 }
 
 export async function probeHttpUrl(url: string, timeoutMs = 8000): Promise<{ ok: boolean; status: number | null }> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  const signal = AbortSignal.timeout(timeoutMs);
   const headers = {
     "User-Agent": "TuTeFund-LinkCheck/1.0",
     Accept: "*/*",
   };
   try {
-    let res = await fetch(url, { method: "HEAD", redirect: "follow", signal: controller.signal, headers });
+    let res = await fetch(url, { method: "HEAD", redirect: "follow", signal, headers });
     if (res.status === 405 || res.status === 501 || res.status === 403) {
       res = await fetch(url, {
         method: "GET",
         redirect: "follow",
-        signal: controller.signal,
+        signal,
         headers: { ...headers, Range: "bytes=0-0" },
       });
     }
     return { ok: !isBrokenHttpStatus(res.status), status: res.status };
   } catch {
     return { ok: false, status: null };
-  } finally {
-    clearTimeout(timer);
   }
 }

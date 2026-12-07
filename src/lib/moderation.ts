@@ -56,24 +56,33 @@ export const DEFAULT_BANNED_WORDS: Array<{ value: string; reason: string }> = [
 ];
 
 export async function ensureDefaultBannedWords(addedBy?: string) {
-  for (const word of DEFAULT_BANNED_WORDS) {
-    const existing = await prisma.blacklist.findFirst({
-      where: { type: 'WORD' as any, value: word.value },
-      select: { id: true },
+  // 2 query thay vì 2 query cho mỗi từ (trước đây N từ = N findFirst + N create).
+  const reasonByValue = new Map(DEFAULT_BANNED_WORDS.map((word) => [word.value, word.reason]));
+  const values = [...reasonByValue.keys()];
+  const existing = await prisma.blacklist.findMany({
+    where: { type: 'WORD' as any, value: { in: values } },
+    select: { value: true },
+  });
+  const seen = new Set(existing.map((row) => row.value));
+  const missing = values.filter((value) => !seen.has(value));
+  if (missing.length === 0) return;
+
+  try {
+    await prisma.blacklist.createMany({
+      data: missing.map((value) => ({
+        id: crypto.randomUUID(),
+        type: 'WORD' as any,
+        value,
+        reason: reasonByValue.get(value) ?? 'Banned word',
+        addedBy: addedBy || null,
+        isActive: true,
+        updatedAt: new Date(),
+      })),
     });
-    if (!existing) {
-      await prisma.blacklist.create({
-        data: {
-          id: crypto.randomUUID(),
-          type: 'WORD' as any,
-          value: word.value,
-          reason: word.reason,
-          addedBy: addedBy || null,
-          isActive: true,
-          updatedAt: new Date(),
-        },
-      });
-    }
+  } catch (error) {
+    // @@unique([type, value]) đã chặn trùng ở DB; hai request đồng thời có thể cùng
+    // chèn nên P2002 ở đây nghĩa là dòng kia vừa ghi xong — không cần làm gì thêm.
+    if ((error as { code?: string })?.code !== 'P2002') throw error;
   }
 }
 

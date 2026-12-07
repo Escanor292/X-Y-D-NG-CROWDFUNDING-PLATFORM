@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useId } from 'react';
 import { createPortal } from 'react-dom';
+import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { X } from 'lucide-react';
 
 interface ModalProps {
@@ -24,6 +25,11 @@ const maxWidthClasses = {
     '2xl': 'max-w-2xl'
 };
 
+/**
+ * Modal dùng Radix Dialog cho focus trap, Escape, khoá scroll và trả focus.
+ * Vẫn giữ các class hook (.modal-overlay / .modal-content / [data-modal-portal] /
+ * body.modal-open) vì globals.css can thiệp z-index dựa trên chúng.
+ */
 export default function Modal({
     isOpen,
     onClose,
@@ -35,158 +41,90 @@ export default function Modal({
     closeOnBackdropClick = true,
     closeOnEscape = true
 }: ModalProps) {
-    const modalRef = useRef<HTMLDivElement>(null);
+    // Id riêng cho từng modal: id tĩnh trước đây đụng nhau nếu hai modal cùng mở.
+    const titleId = useId();
+    const descriptionId = useId();
 
     useEffect(() => {
         if (!isOpen) return;
-
-        // Lock body scroll
-        const originalOverflow = document.body.style.overflow;
-        document.body.style.overflow = 'hidden';
         document.body.classList.add('modal-open');
-
-        // Handle escape key
-        const handleEscape = (e: KeyboardEvent) => {
-            if (closeOnEscape && e.key === 'Escape') {
-                onClose();
-            }
-        };
-
-        if (closeOnEscape) {
-            document.addEventListener('keydown', handleEscape);
-        }
-
-        // Focus management
-        const focusableElements = modalRef.current?.querySelectorAll(
-            'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-        );
-        const firstElement = focusableElements?.[0] as HTMLElement;
-        const lastElement = focusableElements?.[focusableElements.length - 1] as HTMLElement;
-
-        const handleTabKey = (e: KeyboardEvent) => {
-            if (e.key !== 'Tab') return;
-
-            if (e.shiftKey) {
-                if (document.activeElement === firstElement) {
-                    lastElement?.focus();
-                    e.preventDefault();
-                }
-            } else {
-                if (document.activeElement === lastElement) {
-                    firstElement?.focus();
-                    e.preventDefault();
-                }
-            }
-        };
-
-        document.addEventListener('keydown', handleTabKey);
-        firstElement?.focus();
-
-        return () => {
-            document.body.style.overflow = originalOverflow;
-            document.body.classList.remove('modal-open');
-            if (closeOnEscape) {
-                document.removeEventListener('keydown', handleEscape);
-            }
-            document.removeEventListener('keydown', handleTabKey);
-        };
-    }, [isOpen, onClose, closeOnEscape]);
+        return () => document.body.classList.remove('modal-open');
+    }, [isOpen]);
 
     if (!isOpen) return null;
+    if (typeof window === 'undefined') return null;
 
-    const handleBackdropClick = (e: React.MouseEvent) => {
-        if (closeOnBackdropClick && e.target === e.currentTarget) {
-            onClose();
-        }
-    };
+    return (
+        <DialogPrimitive.Root open onOpenChange={(open) => { if (!open) onClose(); }}>
+            {createPortal(
+                <div data-modal-portal="true">
+                    {/* Backdrop do Radix quản lý: bấm ra ngoài = outside content */}
+                    <DialogPrimitive.Overlay className="modal-backdrop bg-black/60 backdrop-blur-sm data-[state=open]:animate-in data-[state=open]:fade-in-0" />
 
-    const modalContent = (
-        <div
-            className="modal-overlay fixed inset-0 z-[9999]"
-            style={{
-                zIndex: 9999,
-                position: 'fixed',
-                top: 0,
-                left: 0,
-                right: 0,
-                bottom: 0,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                minHeight: '100vh'
-            }}
-        >
-            {/* Backdrop */}
-            <div
-                className="modal-backdrop absolute inset-0 bg-black/60 backdrop-blur-sm"
-                onClick={handleBackdropClick}
-                style={{
-                    zIndex: 9999,
-                    position: 'absolute',
-                    top: 0,
-                    left: 0,
-                    right: 0,
-                    bottom: 0
-                }}
-            />
+                    <DialogPrimitive.Content
+                        className="modal-overlay outline-none"
+                        onEscapeKeyDown={(e) => {
+                            if (!closeOnEscape) e.preventDefault();
+                        }}
+                        onPointerDownOutside={(e) => {
+                            if (!closeOnBackdropClick) {
+                                e.preventDefault();
+                                return;
+                            }
+                            // Sonner portal toast ra <body>: bấm vào toast không được đóng modal.
+                            if (e.target instanceof Element && e.target.closest('[data-sonner-toaster]')) {
+                                e.preventDefault();
+                            }
+                        }}
+                        aria-labelledby={title ? titleId : undefined}
+                        aria-describedby={description ? descriptionId : undefined}
+                    >
+                        {!title && <DialogPrimitive.Title className="sr-only">Dialog</DialogPrimitive.Title>}
+                        {!description && <DialogPrimitive.Description className="sr-only" />}
 
-            {/* Modal Container - Always Centered */}
-            <div
-                ref={modalRef}
-                className={`modal-content relative bg-white rounded-2xl shadow-2xl w-full ${maxWidthClasses[maxWidth]} max-h-[90vh] overflow-hidden animate-in fade-in zoom-in-95 duration-300 mx-4`}
-                style={{
-                    zIndex: 10000,
-                    position: 'relative',
-                    maxHeight: '90vh',
-                    margin: '1rem'
-                }}
-                role="dialog"
-                aria-modal="true"
-                aria-labelledby={title ? "modal-title" : undefined}
-                aria-describedby={description ? "modal-description" : undefined}
-            >
-                {/* Header */}
-                {(title || description || showCloseButton) && (
-                    <div className="flex items-start justify-between p-6 border-b border-gray-100">
-                        <div className="flex-1">
-                            {title && (
-                                <h2 id="modal-title" className="text-xl font-bold text-gray-900">
-                                    {title}
-                                </h2>
+                        <div
+                            className={`modal-content bg-white rounded-2xl shadow-2xl w-full ${maxWidthClasses[maxWidth]} max-h-[90vh] overflow-hidden animate-in fade-in zoom-in-95 duration-300 mx-4`}
+                        >
+                            {/* Header */}
+                            {(title || description || showCloseButton) && (
+                                <div className="flex items-start justify-between p-6 border-b border-gray-100">
+                                    <div className="flex-1">
+                                        {title && (
+                                            <DialogPrimitive.Title asChild>
+                                                <h2 id={titleId} className="text-xl font-bold text-gray-900">
+                                                    {title}
+                                                </h2>
+                                            </DialogPrimitive.Title>
+                                        )}
+                                        {description && (
+                                            <DialogPrimitive.Description asChild>
+                                                <p id={descriptionId} className="text-sm text-gray-600 mt-1">
+                                                    {description}
+                                                </p>
+                                            </DialogPrimitive.Description>
+                                        )}
+                                    </div>
+                                    {showCloseButton && (
+                                        <button
+                                            onClick={onClose}
+                                            className="p-2 hover:bg-gray-100 rounded-full transition-colors ml-4 flex-shrink-0"
+                                            aria-label="Close modal"
+                                        >
+                                            <X size={20} className="text-gray-500" />
+                                        </button>
+                                    )}
+                                </div>
                             )}
-                            {description && (
-                                <p id="modal-description" className="text-sm text-gray-600 mt-1">
-                                    {description}
-                                </p>
-                            )}
+
+                            {/* Content */}
+                            <div className="max-h-[calc(90vh-120px)] overflow-y-auto">
+                                {children}
+                            </div>
                         </div>
-                        {showCloseButton && (
-                            <button
-                                onClick={onClose}
-                                className="p-2 hover:bg-gray-100 rounded-full transition-colors ml-4 flex-shrink-0"
-                                aria-label="Close modal"
-                            >
-                                <X size={20} className="text-gray-500" />
-                            </button>
-                        )}
-                    </div>
-                )}
-
-                {/* Content */}
-                <div className="max-h-[calc(90vh-120px)] overflow-y-auto">
-                    {children}
-                </div>
-            </div>
-        </div>
+                    </DialogPrimitive.Content>
+                </div>,
+                document.body
+            )}
+        </DialogPrimitive.Root>
     );
-
-    // Use portal to render at document root
-    return typeof window !== 'undefined'
-        ? createPortal(
-            <div data-modal-portal="true">
-                {modalContent}
-            </div>,
-            document.body
-        )
-        : null;
 }

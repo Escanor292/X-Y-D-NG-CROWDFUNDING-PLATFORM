@@ -107,10 +107,8 @@ export async function translateUgcBatch(texts: string[], target: string = "en"):
 
   if (pendingTexts.length === 0) return result;
 
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 12_000);
   try {
-    const translated = await callGemini(pendingTexts, controller.signal);
+    const translated = await callGemini(pendingTexts, AbortSignal.timeout(12_000));
     await Promise.all(
       translated.map(async (value, i) => {
         const original = pendingTexts[i];
@@ -123,8 +121,6 @@ export async function translateUgcBatch(texts: string[], target: string = "en"):
     pendingIdx.forEach((index) => {
       if (!result[index]) result[index] = clipped[index];
     });
-  } finally {
-    clearTimeout(timer);
   }
 
   return result;
