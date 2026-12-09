@@ -4,6 +4,7 @@ import bcrypt from "bcryptjs";
 import { checkBlacklist } from "@/lib/blacklist";
 import { redisRateLimit } from "@/lib/redis";
 import { sendNotificationEmail } from "@/lib/mail";
+import { extractRequestMeta, recordConsentBatch } from "@/lib/compliance/consent";
 
 const RATE_LIMIT = { limit: 5, windowSeconds: 600 };
 
@@ -26,7 +27,7 @@ export async function POST(req: NextRequest) {
     }
 
     const body = await req.json();
-    const { name, email, password, confirmPassword, isOrganization, acceptTerms } = body;
+    const { name, email, password, confirmPassword, isOrganization, acceptTerms, confirmAge16, acceptMarketing } = body;
 
     if (!name || typeof name !== "string" || name.trim().length === 0) {
       return NextResponse.json(
@@ -112,6 +113,14 @@ export async function POST(req: NextRequest) {
         createdAt: true,
       },
     });
+
+    // Lưu bằng chứng đồng ý theo Luật 91/2025/QH15 (không chặn đăng ký nếu bảng phụ đang khởi tạo trong test).
+    const { ipAddress, userAgent } = extractRequestMeta(req.headers);
+    await recordConsentBatch([
+      { userId: user.id, purpose: "TERMS_PRIVACY", granted: true, ipAddress, userAgent },
+      { userId: user.id, purpose: "AGE_16_PLUS", granted: confirmAge16 !== false, ipAddress, userAgent },
+      { userId: user.id, purpose: "MARKETING_EMAIL", granted: acceptMarketing === true, ipAddress, userAgent },
+    ]).catch(() => undefined);
 
     // Email xác nhận tài khoản đã tạo; thiếu cấu hình Resend thì bỏ qua mà không chặn đăng ký.
     await sendNotificationEmail({

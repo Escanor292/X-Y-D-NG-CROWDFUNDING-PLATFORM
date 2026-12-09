@@ -52,6 +52,7 @@ export default function CartPage() {
   const [isSimMode, setIsSimMode] = useState(false);
 
   // Per-shop shipping estimates from calculation API
+  const [acceptedCheckoutConsent, setAcceptedCheckoutConsent] = useState(false);
   const [shippingQuote, setShippingQuote] = useState<{
     fee: number;
     carrier: string;
@@ -692,11 +693,31 @@ export default function CartPage() {
                   </div>
                 </div>
 
+                <label className="flex items-start gap-2.5 rounded-xl border border-gray-200 bg-gray-50 p-3 text-xs text-gray-700 leading-relaxed cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={acceptedCheckoutConsent}
+                    onChange={(e) => setAcceptedCheckoutConsent(e.target.checked)}
+                    className="mt-0.5 h-4 w-4 rounded border-gray-300 text-pgreen focus:ring-pgreen"
+                  />
+                  <span>
+                    Tôi đồng ý xử lý thông tin đặt hàng (tên, SĐT, email, địa chỉ giao hàng) và chia sẻ cho Creator &amp; đơn vị vận chuyển (GHN) để thực hiện đơn hàng theo{" "}
+                    <Link href="/policy/privacy" target="_blank" className="font-semibold text-pgreen underline">Chính sách Bảo vệ Dữ liệu Cá nhân</Link>.
+                  </span>
+                </label>
+
                 {/* Checkout button */}
                 <button
                   type="button"
-                  onClick={checkout}
-                  disabled={loading || status === "loading"}
+                  onClick={() => {
+                    void fetch("/api/me/consents", {
+                      method: "POST",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify({ purpose: "CHECKOUT_FULFILLMENT", granted: true }),
+                    }).catch(() => undefined);
+                    checkout();
+                  }}
+                  disabled={loading || status === "loading" || (Boolean(session?.user) && !acceptedCheckoutConsent)}
                   data-btn-type="gradient"
                   className="w-full gradient-green py-4 rounded-2xl font-bold text-sm shadow-md shadow-green-500/20 hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50 disabled:pointer-events-none flex items-center justify-center gap-2"
                   style={{ color: "var(--app-btn-gradient-active-fg, var(--app-btn-gradient-fg, #ffffff))" }}
@@ -712,10 +733,6 @@ export default function CartPage() {
                     <span>Log in to check out the whole cart</span>
                   )}
                 </button>
-
-                <p className="text-[11px] text-center text-gray-400 leading-relaxed">
-                  By placing the order, you agree to Tử Tế Fund's operating rules and escrow dispute process.
-                </p>
               </div>
             </div>
           </div>

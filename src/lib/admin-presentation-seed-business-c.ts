@@ -8,7 +8,7 @@ export const BUSINESS_SLIDES_C: PresentationSlide[] = [
       cards: [
         {
           title: "Already running in the system",
-          body: "eKYC (electronic identity): front and back of the national ID, a selfie, liveness (blocks static photos), and a face match (VNPT / FPT / sandbox). The national ID QR fills the form and does not query the Ministry of Public Security database. eKYB (business verification) looks up the tax ID via VietQR. Decree 13/2023 consent is collected before the photo. Images live on Cloudinary; PII (identity data) lives on SQL Server. HTTPS/TLS on Vercel. Admins review applications.",
+          body: "eKYC (electronic identity): front and back of the national ID, a selfie, liveness (blocks static photos), and a face match (VNPT / FPT / sandbox). The national ID QR fills the form and does not query the Ministry of Public Security database. eKYB (business verification) looks up the tax ID via VietQR. Explicit consent under Law 91/2025/QH15 (Decree 356/2025/ND-CP) is collected before the photo. KYC images use private authenticated Cloudinary storage with short-lived signed URLs; PII lives on SQL Server with field-level AES-256-GCM encryption. HTTPS/TLS on Vercel/VPS. Admins review applications with audit logs.",
           tone: "emerald",
         },
         {
@@ -28,7 +28,7 @@ export const BUSINESS_SLIDES_C: PresentationSlide[] = [
         },
         {
           lead: "Compliance",
-          text: "Designed under Decree 13/2023/ND-CP (personal data protection). The eKYC (electronic identity) wizard states that photos are used only for identification. Do not claim registration with the Ministry of Public Security.",
+          text: "Designed under Law on Personal Data Protection No. 91/2025/QH15 and Decree 356/2025/ND-CP. The eKYC (electronic identity) wizard states that photos are used only for identification. Do not claim registration with the Ministry of Public Security.",
         },
       ],
     },
@@ -194,7 +194,7 @@ export const BUSINESS_SLIDES_C: PresentationSlide[] = [
           title: "Identity",
           items: [
             "users (role, account number that receives the payout)",
-            "kyc_info (national ID, selfie, ekycMeta, consentAt — Decree 13 consent)",
+            "kyc_info (national ID, selfie, ekycMeta, consentAt — Law 91/2025/QH15 consent)",
             "transaction_limits (transaction limits)",
           ],
         },

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { signIn } from "next-auth/react";
 import { Globe, Sparkles, HeartHandshake, Users, Building2, User as UserIcon, Eye, EyeOff } from "lucide-react";
@@ -27,6 +27,8 @@ export default function RegisterPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [acceptedTerms, setAcceptedTerms] = useState(false);
+  const [confirmAge16, setConfirmAge16] = useState(false);
+  const [acceptMarketing, setAcceptMarketing] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -39,7 +41,11 @@ export default function RegisterPage() {
     setError("");
 
     if (!acceptedTerms) {
-      setError("Agree to the Terms of Use and Privacy Policy.");
+      setError("Vui lòng đồng ý với Điều khoản sử dụng và Chính sách bảo vệ dữ liệu cá nhân.");
+      return;
+    }
+    if (!confirmAge16) {
+      setError("Vui lòng xác nhận bạn từ đủ 16 tuổi trở lên (hoặc có sự đồng ý của người giám hộ hợp pháp).");
       return;
     }
 
@@ -63,6 +69,8 @@ export default function RegisterPage() {
           ...formData,
           isOrganization: accountType === "organization",
           acceptTerms: true,
+          confirmAge16: true,
+          acceptMarketing,
         }),
       });
 
@@ -178,16 +186,30 @@ export default function RegisterPage() {
                   </button>
                 </div>
 
-                <label className="flex items-start gap-3 text-xs text-gray-600 leading-relaxed cursor-pointer">
-                  <input type="checkbox" checked={acceptedTerms} onChange={(e) => setAcceptedTerms(e.target.checked)} className="mt-0.5 h-4 w-4 rounded border-gray-300 text-pgreen focus:ring-pgreen" />
-                  <span>
-                    I have read and agree to the{" "}
-                    <Link href="/policy/terms" target="_blank" className="text-pgreen hover:underline font-semibold">Terms of use</Link>
-                    {", "}
-                    <Link href="/policy/privacy" target="_blank" className="text-pgreen hover:underline font-semibold">Privacy policy</Link>
-                    {" "}and understand that Tử Tế Fund is not a charity.
-                  </span>
-                </label>
+                <div className="space-y-2.5 rounded-2xl border border-gray-100 bg-gray-50/70 p-3.5">
+                  <label className="flex items-start gap-3 text-xs text-gray-700 leading-relaxed cursor-pointer">
+                    <input type="checkbox" checked={acceptedTerms} onChange={(e) => setAcceptedTerms(e.target.checked)} className="mt-0.5 h-4 w-4 rounded border-gray-300 text-pgreen focus:ring-pgreen" />
+                    <span>
+                      Tôi đồng ý với{" "}
+                      <Link href="/policy/terms" target="_blank" className="text-pgreen hover:underline font-semibold">Điều khoản sử dụng</Link>
+                      {" và "}
+                      <Link href="/policy/privacy" target="_blank" className="text-pgreen hover:underline font-semibold">Chính sách Bảo vệ Dữ liệu Cá nhân</Link>
+                      {" "}(Luật 91/2025/QH15) cho mục đích tạo và vận hành tài khoản. <span className="text-red-500">*</span>
+                    </span>
+                  </label>
+                  <label className="flex items-start gap-3 text-xs text-gray-700 leading-relaxed cursor-pointer">
+                    <input type="checkbox" checked={confirmAge16} onChange={(e) => setConfirmAge16(e.target.checked)} className="mt-0.5 h-4 w-4 rounded border-gray-300 text-pgreen focus:ring-pgreen" />
+                    <span>
+                      Tôi xác nhận từ đủ 16 tuổi trở lên (hoặc có sự đồng ý của cha mẹ/người giám hộ hợp pháp). <span className="text-red-500">*</span>
+                    </span>
+                  </label>
+                  <label className="flex items-start gap-3 text-xs text-gray-500 leading-relaxed cursor-pointer">
+                    <input type="checkbox" checked={acceptMarketing} onChange={(e) => setAcceptMarketing(e.target.checked)} className="mt-0.5 h-4 w-4 rounded border-gray-300 text-pgreen focus:ring-pgreen" />
+                    <span>
+                      (Tùy chọn) Tôi đồng ý nhận email thông báo chiến dịch nổi bật và bản tin từ Tử Tế Fund. Có thể rút đồng ý bất cứ lúc nào.
+                    </span>
+                  </label>
+                </div>
 
                 {error && (
                   <div className="p-4 bg-red-50 border border-red-200 rounded-2xl text-red-600 text-sm font-medium">{error}</div>
@@ -207,13 +229,13 @@ export default function RegisterPage() {
 
               <button
                 onClick={() => {
-                  if (!acceptedTerms) {
-                    setError("Agree to the Terms of Use and Privacy Policy before signing up with Google.");
+                  if (!acceptedTerms || !confirmAge16) {
+                    setError("Vui lòng tích đồng ý Điều khoản, Chính sách bảo mật và xác nhận độ tuổi trước khi đăng ký bằng Google.");
                     return;
                   }
                   signIn("google", { callbackUrl });
                 }}
-                disabled={!acceptedTerms}
+                disabled={!acceptedTerms || !confirmAge16}
                 className="w-full h-14 bg-white hover:bg-gray-50 border-2 border-gray-200 rounded-2xl font-bold text-gray-900 flex items-center justify-center gap-3 transition-all hover:shadow-lg hover:scale-[1.02] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <Globe size={20} className="text-blue-600" />

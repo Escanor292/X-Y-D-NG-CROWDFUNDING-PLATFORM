@@ -21,6 +21,18 @@ export async function GET() {
       take: 200,
       include: { users: { select: { id: true, email: true, name: true, role: true } } },
     });
+    const adminId = (session.user as { id?: string }).id || null;
+    void prisma.activity_logs_v2
+      .create({
+        data: {
+          userId: adminId,
+          action: "ADMIN_VIEW_KYC_LIST",
+          entityType: "kyc_info",
+          entityId: "batch",
+          details: `Admin viewed ${rows.length} KYC records`,
+        },
+      })
+      .catch(() => undefined);
     return NextResponse.json({
       items: rows.map((row) => ({
         id: row.id,

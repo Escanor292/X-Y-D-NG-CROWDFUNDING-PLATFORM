@@ -53,9 +53,9 @@ const PROMPT_PRESETS = [
   {
     id: "legal",
     title: "⚖️ Pháp lý & Minh bạch",
-    desc: "Tập trung giải thích chính sách, NĐ 93, NĐ 13 bảo vệ dữ liệu, thuế cá nhân.",
+    desc: "Tập trung giải thích chính sách, NĐ 93, Luật BVDLCN 91/2025/QH15 & NĐ 356/2025/NĐ-CP, thuế cá nhân.",
     prompt: `Phong cách: Chuyên viên tư vấn pháp lý và minh bạch tài chính.
-- Giải thích chuẩn xác về Quỹ Escrow giữ hộ 7 ngày, quy chế sàn TMĐT và bảo vệ dữ liệu cá nhân NĐ 13/2023.
+- Giải thích chuẩn xác về Quỹ Escrow giữ hộ 7 ngày, quy chế sàn TMĐT và Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 (Nghị định 356/2025/NĐ-CP).
 - Trả lời khách quan, rõ ràng, giúp người dùng an tâm tuyệt đối về sự minh bạch.`,
   },
   {

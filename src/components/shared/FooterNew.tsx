@@ -4,6 +4,7 @@ import Link from "next/link";
 import BrandMark from "@/components/layout/BrandMark";
 import { SiteLogo } from "@/components/layout/SiteLogo";
 import { useI18n } from "@/i18n";
+import { openCookieSettings } from "@/lib/analytics-client";
 
 export default function FooterNew({
   logoUrl = null,
@@ -60,6 +61,19 @@ export default function FooterNew({
             <Link href="/policy/privacy" className="block cursor-pointer transition hover:opacity-100">
               {t("footer.privacy")}
             </Link>
+            <Link href="/policy/cookies" className="block cursor-pointer transition hover:opacity-100">
+              Chính sách Cookie
+            </Link>
+            <Link href="/dashboard/privacy" className="block cursor-pointer transition hover:opacity-100">
+              Quyền riêng tư & Dữ liệu
+            </Link>
+            <button
+              type="button"
+              onClick={openCookieSettings}
+              className="block cursor-pointer text-left transition hover:opacity-100"
+            >
+              Cài đặt Cookie
+            </button>
             <Link href="/huong-dan/thue" className="block cursor-pointer transition hover:opacity-100">
               {t("footer.taxGuide")}
             </Link>

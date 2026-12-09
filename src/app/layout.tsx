@@ -7,6 +7,7 @@ import { CartProvider } from "@/components/products/CartProvider";
 import { SiteFrame } from "@/components/layout/SiteFrame";
 import ThemedToaster from "@/components/layout/ThemedToaster";
 import { Ga4Script } from "@/components/seo/Ga4Script";
+import { CookieConsentBanner } from "@/components/shared/CookieConsentBanner";
 import { getGa4MeasurementId, getSystemBanner } from "@/lib/platform-settings";
 import { DEFAULT_OG_PATH, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, getSiteUrl } from "@/lib/seo";
 import { PREFERENCE_BOOTSTRAP_SCRIPT } from "@/lib/preferences";
@@ -199,6 +200,7 @@ export default async function RootLayout({
         <Providers>
           <CartProvider>
             <ThemedToaster />
+            <CookieConsentBanner />
             <SiteFrame
               logoUrl={brand.logoUrl}
               hideWordmark={brand.hideWordmark}

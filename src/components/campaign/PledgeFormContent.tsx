@@ -122,6 +122,7 @@ const PledgeFormContent = memo(function PledgeFormContent({
     const [displayCustomAmount, setDisplayCustomAmount] = useState("100.000");
     const [tipPercent, setTipPercent] = useState(5);
     const [isAnonymous, setIsAnonymous] = useState(false);
+    const [acceptedPledgeConsent, setAcceptedPledgeConsent] = useState(false);
     const [displayName, setDisplayName] = useState("");
     const [guestEmail, setGuestEmail] = useState("");
     const [shippingAddress, setShippingAddress] = useState("");
@@ -470,9 +471,24 @@ const PledgeFormContent = memo(function PledgeFormContent({
                         </div>
                     </div>
 
+                    <label className="flex items-start gap-2.5 rounded-xl border border-gray-200 bg-gray-50 p-3 text-xs text-gray-700 leading-relaxed cursor-pointer">
+                        <input
+                            type="checkbox"
+                            checked={acceptedPledgeConsent}
+                            onChange={(event) => setAcceptedPledgeConsent(event.target.checked)}
+                            className="mt-0.5 h-4 w-4 accent-emerald-600"
+                        />
+                        <span>
+                            Tôi đồng ý cho Tử Tế Fund xử lý thông tin liên hệ/giao nhận (và chia sẻ cho Creator, đơn vị vận chuyển GHN nếu có quà vật lý) theo{" "}
+                            <a href="/policy/privacy" target="_blank" rel="noreferrer" className="font-semibold text-pgreen underline">
+                                Chính sách Bảo vệ Dữ liệu Cá nhân (Luật 91/2025/QH15)
+                            </a>.
+                        </span>
+                    </label>
+
                     <button
                         type="submit"
-                        disabled={loading || productSubtotal < 50000 || (isRewardDonation && !isAuthenticated)}
+                        disabled={loading || productSubtotal < 50000 || (isRewardDonation && !isAuthenticated) || !acceptedPledgeConsent}
                         data-btn-type="gradient"
                         className="w-full gradient-green disabled:opacity-50 font-semibold py-3.5 rounded-xl transition hover:brightness-105"
                         style={{ color: "var(--app-btn-gradient-active-fg, var(--app-btn-gradient-fg, #ffffff))" }}

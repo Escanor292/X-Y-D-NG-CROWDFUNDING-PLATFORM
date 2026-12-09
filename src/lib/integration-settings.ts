@@ -1,4 +1,38 @@
 import { getPlatformSetting, setPlatformSetting } from "@/lib/platform-settings";
+import { decryptField, encryptField } from "@/lib/compliance/field-crypto";
+
+const SECRET_KEYS = [
+  "cloudinaryApiSecret",
+  "resendApiKey",
+  "shopeeWebhookSecret",
+  "cronSecret",
+  "assistantTelemetryReadKey",
+  "fptEkycApiKey",
+  "vnptEkycClientSecret",
+  "vneidApiKey",
+  "sepayWebhookApiKey",
+  "sepayApiToken",
+] as const;
+
+function decryptSecrets(obj: Partial<IntegrationSettings>): Partial<IntegrationSettings> {
+  const copy = { ...obj };
+  for (const key of SECRET_KEYS) {
+    if (typeof copy[key] === "string" && copy[key]) {
+      copy[key] = decryptField(copy[key] as string, "integration-settings");
+    }
+  }
+  return copy;
+}
+
+function encryptSecrets(obj: IntegrationSettings): IntegrationSettings {
+  const copy = { ...obj };
+  for (const key of SECRET_KEYS) {
+    if (copy[key]) {
+      copy[key] = encryptField(copy[key], "integration-settings");
+    }
+  }
+  return copy;
+}
 
 export const INTEGRATION_SETTINGS_KEY = "integration_settings";
 
@@ -190,7 +224,7 @@ export async function readIntegrationSettings(): Promise<IntegrationSettings> {
   const raw = await getPlatformSetting(INTEGRATION_SETTINGS_KEY);
   if (!raw) return normalizeIntegrationSettings(null);
   try {
-    return normalizeIntegrationSettings(JSON.parse(raw) as Partial<IntegrationSettings>);
+    return normalizeIntegrationSettings(decryptSecrets(JSON.parse(raw) as Partial<IntegrationSettings>));
   } catch {
     return normalizeIntegrationSettings(null);
   }
@@ -198,7 +232,7 @@ export async function readIntegrationSettings(): Promise<IntegrationSettings> {
 
 export async function saveIntegrationSettings(input: Partial<IntegrationSettings>): Promise<IntegrationSettings> {
   const next = normalizeIntegrationSettings(input);
-  await setPlatformSetting(INTEGRATION_SETTINGS_KEY, JSON.stringify(next));
+  await setPlatformSetting(INTEGRATION_SETTINGS_KEY, JSON.stringify(encryptSecrets(next)));
   return next;
 }
 

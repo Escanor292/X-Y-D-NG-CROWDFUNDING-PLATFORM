@@ -26,6 +26,8 @@ export async function POST(req: NextRequest) {
 
     const formData = await req.formData();
     const file = formData.get("file") as File;
+    const purpose = String(formData.get("purpose") || "").trim().toLowerCase();
+    const isKyc = purpose === "kyc";
 
     if (!file) {
       return NextResponse.json({ error: "No file uploaded" }, { status: 400 });
@@ -57,7 +59,8 @@ export async function POST(req: NextRequest) {
       cloudinary.uploader.upload_stream(
         {
           resource_type: "auto",
-          folder: "crowdfund-vn",
+          folder: isKyc ? "crowdfund-vn-kyc" : "crowdfund-vn",
+          type: isKyc ? "authenticated" : "upload",
           transformation: isVideo
             ? [
                 { width: 1280, crop: "limit" },
@@ -77,10 +80,15 @@ export async function POST(req: NextRequest) {
       ).end(buffer);
     });
 
+    const resolvedUrl = isKyc
+      ? `/api/admin/kyc/media?publicId=${encodeURIComponent(result.public_id)}`
+      : result.secure_url;
+
     return NextResponse.json({
-      secure_url: result.secure_url,
-      url: result.secure_url,
+      secure_url: resolvedUrl,
+      url: resolvedUrl,
       publicId: result.public_id,
+      authenticated: isKyc,
       width: result.width,
       height: result.height,
       format: result.format

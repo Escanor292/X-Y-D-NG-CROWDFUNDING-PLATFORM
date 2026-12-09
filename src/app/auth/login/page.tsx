@@ -29,6 +29,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [acceptedGoogleTerms, setAcceptedGoogleTerms] = useState(false);
 
   useEffect(() => {
     if (!queryError) return;
@@ -177,10 +178,33 @@ export default function LoginPage() {
             </div>
           </div>
 
+          <label className="mb-3 flex items-start gap-2.5 text-xs text-gray-600 leading-relaxed cursor-pointer">
+            <input
+              type="checkbox"
+              checked={acceptedGoogleTerms}
+              onChange={(e) => setAcceptedGoogleTerms(e.target.checked)}
+              className="mt-0.5 h-4 w-4 rounded border-gray-300 text-pgreen focus:ring-pgreen"
+            />
+            <span>
+              Tôi đồng ý với{" "}
+              <Link href="/policy/terms" target="_blank" className="text-pgreen font-semibold hover:underline">Điều khoản sử dụng</Link>
+              {" và "}
+              <Link href="/policy/privacy" target="_blank" className="text-pgreen font-semibold hover:underline">Chính sách Bảo vệ Dữ liệu Cá nhân</Link>
+              {" "}(Luật 91/2025/QH15) khi tiếp tục bằng Google.
+            </span>
+          </label>
+
           <Button
             variant="outline"
-            className="w-full h-12 flex items-center justify-center gap-3 glass border border-gray-200 rounded-2xl font-semibold text-gray-700 hover:border-pgreen hover:text-pgreen transition-all"
-            onClick={() => signIn("google", { callbackUrl })}
+            disabled={!acceptedGoogleTerms}
+            className="w-full h-12 flex items-center justify-center gap-3 glass border border-gray-200 rounded-2xl font-semibold text-gray-700 hover:border-pgreen hover:text-pgreen transition-all disabled:opacity-50"
+            onClick={() => {
+              if (!acceptedGoogleTerms) {
+                setError("Vui lòng tích đồng ý Điều khoản & Chính sách bảo mật trước khi tiếp tục bằng Google.");
+                return;
+              }
+              signIn("google", { callbackUrl });
+            }}
           >
             <Globe className="h-5 w-5" />
             Continue with Google

@@ -5,18 +5,35 @@ import { isSensitiveAnalyticsPath, normalizeAnalyticsPath } from "@/lib/analytic
 
 const CONSENT_KEY = "tutefund-product-analytics-consent-v1";
 const SESSION_KEY = "tutefund-product-analytics-session-v1";
+export const ANALYTICS_CONSENT_EVENT = "tutefund:analytics-consent-changed";
+export const OPEN_COOKIE_SETTINGS_EVENT = "tutefund:open-cookie-settings";
 
 function storageAvailable(kind: "localStorage" | "sessionStorage" = "localStorage") {
   return typeof window !== "undefined" && typeof window[kind] !== "undefined";
 }
 
+export function getProductAnalyticsConsentState(): "granted" | "denied" | "unset" {
+  if (!storageAvailable()) return "unset";
+  const value = localStorage.getItem(CONSENT_KEY);
+  if (value === "granted" || value === "denied") return value;
+  return "unset";
+}
+
 export function getProductAnalyticsConsent() {
-  if (!storageAvailable()) return false;
-  return localStorage.getItem(CONSENT_KEY) !== "denied";
+  return getProductAnalyticsConsentState() === "granted";
 }
 
 export function setProductAnalyticsConsent(enabled: boolean) {
-  if (storageAvailable()) localStorage.setItem(CONSENT_KEY, enabled ? "granted" : "denied");
+  if (storageAvailable()) {
+    localStorage.setItem(CONSENT_KEY, enabled ? "granted" : "denied");
+    window.dispatchEvent(new CustomEvent(ANALYTICS_CONSENT_EVENT, { detail: { enabled } }));
+  }
+}
+
+export function openCookieSettings() {
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent(OPEN_COOKIE_SETTINGS_EVENT));
+  }
 }
 
 export function getAnalyticsSessionId() {

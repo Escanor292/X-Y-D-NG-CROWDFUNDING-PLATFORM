@@ -7,6 +7,7 @@ import { commandRefusal, isCommandLikeRequest } from "@/lib/assistant-safety";
 import { userHasPermission } from "@/lib/permissions";
 import { arePlatformAssistantWidgetsEnabled } from "@/lib/platform-ai-status";
 import { redisRateLimit } from "@/lib/redis";
+import { redactPiiForAi } from "@/lib/compliance/pii-redact";
 
 const MAX_QUESTION_CHARS = 1_200;
 const MAX_CONTEXT_CHARS = 28_000;
@@ -80,7 +81,7 @@ export async function POST(request: NextRequest) {
     if (commandLike) return NextResponse.json({ answer: commandRefusal(locale) }, { headers: { "Cache-Control": "no-store" } });
     const context = JSON.stringify(sanitize({ page: body?.page, publicData: body?.publicData }), null, 2).slice(0, MAX_CONTEXT_CHARS);
     const sources = Array.isArray(body?.sources) ? body.sources.filter((source: unknown) => source && typeof source === "object" && typeof (source as { href?: unknown }).href === "string" && String((source as { href: string }).href).startsWith("/")).slice(0, 6).map((source: { label?: unknown; href: string }) => ({ label: typeof source.label === "string" ? source.label.slice(0, 120) : "Public source", href: source.href.slice(0, 300) })) : [];
-    const input = `User question:\n${question}\n\n<public_data>\n${context}\n</public_data>`;
+    const input = `User question:\n${redactPiiForAi(question)}\n\n<public_data>\n${redactPiiForAi(context)}\n</public_data>`;
     const scope: AssistantScope = body?.scope === "quick" ? "quick" : "platform";
     const stored = await getAssistantConfig();
     if (!stored.enabled || (scope === "quick" ? !stored.quickEnabled : !stored.platformEnabled)) {

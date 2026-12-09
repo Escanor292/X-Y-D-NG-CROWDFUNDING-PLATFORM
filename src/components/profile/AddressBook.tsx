@@ -173,10 +173,15 @@ const AddressBook = forwardRef<AddressBookHandle, AddressBookProps>(function Add
             Use as the default shipping address
           </label>
           {mode === "manage" && (
-            <label className="flex items-center gap-2 text-xs text-gray-600">
-              <input type="checkbox" checked={isPublic} onChange={(event) => setIsPublic(event.target.checked)} />
-              Show this address on the profile
-            </label>
+            <div className="space-y-1">
+              <label className="flex items-center gap-2 text-xs text-gray-600">
+                <input type="checkbox" checked={isPublic} onChange={(event) => setIsPublic(event.target.checked)} />
+                Hiển thị công khai địa chỉ này trên hồ sơ cá nhân
+              </label>
+              <p className="text-[11px] text-amber-700 pl-5">
+                Cảnh báo quyền riêng tư: chỉ bật nếu đây là địa chỉ cửa hàng/trụ sở công khai, không bật với địa chỉ nhà riêng.
+              </p>
+            </div>
           )}
           <button type="button" disabled={pending || !draft} onClick={addAddress} className="rounded-full border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-800 disabled:opacity-50">
             Save to profile

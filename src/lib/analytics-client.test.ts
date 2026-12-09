@@ -7,6 +7,14 @@ describe("product analytics client", () => {
     jest.clearAllMocks();
   });
 
+  it("blocks events by default before explicit opt-in consent", () => {
+    const fetchMock = jest.fn().mockResolvedValue({ ok: true });
+    global.fetch = fetchMock;
+    expect(getProductAnalyticsConsent()).toBe(false);
+    recordProductAnalytics({ eventName: "PAGE_VIEW", path: "/campaigns/demo" });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
   it("does not send events when consent is denied", () => {
     const fetchMock = jest.fn().mockResolvedValue({ ok: true });
     global.fetch = fetchMock;

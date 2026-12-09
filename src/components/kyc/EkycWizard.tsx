@@ -194,9 +194,9 @@ export function EkycWizard({
       {qrNote && <div className="rounded-2xl border border-emerald-100 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">{qrNote}</div>}
       {step === 0 && (
         <section className="rounded-3xl border bg-white p-8 shadow-sm">
-          <h2 className="mb-3 text-2xl font-black">Agree to data processing</h2>
-          <p className="mb-4 text-gray-600">Citizen ID photos and the portrait are used only to identify you under Decree 13/2023/ND-CP. The QR code on the back fills in the form and does not query the Ministry of Public Security database.</p>
-          <label className="mb-6 flex items-start gap-3 text-sm"><input type="checkbox" className="mt-1" checked={consent} onChange={(e) => setConsent(e.target.checked)} /> I agree to processing of my ID documents and face photo.</label>
+          <h2 className="mb-3 text-2xl font-black">Đồng ý xử lý dữ liệu cá nhân nhạy cảm (eKYC)</h2>
+          <p className="mb-4 text-gray-600">Ảnh CCCD và ảnh chân dung (dữ liệu sinh trắc học) chỉ được dùng để định danh tài khoản theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 và Nghị định 356/2025/NĐ-CP. Mã QR mặt sau chỉ dùng để điền biểu mẫu, không truy vấn CSDL Bộ Công an. Ảnh được lưu riêng tư và có thể yêu cầu xóa theo Chính sách bảo mật.</p>
+          <label className="mb-6 flex items-start gap-3 text-sm"><input type="checkbox" className="mt-1" checked={consent} onChange={(e) => setConsent(e.target.checked)} /> Tôi đồng ý cho Tử Tế Fund thu thập và xử lý giấy tờ tùy thân, ảnh khuôn mặt cho mục đích xác minh danh tính.</label>
           <Button onClick={startSession} disabled={busy} className="h-12 bg-emerald-700 hover:bg-emerald-800">{busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />} Start verification</Button>
         </section>
       )}

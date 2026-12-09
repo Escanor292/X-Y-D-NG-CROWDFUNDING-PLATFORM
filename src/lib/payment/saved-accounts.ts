@@ -1,6 +1,7 @@
 import "server-only";
 import { executeRaw, queryRaw } from "@/lib/sql/raw";
 import { cleanRefundAccount, type RefundAccount } from "@/lib/payment/refund-account";
+import { decryptField, encryptField } from "@/lib/compliance/field-crypto";
 
 /**
  * Payment accounts a user saves once and reuses later: bank accounts and e-wallets.
@@ -29,7 +30,7 @@ function ensureTable() {
   userId NVARCHAR(450) NOT NULL,
   label NVARCHAR(120) NOT NULL,
   bankName NVARCHAR(120) NOT NULL,
-  accountNumber NVARCHAR(64) NOT NULL,
+  accountNumber NVARCHAR(250) NOT NULL,
   accountHolder NVARCHAR(120) NOT NULL,
   isDefault BIT NOT NULL DEFAULT 0,
   kind NVARCHAR(16) NOT NULL DEFAULT 'BANK',
@@ -37,6 +38,11 @@ function ensureTable() {
 )`);
     // A database created before wallets were allowed has no kind column yet.
     await executeRaw(`ALTER TABLE saved_payment_accounts ADD COLUMN IF NOT EXISTS kind NVARCHAR(16)`);
+    try {
+      await executeRaw(`ALTER TABLE saved_payment_accounts ALTER COLUMN accountNumber NVARCHAR(250) NOT NULL`);
+    } catch {
+      // Ignore if column already widened or provider syntax differs
+    }
     await executeRaw(
       `CREATE INDEX IF NOT EXISTS ix_saved_payment_accounts_user ON saved_payment_accounts (userId)`,
     );
@@ -106,15 +112,18 @@ export async function listSavedAccounts(userId: string): Promise<SavedAccount[]>
        FROM saved_payment_accounts WHERE userId = $1 ORDER BY isDefault DESC, createdAt DESC`,
       userId,
     );
-    return rows.map((row) => ({
-      id: row.id,
-      label: cleanLabel(row.label, defaultLabel(row)),
-      bankName: row.bankName,
-      accountNumber: row.accountNumber,
-      accountHolder: row.accountHolder,
-      isDefault: Boolean(row.isDefault),
-      kind: row.kind === "WALLET" ? "WALLET" : "BANK",
-    }));
+    return rows.map((row) => {
+      const plainAccountNumber = decryptField(row.accountNumber, "saved-accounts");
+      return {
+        id: row.id,
+        label: cleanLabel(row.label, defaultLabel({ ...row, accountNumber: plainAccountNumber })),
+        bankName: row.bankName,
+        accountNumber: plainAccountNumber,
+        accountHolder: row.accountHolder,
+        isDefault: Boolean(row.isDefault),
+        kind: row.kind === "WALLET" ? "WALLET" : "BANK",
+      };
+    });
   } catch {
     return [];
   }
@@ -145,31 +154,26 @@ export async function saveAccount(userId: string, input: SaveAccountInput): Prom
   if (!account) return null;
   await ensureTable();
 
-  const existing = await queryRaw<Array<{ id: string; isDefault: boolean | number }>>(
-    `SELECT id, isDefault FROM saved_payment_accounts
-     WHERE userId = $1 AND accountNumber = $2 AND bankName = $3`,
-    userId,
-    account.accountNumber,
-    account.bankName,
+  const currentList = await listSavedAccounts(userId);
+  const existingRow = currentList.find(
+    (item) => item.bankName === account.bankName && item.accountNumber === account.accountNumber,
   );
-  const count = await queryRaw<Array<{ total: number }>>(
-    `SELECT COUNT(*) AS total FROM saved_payment_accounts WHERE userId = $1`,
-    userId,
-  );
-  const first = Number(count[0]?.total || 0) === 0;
+  const first = currentList.length === 0;
   const wantedDefault = input.isDefault === true || first;
-  const id = existing[0]?.id || input.id || crypto.randomUUID();
+  const id = existingRow?.id || input.id || crypto.randomUUID();
   const label = cleanLabel(input.label, defaultLabel(account));
+  const encryptedNumber = encryptField(account.accountNumber, "saved-accounts");
 
   const kind: SavedAccountKind = input.kind === "WALLET" ? "WALLET" : "BANK";
 
-  if (existing.length > 0) {
+  if (existingRow) {
     await executeRaw(
       `UPDATE saved_payment_accounts
-       SET label = $1, accountHolder = $2, isDefault = $3, kind = $4 WHERE id = $5 AND userId = $6`,
+       SET label = $1, accountNumber = $2, accountHolder = $3, isDefault = $4, kind = $5 WHERE id = $6 AND userId = $7`,
       label,
+      encryptedNumber,
       account.accountHolder,
-      wantedDefault || Boolean(existing[0].isDefault) ? 1 : 0,
+      wantedDefault || existingRow.isDefault ? 1 : 0,
       kind,
       id,
       userId,
@@ -182,7 +186,7 @@ export async function saveAccount(userId: string, input: SaveAccountInput): Prom
       userId,
       label,
       account.bankName,
-      account.accountNumber,
+      encryptedNumber,
       account.accountHolder,
       wantedDefault ? 1 : 0,
       kind,

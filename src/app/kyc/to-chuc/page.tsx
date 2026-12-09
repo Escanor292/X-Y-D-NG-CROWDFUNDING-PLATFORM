@@ -22,6 +22,7 @@ export default function OrganizationUpgradePage() {
   const [ekycEnabled, setEkycEnabled] = useState(false);
   const [kycStatus, setKycStatus] = useState<string | null>(null);
   const [ekycDone, setEkycDone] = useState(false);
+  const [kycConsent, setKycConsent] = useState(false);
   const [qrNote, setQrNote] = useState("");
   const [form, setForm] = useState({
     taxCode: "", companyName: "", companyAddress: "", representative: "",
@@ -106,6 +107,10 @@ export default function OrganizationUpgradePage() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!kycConsent) {
+      toast.error("Vui lòng tích đồng ý xử lý dữ liệu cá nhân nhạy cảm theo Luật 91/2025/QH15.");
+      return;
+    }
     if (!form.taxCode || !form.companyName || !form.businessLicense) {
       toast.error("Tax ID, company name, and business registration file required");
       return;
@@ -214,7 +219,13 @@ export default function OrganizationUpgradePage() {
                 </div>
               </section>
             )}
-            <Button type="submit" disabled={busy} className="h-12 w-full bg-emerald-700 hover:bg-emerald-800">
+            <label className="flex items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 text-xs text-gray-700 leading-relaxed cursor-pointer">
+              <input type="checkbox" checked={kycConsent} onChange={(e) => setKycConsent(e.target.checked)} className="mt-0.5 h-4 w-4 accent-emerald-700" />
+              <span>
+                Tôi đồng ý cho Tử Tế Fund thu thập và xử lý hồ sơ pháp lý doanh nghiệp, CCCD người đại diện và tài khoản ngân hàng (dữ liệu cá nhân nhạy cảm) cho mục đích định danh Creator và giải ngân theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15.
+              </span>
+            </label>
+            <Button type="submit" disabled={busy || !kycConsent} className="h-12 w-full bg-emerald-700 hover:bg-emerald-800">
               {busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />} Submit business profile
             </Button>
           </form>

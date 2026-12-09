@@ -25,6 +25,7 @@ export default function SavedAccountsManager() {
   const [accountHolder, setAccountHolder] = useState("");
   const [makeDefault, setMakeDefault] = useState(false);
   const [adding, setAdding] = useState(false);
+  const [bankConsent, setBankConsent] = useState(false);
 
   const load = useCallback(async () => {
     const response = await fetch("/api/payment/saved-accounts").catch(() => null);
@@ -73,8 +74,17 @@ export default function SavedAccountsManager() {
 
   /** One save per account: the same bank and number is updated, a new pair becomes a new row. */
   async function add() {
+    if (!bankConsent) {
+      setError("Vui lòng tích đồng ý lưu trữ tài khoản ngân hàng/ví điện tử cho mục đích hoàn tiền và giải ngân.");
+      return;
+    }
     setError("");
     setAdding(true);
+    void fetch("/api/me/consents", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ purpose: "BANK_ACCOUNT_SAVE", granted: true }),
+    }).catch(() => undefined);
     try {
       const response = await fetch("/api/payment/saved-accounts", {
         method: "POST",
@@ -258,6 +268,17 @@ export default function SavedAccountsManager() {
             />
           </label>
         </div>
+        <label className="mt-3 flex items-start gap-2 rounded-xl border border-emerald-200/70 bg-emerald-50/40 p-2.5 text-xs text-slate-700 cursor-pointer">
+          <input
+            type="checkbox"
+            checked={bankConsent}
+            onChange={(event) => setBankConsent(event.target.checked)}
+            className="mt-0.5 h-3.5 w-3.5 accent-emerald-600"
+          />
+          <span>
+            Tôi đồng ý lưu số tài khoản/ví (được mã hóa AES-256-GCM) chỉ để nhận hoàn tiền hoặc giải ngân theo Luật 91/2025/QH15 và có thể xóa bất kỳ lúc nào.
+          </span>
+        </label>
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
           <label className="flex items-center gap-2 text-xs text-slate-600">
             <input
@@ -272,7 +293,7 @@ export default function SavedAccountsManager() {
           <button
             type="button"
             onClick={add}
-            disabled={!ready || adding}
+            disabled={!ready || adding || !bankConsent}
             className="inline-flex items-center gap-1 rounded-xl bg-pgreen px-4 py-2 text-sm font-bold text-white hover:bg-emerald-700 disabled:opacity-50"
           >
             {adding ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />} Save

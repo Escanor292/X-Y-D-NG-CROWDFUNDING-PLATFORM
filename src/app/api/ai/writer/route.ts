@@ -14,6 +14,7 @@ import {
   personalAssistantConfig,
 } from "@/lib/ai/user-ai";
 import { redisRateLimit } from "@/lib/redis";
+import { redactPiiForAi } from "@/lib/compliance/pii-redact";
 
 /**
  * Short writing jobs for creators and admins: campaign copy, progress updates, blog drafts,
@@ -134,8 +135,9 @@ export async function POST(request: NextRequest) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 30_000);
   try {
+    const safePrompt = redactPiiForAi(prompt);
     const text = await completeAssistantText(
-      prompt,
+      safePrompt,
       withAssistantScope(config, "quick"),
       controller.signal,
       locale,

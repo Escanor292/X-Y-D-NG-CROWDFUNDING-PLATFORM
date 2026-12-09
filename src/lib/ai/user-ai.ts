@@ -32,10 +32,14 @@ export class UserAiSettingsError extends Error {
 
 function encryptionKey() {
   const secret =
+    process.env.APP_ENCRYPTION_KEY ||
     process.env.AUTH_SECRET ||
     process.env.NEXTAUTH_SECRET ||
     process.env.DATABASE_URL ||
-    "tutefund-local-development";
+    (process.env.NODE_ENV === "production" ? "" : "tutefund-local-development");
+  if (!secret) {
+    throw new Error("Missing encryption secret in production.");
+  }
   return crypto.createHash("sha256").update(`tutefund-user-ai:${secret}`).digest();
 }
 

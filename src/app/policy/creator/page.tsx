@@ -44,6 +44,20 @@ export default function CreatorTermsPage() {
           .
         </p>
       </PolicyCard>
+
+      <PolicyCard title="5. Bảo vệ dữ liệu cá nhân & Phụ lục xử lý dữ liệu (DPA — Luật 91/2025/QH15)">
+        <ul className="list-disc pl-5 space-y-2">
+          <li>
+            <strong>Phân định vai trò:</strong> Creator là <em>Bên Kiểm soát dữ liệu</em> đối với toàn bộ nội dung, hình ảnh, thông tin người thụ hưởng đăng tải trên trang chiến dịch/blog. Khi nhận thông tin giao hàng (họ tên, SĐT, địa chỉ, email) của Backer từ nền tảng, Creator chỉ được xử lý đúng mục đích giao quà/thực hiện cam kết chiến dịch.
+          </li>
+          <li>
+            <strong>Cam kết nguồn dữ liệu hợp lệ:</strong> Creator cam kết đã có sự đồng ý rõ ràng, hợp lệ của cá nhân (hoặc cha mẹ/người giám hộ nếu có dữ liệu trẻ em, người bệnh) trước khi đăng tải thông tin, hình ảnh, giấy tờ lên nền tảng, và tự chịu trách nhiệm bồi hoàn nếu phát sinh khiếu nại hoặc xử phạt hành chính.
+          </li>
+          <li>
+            <strong>Nghiêm cấm lạm dụng:</strong> Cấm tuyệt đối hành vi mua bán, chia sẻ trái phép, tải xuống hàng loạt để tiếp thị/spam hoặc lưu giữ quá thời hạn cần thiết đối với dữ liệu cá nhân của Backer.
+          </li>
+        </ul>
+      </PolicyCard>
     </PolicyShell>
   );
 }

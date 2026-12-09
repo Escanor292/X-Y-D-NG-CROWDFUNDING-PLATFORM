@@ -70,9 +70,20 @@ export default function TermsPage() {
         </p>
       </PolicyCard>
 
-      <PolicyCard title="7. Changes to the terms">
+      <PolicyCard title="7. Thay đổi điều khoản & bảo vệ dữ liệu cá nhân">
         <p>
-          The marketplace may update these terms when features or the legal framework change. The new version is posted on this page. Continuing to use the service after it is posted means you accept the update.
+          Nền tảng có thể cập nhật điều khoản này khi tính năng hoặc khung pháp lý thay đổi (bao gồm Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 và Nghị định 356/2025/NĐ-CP). Phiên bản mới kèm ngày hiệu lực sẽ được thông báo công khai qua email/thông báo trên hệ thống trước khi áp dụng. Đối với mọi thay đổi mở rộng mục đích xử lý dữ liệu cá nhân, nền tảng sẽ yêu cầu bạn xác nhận đồng ý lại một cách chủ động thay vì mặc định chấp thuận.
+        </p>
+        <p>
+          Xem chi tiết quyền dữ liệu cá nhân tại{" "}
+          <Link href="/policy/privacy" className="text-pgreen font-bold hover:underline">
+            Chính sách Bảo vệ Dữ liệu Cá nhân
+          </Link>{" "}
+          và quản lý tùy chọn tại{" "}
+          <Link href="/dashboard/privacy" className="text-pgreen font-bold hover:underline">
+            Trung tâm Quyền riêng tư
+          </Link>
+          .
         </p>
       </PolicyCard>
     </PolicyShell>
