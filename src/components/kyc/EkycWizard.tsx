@@ -204,7 +204,7 @@ export function EkycWizard({
         <section className="rounded-3xl border bg-white p-8 shadow-sm">
           <h2 className="mb-2 text-2xl font-black">CCCD front</h2>
           <p className="mb-4 text-sm text-gray-500">Capture all 4 corners clearly. The QR is on the back, so this step mainly saves the photo.</p>
-          <ImageUpload value={frontImageUrl} onChange={setFrontImageUrl} onFile={(file) => scanQr(file, "truoc")} capture />
+          <ImageUpload value={frontImageUrl} onChange={setFrontImageUrl} onFile={(file) => scanQr(file, "truoc")} capture purpose="kyc" />
           <div className="mt-6 flex gap-3"><Button variant="outline" onClick={() => setStep(0)}>Again</Button><Button disabled={!frontImageUrl} className="bg-emerald-700 hover:bg-emerald-800" onClick={() => setStep(2)}>Next</Button></div>
         </section>
       )}
@@ -212,7 +212,7 @@ export function EkycWizard({
         <section className="rounded-3xl border bg-white p-8 shadow-sm">
           <h2 className="mb-2 text-2xl font-black">CCCD back — scan QR</h2>
           <p className="mb-4 text-sm text-gray-500">Clearly capture the QR code in the corner of the card. The system reads the QR and fills in the citizen ID number, full name, date of birth, and address.</p>
-          <ImageUpload value={backImageUrl} onChange={setBackImageUrl} onFile={(file) => scanQr(file, "sau")} capture label="Back photo (with QR)" />
+          <ImageUpload value={backImageUrl} onChange={setBackImageUrl} onFile={(file) => scanQr(file, "sau")} capture label="Back photo (with QR)" purpose="kyc" />
           <div className="mt-6 flex gap-3"><Button variant="outline" onClick={() => setStep(1)}>Again</Button><Button disabled={!backImageUrl} className="bg-emerald-700 hover:bg-emerald-800" onClick={() => setStep(3)}>Next</Button></div>
         </section>
       )}
@@ -224,7 +224,7 @@ export function EkycWizard({
             <Button variant="outline" onClick={startCamera}>Open camera</Button>
             <Button disabled={!camReady || busy} className="bg-emerald-700 hover:bg-emerald-800" onClick={captureSelfie}>Capture</Button>
           </div>
-          <ImageUpload value={selfieImageUrl} onChange={setSelfieImageUrl} capture="user" />
+          <ImageUpload value={selfieImageUrl} onChange={setSelfieImageUrl} capture="user" purpose="kyc" />
           <div className="mt-6 flex gap-3"><Button variant="outline" onClick={() => setStep(2)}>Again</Button><Button disabled={!selfieImageUrl || busy} className="bg-emerald-700 hover:bg-emerald-800" onClick={analyze}>{busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />} Analyze P1</Button></div>
         </section>
       )}

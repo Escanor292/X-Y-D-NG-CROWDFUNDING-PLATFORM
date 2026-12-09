@@ -199,8 +199,8 @@ export default function OrganizationUpgradePage() {
                 <Input placeholder="Payout account number" value={form.bankAccount} onChange={(e) => setForm({ ...form, bankAccount: e.target.value })} />
                 <Input placeholder="Bank" value={form.bankName} onChange={(e) => setForm({ ...form, bankName: e.target.value })} />
               </div>
-              <ImageUpload label="Business registration certificate" value={form.businessLicense} onChange={(url) => setForm({ ...form, businessLicense: url })} />
-              <ImageUpload label="Letter of authorization (if needed)" value={form.authorizationUrl} onChange={(url) => setForm({ ...form, authorizationUrl: url })} />
+              <ImageUpload label="Business registration certificate" value={form.businessLicense} onChange={(url) => setForm({ ...form, businessLicense: url })} purpose="kyc" />
+              <ImageUpload label="Letter of authorization (if needed)" value={form.authorizationUrl} onChange={(url) => setForm({ ...form, authorizationUrl: url })} purpose="kyc" />
             </section>
             {!ekycEnabled && (
               <section className="rounded-3xl border bg-white p-6 space-y-4">
@@ -214,8 +214,8 @@ export default function OrganizationUpgradePage() {
                   <StructuredAddressForm onValue={(value) => setForm((prev) => ({ ...prev, permanentAddress: value.line }))} />
                 </div>
                 <div className="grid gap-4 md:grid-cols-2">
-                  <ImageUpload label="CCCD front" value={form.idCardFrontImage} onChange={(url) => setForm({ ...form, idCardFrontImage: url })} capture />
-                  <ImageUpload label="CCCD back (with QR)" value={form.idCardBackImage} onChange={(url) => setForm({ ...form, idCardBackImage: url })} onFile={scanBack} capture />
+                  <ImageUpload label="CCCD front" value={form.idCardFrontImage} onChange={(url) => setForm({ ...form, idCardFrontImage: url })} capture purpose="kyc" />
+                  <ImageUpload label="CCCD back (with QR)" value={form.idCardBackImage} onChange={(url) => setForm({ ...form, idCardBackImage: url })} onFile={scanBack} capture purpose="kyc" />
                 </div>
               </section>
             )}

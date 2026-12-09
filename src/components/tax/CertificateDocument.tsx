@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useId, type ReactNode } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
+import QRCode from "qrcode";
 import { formatVND } from "@/lib/utils";
 
 export type CertificateDocumentData = {
@@ -62,10 +63,37 @@ function SealStamp() {
 }
 
 function QRCodeImg({ url, size = 80 }: { url: string; size?: number }) {
-  const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&data=${encodeURIComponent(url)}&bgcolor=ffffff&color=1F4E79&margin=4`;
+  const [dataUrl, setDataUrl] = useState<string>("");
+
+  useEffect(() => {
+    let active = true;
+    QRCode.toDataURL(url, {
+      width: size,
+      margin: 1,
+      color: { dark: "#1F4E79", light: "#FFFFFF" },
+    })
+      .then((src) => {
+        if (active) setDataUrl(src);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, [url, size]);
+
+  if (!dataUrl) {
+    return (
+      <div
+        style={{ width: size, height: size }}
+        className="rounded-lg border border-pgreen/30 bg-slate-50"
+        aria-label={`Verification QR: ${url}`}
+      />
+    );
+  }
+
   return (
     <img
-      src={qrUrl}
+      src={dataUrl}
       alt={`Verification QR: ${url}`}
       width={size}
       height={size}

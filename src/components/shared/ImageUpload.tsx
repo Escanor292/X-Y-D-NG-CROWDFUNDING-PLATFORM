@@ -12,9 +12,10 @@ interface ImageUploadProps {
   className?: string;
   label?: string;
   capture?: boolean | "user" | "environment";
+  purpose?: "kyc";
 }
 
-export function ImageUpload({ value, onChange, onFile, className, label, capture }: ImageUploadProps) {
+export function ImageUpload({ value, onChange, onFile, className, label, capture, purpose }: ImageUploadProps) {
   const [isUploading, setIsUploading] = useState(false);
   const [error, setError] = useState<string>("");
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -46,6 +47,7 @@ export function ImageUpload({ value, onChange, onFile, className, label, capture
     setIsUploading(true);
     const formData = new FormData();
     formData.append("file", file);
+    if (purpose) formData.append("purpose", purpose);
 
     try {
       const res = await fetch("/api/upload", {

@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { hoursWaiting, isSlaOverdue } from "@/lib/moderation/policy";
+import { decryptField } from "@/lib/compliance/field-crypto";
+import { monitorSensitiveAccess } from "@/lib/compliance/alert";
 
 function maskId(value?: string | null) {
   if (!value) return null;
@@ -33,13 +35,14 @@ export async function GET() {
         },
       })
       .catch(() => undefined);
+    void monitorSensitiveAccess({ actorId: adminId, resource: "kyc_list", count: rows.length });
     return NextResponse.json({
       items: rows.map((row) => ({
         id: row.id,
         userId: row.userId,
         fullName: row.fullName,
         idCardType: row.idCardType,
-        idCardMasked: maskId(row.idCardNumber),
+        idCardMasked: maskId(decryptField(row.idCardNumber, "kyc-id")),
         status: row.verificationStatus,
         riskLevel: row.riskLevel,
         rejectedReason: row.rejectedReason,

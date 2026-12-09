@@ -1,4 +1,9 @@
-import { decryptField, encryptField, isEncryptedField } from "@/lib/compliance/field-crypto";
+import {
+  decryptField,
+  encryptDeterministicField,
+  encryptField,
+  isEncryptedField,
+} from "@/lib/compliance/field-crypto";
 import { redactPiiForAi } from "@/lib/compliance/pii-redact";
 
 describe("compliance field-crypto", () => {
@@ -8,6 +13,14 @@ describe("compliance field-crypto", () => {
     expect(encrypted).not.toBe(plain);
     expect(isEncryptedField(encrypted)).toBe(true);
     expect(decryptField(encrypted, "kyc")).toBe(plain);
+  });
+
+  it("supports deterministic AES-256-GCM for unique-indexed KYC ID numbers", () => {
+    const a = encryptDeterministicField("079095001234", "kyc-id");
+    const b = encryptDeterministicField("079095001234", "kyc-id");
+    expect(a).toBe(b);
+    expect(a).not.toBe("079095001234");
+    expect(decryptField(a, "kyc-id")).toBe("079095001234");
   });
 
   it("does not double-encrypt and preserves legacy plaintext on decrypt", () => {

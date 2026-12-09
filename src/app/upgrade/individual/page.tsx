@@ -250,8 +250,8 @@ export default function UpgradeIndividualPage() {
                 <Input placeholder="Place of issue" value={formData.idCardIssuePlace} onChange={(e) => setFormData({ ...formData, idCardIssuePlace: e.target.value })} />
               </div>
               <div className="grid gap-4 md:grid-cols-2">
-                <ImageUpload label="CCCD front *" value={formData.idCardFrontImage} onChange={(url) => setFormData({ ...formData, idCardFrontImage: url })} capture />
-                <ImageUpload label="CCCD back * (with QR)" value={formData.idCardBackImage} onChange={(url) => setFormData({ ...formData, idCardBackImage: url })} onFile={scanBack} capture />
+                <ImageUpload label="CCCD front *" value={formData.idCardFrontImage} onChange={(url) => setFormData({ ...formData, idCardFrontImage: url })} capture purpose="kyc" />
+                <ImageUpload label="CCCD back * (with QR)" value={formData.idCardBackImage} onChange={(url) => setFormData({ ...formData, idCardBackImage: url })} onFile={scanBack} capture purpose="kyc" />
               </div>
             </section>
             <section className="rounded-3xl border bg-white p-8 space-y-4">

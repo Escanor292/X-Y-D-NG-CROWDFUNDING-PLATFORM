@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { readIntegrationSettings } from "@/lib/integration-settings";
+import { monitorSensitiveAccess } from "@/lib/compliance/alert";
 
 /**
  * Issues a short-lived signed Cloudinary URL for private KYC media (`crowdfund-vn-kyc/*`).
@@ -67,6 +68,10 @@ export async function GET(request: NextRequest) {
       },
     })
     .catch(() => undefined);
+
+  if (isAdmin) {
+    void monitorSensitiveAccess({ actorId: user.id, resource: "kyc_media" });
+  }
 
   return NextResponse.redirect(signedUrl, {
     status: 302,

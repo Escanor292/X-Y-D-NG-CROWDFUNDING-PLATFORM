@@ -9,6 +9,7 @@ import { getEkycSession } from "@/lib/ekyc/session-store";
 import { verifyNationalId } from "@/lib/ekyc/national";
 import { getEkycPassScore, type IdCardType, type OcrFields } from "@/lib/ekyc/types";
 import { readIntegrationSettings } from "@/lib/integration-settings";
+import { encryptDeterministicField } from "@/lib/compliance/field-crypto";
 import { ekycDisabledResponse, isEkycEnabled } from "@/lib/platform-settings";
 import { storedAddress } from "@/lib/vn-address";
 
@@ -41,7 +42,8 @@ export async function POST(request: NextRequest) {
     if (!validateIDCard(fields.idCardNumber, idCardType)) {
       return NextResponse.json({ error: "ID number format is invalid." }, { status: 400 });
     }
-    const existing = await prisma.kyc_info.findFirst({ where: { idCardNumber: fields.idCardNumber, NOT: { userId } } });
+    const encryptedIdCard = encryptDeterministicField(fields.idCardNumber, "kyc-id");
+    const existing = await prisma.kyc_info.findFirst({ where: { idCardNumber: { in: [encryptedIdCard, fields.idCardNumber] }, NOT: { userId } } });
     if (existing) return NextResponse.json({ error: "This ID number is already registered to another account." }, { status: 400 });
     const permanent = storedAddress(fields.permanentAddress, "Permanent address");
     if (!permanent.ok) return NextResponse.json({ error: permanent.error }, { status: 400 });
@@ -75,7 +77,7 @@ export async function POST(request: NextRequest) {
 
     const payload = {
       fullName: fields.fullName,
-      idCardNumber: fields.idCardNumber,
+      idCardNumber: encryptedIdCard,
       idCardType,
       idCardFrontImage: frontImageUrl || null,
       idCardBackImage: backImageUrl || null,

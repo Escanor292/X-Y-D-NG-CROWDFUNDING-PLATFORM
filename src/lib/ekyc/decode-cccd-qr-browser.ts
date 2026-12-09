@@ -3,25 +3,10 @@
 import { parseCccdQr, type CccdQrParse } from "./cccd-qr";
 
 async function loadJsQR(): Promise<(data: Uint8ClampedArray, w: number, h: number, opts?: object) => { data: string } | null> {
-  const w = window as any;
-  if (typeof w.jsQR === "function") return w.jsQR;
-  await new Promise<void>((resolve, reject) => {
-    const existing = document.querySelector("script[data-jsqr]");
-    if (existing) {
-      existing.addEventListener("load", () => resolve());
-      existing.addEventListener("error", () => reject(new Error("jsQR load failed")));
-      return;
-    }
-    const script = document.createElement("script");
-    script.src = "https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js";
-    script.async = true;
-    script.dataset.jsqr = "1";
-    script.onload = () => resolve();
-    script.onerror = () => reject(new Error("jsQR load failed"));
-    document.head.appendChild(script);
-  });
-  if (typeof w.jsQR !== "function") throw new Error("jsQR unavailable");
-  return w.jsQR;
+  const mod = await import("jsqr");
+  const fn = (mod as { default?: unknown }).default ?? mod;
+  if (typeof fn !== "function") throw new Error("jsQR unavailable");
+  return fn as (data: Uint8ClampedArray, w: number, h: number, opts?: object) => { data: string } | null;
 }
 
 async function sourceToBitmap(src: File | Blob | string): Promise<ImageBitmap> {

@@ -3,6 +3,7 @@ import { auth } from "@/lib/auth";
 import prisma from "@/lib/prisma";
 import { permissionDenied, userHasPermission } from "@/lib/permissions";
 import { storedAddress } from "@/lib/vn-address";
+import { encryptDeterministicField, encryptField } from "@/lib/compliance/field-crypto";
 
 export async function POST(req: NextRequest) {
   try {
@@ -46,6 +47,8 @@ export async function POST(req: NextRequest) {
     if (!current.ok) return NextResponse.json({ error: current.error }, { status: 400 });
     const keepVerified = existingKyc?.verificationStatus === "VERIFIED";
     const nextRole = keepVerified ? "CREATOR" : "CREATOR_PENDING";
+    const encryptedIdCard = encryptDeterministicField(idCardNumber, "kyc-id");
+    const encryptedBankAccount = formData.bankAccount ? encryptField(formData.bankAccount, "user-bank") : formData.bankAccount;
     await prisma.users.update({
       where: { id: user.id },
       data: {
@@ -53,20 +56,20 @@ export async function POST(req: NextRequest) {
         bio: formData.bio,
         website: formData.website,
         phone: formData.phone,
-        bankAccount: formData.bankAccount,
+        bankAccount: encryptedBankAccount,
         bankName: formData.bankName,
         isOrganization: isOrg,
         businessLicense: formData.businessLicense || formData.taxCode || user.businessLicense,
         role: nextRole,
         approvedAt: keepVerified ? new Date() : user.approvedAt,
-        idCard: idCardNumber || user.idCard,
+        idCard: encryptedIdCard || user.idCard,
         shippingAddress: current.line || company.line || user.shippingAddress,
         updatedAt: new Date(),
       },
     });
     const kycData: any = {
       fullName,
-      idCardNumber,
+      idCardNumber: encryptedIdCard,
       idCardType: formData.idCardType || existingKyc?.idCardType || "CCCD",
       idCardFrontImage,
       idCardBackImage,

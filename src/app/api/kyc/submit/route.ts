@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { storedAddress } from "@/lib/vn-address";
+import { encryptDeterministicField } from "@/lib/compliance/field-crypto";
 import { prisma } from "@/lib/prisma";
 import { auth } from "@/lib/auth";
 import { createAuditLog } from "@/lib/audit";
@@ -57,9 +58,10 @@ export async function POST(request: NextRequest) {
     const current = storedAddress(currentAddress, "Current address");
     if (!current.ok) return NextResponse.json({ error: current.error }, { status: 400 });
 
+    const encryptedIdCard = encryptDeterministicField(idCardNumber, "kyc-id");
     const existing = await prisma.kyc_info.findFirst({
       where: {
-        idCardNumber,
+        idCardNumber: { in: [encryptedIdCard, idCardNumber] },
         NOT: { userId },
       },
     });
@@ -77,7 +79,7 @@ export async function POST(request: NextRequest) {
         id: crypto.randomUUID(),
         userId,
         fullName,
-        idCardNumber,
+        idCardNumber: encryptedIdCard,
         idCardType,
         idCardFrontImage,
         idCardBackImage,
@@ -94,7 +96,7 @@ export async function POST(request: NextRequest) {
       },
       update: {
         fullName,
-        idCardNumber,
+        idCardNumber: encryptedIdCard,
         idCardType,
         idCardFrontImage,
         idCardBackImage,
@@ -116,7 +118,7 @@ export async function POST(request: NextRequest) {
         action: "KYC_SUBMIT",
         entityType: "KYC",
         entityId: kyc.id,
-        newValue: { idCardNumber, idCardType, method: "MANUAL" },
+        newValue: { idCardMasked: `****${String(idCardNumber).slice(-4)}`, idCardType, method: "MANUAL" },
         ipAddress: request.headers.get("x-forwarded-for") || null,
         userAgent: request.headers.get("user-agent") || null,
       });
