@@ -141,11 +141,12 @@ export const ADMIN_CLUSTERS: AdminCluster[] = [
     label: 'Settings',
     icon: Settings,
     primaryHref: '/dashboard/admin/design-system',
-    matchPaths: ['/dashboard/admin/design-system', '/dashboard/admin/templates', '/dashboard/admin/system'],
+    matchPaths: ['/dashboard/admin/design-system', '/dashboard/admin/templates', '/dashboard/admin/system', '/dashboard/admin/tich-hop'],
     subItems: [
       { href: '/dashboard/admin/design-system', label: 'Design System', icon: Palette },
       { href: '/dashboard/admin/templates', label: 'UI templates', icon: LayoutTemplate },
       { href: '/dashboard/admin/system', label: 'System & GA4', icon: Settings },
+      { href: '/dashboard/admin/tich-hop', label: 'Integrations & secrets', icon: KeyRound },
     ],
   },
 ];

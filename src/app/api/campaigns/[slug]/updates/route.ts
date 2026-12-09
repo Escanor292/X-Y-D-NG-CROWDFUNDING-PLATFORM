@@ -4,6 +4,8 @@ import { auth } from "@/lib/auth";
 import { persistRichText, RichTextValidationError } from "@/lib/editor/persist";
 import { queryRaw } from "@/lib/sql/raw";
 import { asStringList, jsonTagContains } from "@/lib/campaign-helpers";
+import { LIVE_PLEDGE } from "@/lib/money-buckets";
+import { notificationService } from "@/services/db/notification.service";
 
 export async function GET(
   req: NextRequest,
@@ -68,7 +70,7 @@ export async function POST(
 
     const campaign = await prisma.campaigns.findFirst({
       where: { OR: [{ slug }, { id: slug }] },
-      select: { id: true, creatorId: true }
+      select: { id: true, creatorId: true, title: true, slug: true }
     });
 
     if (!campaign) {
@@ -100,6 +102,29 @@ export async function POST(
         isPinned: isPinned || false,
       }
     });
+
+    // Báo cho toàn bộ người đã ủng hộ thành công chiến dịch này (thông báo trong app + email).
+    try {
+      const backerRows = await prisma.pledges.findMany({
+        where: { ...LIVE_PLEDGE, campaignId: campaign.id, userId: { not: null } },
+        select: { userId: true },
+        distinct: ["userId"],
+      });
+      const backerIds = backerRows
+        .map((row) => row.userId)
+        .filter((userId): userId is string => Boolean(userId));
+
+      if (backerIds.length > 0) {
+        notificationService.sendBulk(backerIds, {
+          type: "CAMPAIGN_UPDATE",
+          title: `Cập nhật mới: “${title || campaign.title}”`,
+          message: `Chủ dự án vừa đăng bài cập nhật tiến độ cho chiến dịch “${campaign.title}”.`,
+          payload: { href: `/campaigns/${campaign.slug}`, campaignId: campaign.id },
+        });
+      }
+    } catch (notifyError) {
+      console.warn("[CAMPAIGN_UPDATE_NOTIFY]", notifyError);
+    }
 
     return NextResponse.json(update);
   } catch (error: any) {

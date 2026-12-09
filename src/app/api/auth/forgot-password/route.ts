@@ -12,7 +12,7 @@ import { redisRateLimit } from "@/lib/redis";
 const RATE_LIMIT = { limit: 5, windowSeconds: 900 };
 
 const GENERIC_RESPONSE = {
-  message: "Đã gửi xác thực qua Gmail. Hãy kiểm tra hộp thư để đặt lại mật khẩu. Liên kết có hiệu lực trong 30 phút.",
+  message: "Đã gửi email đặt lại mật khẩu. Hãy kiểm tra hộp thư để đặt lại mật khẩu. Liên kết có hiệu lực trong 30 phút.",
 };
 
 function normalizeEmail(value: unknown) {
@@ -75,8 +75,8 @@ export async function POST(request: NextRequest) {
         simulation: true,
         simulatedMail: {
           to: user.email,
-          from: "Tu Te Fund",
-          subject: "Đặt lại mật khẩu TửTế Fund của bạn",
+          from: "Tử Tế Fund",
+          subject: "Đặt lại mật khẩu Tử Tế Fund của bạn",
           resetUrl,
         },
       }, { status: 202 });

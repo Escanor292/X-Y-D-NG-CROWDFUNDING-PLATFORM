@@ -27,7 +27,7 @@ export default async function StatementPage({ params }: Params) {
   const session = await auth();
 
   if (!session?.user) {
-    redirect("/auth/signin");
+    redirect("/auth/login");
   }
 
   const campaign = await prisma.campaigns.findUnique({

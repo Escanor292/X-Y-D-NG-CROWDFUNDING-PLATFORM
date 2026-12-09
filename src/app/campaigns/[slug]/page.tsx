@@ -60,7 +60,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
    const progressPercent = Math.round((Number(campaign.currentAmount) / Number(campaign.goalAmount)) * 100);
 
    return buildSocialMetadata({
-      title: `${campaign.title} | Tu Te Fund`,
+      title: `${campaign.title} | Tử Tế Fund`,
       description: toPlainDescription(campaign.description),
       path: `/campaigns/${campaign.slug}`,
       image: campaign.imageUrl || campaign.images?.[0],
@@ -213,7 +213,7 @@ export default async function CampaignDetailPage({ params }: Params) {
                         "endDate": campaign.endDate?.toISOString(),
                         "isPartOf": {
                            "@type": "WebSite",
-                           "name": "Tu Te Fund",
+                           "name": "Tử Tế Fund",
                            "url": absoluteUrl("/"),
                         },
                      }}

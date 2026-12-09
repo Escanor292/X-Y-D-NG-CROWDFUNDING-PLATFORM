@@ -1,7 +1,7 @@
 /**
  * Button System Inventory & Classification
  * -----------------------------------------------------------------------------
- * Kiểm kê, phân loại và quản lý đồng bộ toàn bộ nút bấm trên nền tảng TuTe Fund.
+ * Kiểm kê, phân loại và quản lý đồng bộ toàn bộ nút bấm trên nền tảng Tử Tế Fund.
  */
 
 export type ButtonType = "gradient" | "solid" | "primary" | "secondary" | "outline";

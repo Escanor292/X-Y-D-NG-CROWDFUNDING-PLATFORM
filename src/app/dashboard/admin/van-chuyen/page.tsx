@@ -294,7 +294,7 @@ export default function AdminShippingPage() {
               <p className="text-xs text-gray-500">Ba trường này bắt buộc khi tạo vận đơn thật; thiếu thì nút tạo vận đơn sẽ báo lỗi.</p>
               <label className="block text-xs font-bold uppercase tracking-wider text-gray-400">
                 Tên người gửi
-                <Input className="mt-2 h-11 normal-case tracking-normal" value={form.fromName} onChange={(e) => setForm({ ...form, fromName: e.target.value })} placeholder="TuTe Fund" />
+                <Input className="mt-2 h-11 normal-case tracking-normal" value={form.fromName} onChange={(e) => setForm({ ...form, fromName: e.target.value })} placeholder="Tử Tế Fund" />
               </label>
               <div className="grid gap-3 sm:grid-cols-2">
                 <label className="block text-xs font-bold uppercase tracking-wider text-gray-400">

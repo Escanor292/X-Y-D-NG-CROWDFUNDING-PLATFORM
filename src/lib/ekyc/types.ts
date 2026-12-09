@@ -57,16 +57,27 @@ export type EkycMeta = {
   confirmedAt?: string;
 };
 
-export const EKYC_PASS_SCORE = Number(process.env.EKYC_PASS_SCORE || 80);
-export const EKYC_REVIEW_SCORE = Number(process.env.EKYC_REVIEW_SCORE || 60);
+import { readIntegrationSettings } from "@/lib/integration-settings";
 
-export function decideVerdict(input: {
+export async function getEkycPassScore(): Promise<number> {
+  const settings = await readIntegrationSettings();
+  return settings.ekycPassScore;
+}
+
+export async function getEkycReviewScore(): Promise<number> {
+  const settings = await readIntegrationSettings();
+  return settings.ekycReviewScore;
+}
+
+export async function decideVerdict(input: {
   livenessPassed: boolean;
   faceMatchScore: number;
   qualityOk: boolean;
-}): EkycVerdict {
+}): Promise<EkycVerdict> {
   if (!input.qualityOk || !input.livenessPassed) return "FAIL";
-  if (input.faceMatchScore < EKYC_REVIEW_SCORE) return "FAIL";
-  if (input.faceMatchScore < EKYC_PASS_SCORE) return "REVIEW";
+  const reviewScore = await getEkycReviewScore();
+  const passScore = await getEkycPassScore();
+  if (input.faceMatchScore < reviewScore) return "FAIL";
+  if (input.faceMatchScore < passScore) return "REVIEW";
   return "PASS";
 }

@@ -1,3 +1,5 @@
+import { readIntegrationSettings } from "@/lib/integration-settings";
+
 export async function sendTransactionalEmail({
   email,
   subject,
@@ -9,8 +11,9 @@ export async function sendTransactionalEmail({
   text: string;
   html: string;
 }) {
-  const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.RESEND_FROM_EMAIL || process.env.EMAIL_FROM;
+  const settings = await readIntegrationSettings();
+  const apiKey = settings.resendApiKey;
+  const from = settings.resendFromEmail || settings.emailFrom;
 
   if (!apiKey || !from) {
     return { delivered: false as const, reason: "missing-email-config" as const };
@@ -30,4 +33,69 @@ export async function sendTransactionalEmail({
   }
 
   return { delivered: true as const };
+}
+
+export type NotificationEmailInput = {
+  email?: string | null;
+  name?: string | null;
+  title: string;
+  message: string;
+  href?: string | null;
+};
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function absoluteUrl(path?: string | null): string | null {
+  if (!path) return null;
+  if (/^https?:\/\//i.test(path)) return path;
+  const base = (
+    process.env.NEXTAUTH_URL ||
+    process.env.APP_URL ||
+    process.env.NEXT_PUBLIC_APP_URL ||
+    "http://localhost:3000"
+  ).replace(/\/+$/, "");
+  return `${base}${path.startsWith("/") ? "" : "/"}${path}`;
+}
+
+/**
+ * Gửi email cho một thông báo trong ứng dụng (cùng nội dung với bảng notifications).
+ * Không bao giờ ném lỗi: thiếu cấu hình Resend thì trả delivered=false và bỏ qua.
+ */
+export async function sendNotificationEmail(input: NotificationEmailInput) {
+  const email = typeof input.email === "string" ? input.email.trim() : "";
+  if (!email) return { delivered: false as const, reason: "missing-recipient" as const };
+
+  const link = absoluteUrl(input.href);
+  const greeting = input.name?.trim() ? `Xin chào ${input.name.trim()},` : "Xin chào,";
+  const lines = [greeting, "", input.title, input.message];
+  if (link) lines.push("", `Xem chi tiết: ${link}`);
+  lines.push("", "Tử Tế Fund");
+
+  const html = [
+    '<div style="font-family:sans-serif;line-height:1.6;color:#0f172a">',
+    `<p>${escapeHtml(greeting)}</p>`,
+    `<h2 style="font-size:16px;margin:16px 0 8px">${escapeHtml(input.title)}</h2>`,
+    `<p>${escapeHtml(input.message).replace(/\n/g, "<br/>")}</p>`,
+    link ? `<p><a href="${escapeHtml(link)}">Xem chi tiết trên Tử Tế Fund</a></p>` : "",
+    '<p style="color:#64748b">Tử Tế Fund</p>',
+    "</div>",
+  ].join("");
+
+  try {
+    return await sendTransactionalEmail({
+      email,
+      subject: input.title,
+      text: lines.join("\n"),
+      html,
+    });
+  } catch (error) {
+    console.warn("[MAIL] sendNotificationEmail failed", error);
+    return { delivered: false as const, reason: "send-failed" as const };
+  }
 }

@@ -20,7 +20,7 @@ class GroupCancelConflict extends Error {
  * A checkout group is canceled as a whole, or not at all.
  */
 export async function GET(request: Request) {
-  const denied = unauthorizedCron(request);
+  const denied = await unauthorizedCron(request);
   if (denied) return denied;
 
   try {

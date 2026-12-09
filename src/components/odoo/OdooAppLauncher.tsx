@@ -140,7 +140,7 @@ export function OdooAppLauncher({
               <h2 className="text-xl font-bold text-gray-900 tracking-tight">Odoo Apps Launcher</h2>
             </div>
             <p className="text-xs text-gray-500 mt-1">
-              Business and retail app suite for Tu Te Fund
+              Business and retail app suite for Tử Tế Fund
             </p>
           </div>
           <button
@@ -198,7 +198,7 @@ export function OdooAppLauncher({
         </div>
 
         <div className="mt-8 pt-4 border-t border-gray-100 flex items-center justify-between text-xs text-gray-400">
-          <span className="text-pgreen font-semibold">Tu Te Fund Enterprise ERP Suite</span>
+          <span className="text-pgreen font-semibold">Tử Tế Fund Enterprise ERP Suite</span>
           <span>Press ESC to close the app launcher</span>
         </div>
       </div>

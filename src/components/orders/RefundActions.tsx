@@ -6,6 +6,7 @@ import { FlaskConical, ImagePlus, Landmark, Loader2, RotateCcw, ShieldCheck, Shi
 import { toast } from "sonner";
 import { refundStatusLabel } from "@/lib/payment/refund-rules";
 import { BANKS, vietQrUrl } from "@/lib/banks";
+import SavedAccountSelect, { rememberAccount, type SavedAccount } from "@/components/payment/SavedAccountSelect";
 
 type RefundEvidence = { url: string; kind: "image" | "video" };
 type RefundAccount = { bankName: string; accountNumber: string; accountHolder: string };
@@ -108,6 +109,7 @@ export default function RefundActions({
   const [otherBank, setOtherBank] = useState("");
   const [accountNumber, setAccountNumber] = useState("");
   const [accountHolder, setAccountHolder] = useState("");
+  const [keepAccount, setKeepAccount] = useState(true);
   const [transferRef, setTransferRef] = useState("");
   const [wantTip, setWantTip] = useState(tipRequested);
   const [busy, setBusy] = useState<string | null>(null);
@@ -119,6 +121,15 @@ export default function RefundActions({
     ? vietQrUrl({ ...payoutAccount, amount, content: refundContent })
     : null;
   const pickedBank = bankPick === "other" ? otherBank.trim() : bankPick;
+
+  // One pick from the address book fills all three fields, so the form is short next time.
+  const useSavedAccount = (account: SavedAccount) => {
+    const known = BANKS.some((bank) => bank.name === account.bankName);
+    setBankPick(known ? account.bankName : "other");
+    setOtherBank(known ? "" : account.bankName);
+    setAccountNumber(account.accountNumber);
+    setAccountHolder(account.accountHolder);
+  };
 
   const addFiles = async (list: FileList | null) => {
     if (!list?.length) return;
@@ -173,6 +184,14 @@ export default function RefundActions({
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || "Could not issue a refund.");
       toast.success(data.message || ARRIVAL);
+      if (action === "request" && keepAccount) {
+        // Best effort: a failed save must not hide a refund that already went through.
+        await rememberAccount({
+          bankName: pickedBank,
+          accountNumber,
+          accountHolder,
+        }).catch(() => undefined);
+      }
       setReason("");
       setTransferRef("");
       router.refresh();
@@ -321,6 +340,9 @@ export default function RefundActions({
               ))}
             </div>
           )}
+          <div className="mt-3 space-y-2">
+            <SavedAccountSelect onPick={useSavedAccount} exclude={payoutAccount?.accountNumber} />
+          </div>
           <div className="mt-3 grid gap-2 sm:grid-cols-2">
             <label className="block">
               <span className="mb-1 block text-[11px] font-bold uppercase tracking-wide text-slate-500">Bank</span>
@@ -346,6 +368,15 @@ export default function RefundActions({
               <Field label="Account holder" value={accountHolder} onChange={setAccountHolder} placeholder="NGUYEN VAN A" />
             </div>
           </div>
+          <label className="mt-2 flex items-center gap-2 text-[11px] text-slate-600">
+            <input
+              type="checkbox"
+              checked={keepAccount}
+              onChange={(event) => setKeepAccount(event.target.checked)}
+              className="h-3.5 w-3.5 accent-emerald-600"
+            />
+            Save this account so the next refund needs one pick
+          </label>
           {tipRefund > 0 ? (
             <label className="mt-3 flex items-start gap-2 rounded-xl border border-emerald-200 bg-emerald-50/60 p-3 text-xs text-slate-700">
               <input

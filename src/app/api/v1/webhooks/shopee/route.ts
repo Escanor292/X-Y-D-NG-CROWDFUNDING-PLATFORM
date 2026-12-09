@@ -1,12 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { isSimulationMode } from "@/lib/platform-settings";
+import { readIntegrationSettings } from "@/lib/integration-settings";
 import { auth } from "@/lib/auth";
 
 export async function POST(req: NextRequest) {
   try {
     // SEC-04: Require Shopee webhook auth via a secret token or admin permission
-    const secret = process.env.SHOPEE_WEBHOOK_SECRET;
+    const settings = await readIntegrationSettings();
+    const secret = settings.shopeeWebhookSecret || process.env.SHOPEE_WEBHOOK_SECRET;
     const authHeader = req.headers.get("authorization");
     const webhookSecretHeader = req.headers.get("x-shopee-secret") || req.headers.get("x-webhook-secret");
 
@@ -59,6 +61,7 @@ export async function POST(req: NextRequest) {
       syncedItems: updatedCount,
     });
   } catch (err: any) {
+    console.error("[SHOPEE WEBHOOK]", err);
     return NextResponse.json({ error: err.message }, { status: 500 });
   }
 }

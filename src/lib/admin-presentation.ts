@@ -17,7 +17,7 @@ export const BLANK_PRESENTATION_DECK_ID = "blank";
 
 export const EMPTY_PRESENTATION_DECK: PresentationDeck = {
   version: 1,
-  brand: "Tu Te Fund · New presentation",
+  brand: "Tử Tế Fund · New presentation",
   title: "New presentation",
   slides: [],
 };
@@ -197,7 +197,7 @@ export function normalizeBlankDeck(payload: unknown): PresentationDeck {
   const slides = Array.isArray(source.slides) ? source.slides.map(cleanBlankSlide).filter((slide): slide is PresentationSlide => Boolean(slide)).slice(0, 60) : [];
   return {
     version: 1,
-    brand: "Tu Te Fund · New presentation",
+    brand: "Tử Tế Fund · New presentation",
     title: typeof source.title === "string" && source.title.trim() ? source.title.trim().slice(0, 120) : EMPTY_PRESENTATION_DECK.title,
     slides,
   };

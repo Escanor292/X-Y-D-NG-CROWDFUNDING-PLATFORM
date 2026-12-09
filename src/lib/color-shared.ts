@@ -20,7 +20,7 @@ export interface ThemePalette {
     accent: string;            // Accent, highlight, and effects
     flat: string;              // Versatile solid color — one flat color, no gradient
 
-    // Platform Identity Tokens (Tu Te Fund Signature Colors)
+    // Platform Identity Tokens (Tử Tế Fund Signature Colors)
     pgreen: string;            // Brand green (#2E8B57)
     fgreen: string;            // Light green accent (#6BCB77)
     tblue: string;             // Sapphire blue (#2F80ED)
@@ -180,7 +180,7 @@ export const COLOR_PRESETS: ColorPreset[] = [
     {
         id: "tute-original",
         name: "Tu Te Original (Default)",
-        description: "Tu Te Fund's signature traditional palette: warm cream, peace green, and deep sea blue.",
+        description: "Tử Tế Fund's signature traditional palette: warm cream, peace green, and deep sea blue.",
         tags: ["Original", "Warm", "Charity"],
         config: {
             presetId: "tute-original",

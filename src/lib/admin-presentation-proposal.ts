@@ -5,7 +5,7 @@ export const PROPOSAL_SLIDES: PresentationSlide[] = [
   {
     variant: "hero",
     kicker: "Vision",
-    title: "Tu Te Fund",
+    title: "Tử Tế Fund",
     titleAccent: "Idea – Community – Market – Resources",
     body: "Help an idea go from validation to commercialization, while building community and brand all along the way.",
     lanes: [
@@ -56,7 +56,7 @@ export const PROPOSAL_SLIDES: PresentationSlide[] = [
         steps: ["Idea", "Research", "Production", "Find customers"],
       },
       {
-        title: "Tu Te Fund",
+        title: "Tử Tế Fund",
         tone: "emerald",
         steps: ["Idea", "Community", "Validate", "Raise / Pre-order", "Production", "Market"],
       },
@@ -65,7 +65,7 @@ export const PROPOSAL_SLIDES: PresentationSlide[] = [
   },
   {
     kicker: "Hybrid model",
-    title: "What is Tu Te Fund?",
+    title: "What is Tử Tế Fund?",
     body: "One platform that connects the whole journey.",
     steps: [
       { n: "01", t: "Idea", d: "Bring the problem and the solution to the community." },
@@ -153,7 +153,7 @@ export const PROPOSAL_SLIDES: PresentationSlide[] = [
   },
   {
     kicker: "Target customers",
-    title: "Who is Tu Te Fund for?",
+    title: "Who is Tử Tế Fund for?",
     cards: [
       { title: "Individuals with an idea", body: "Introduce · Validate · Get feedback", tone: "emerald" },
       { title: "Creative teams", body: "Build community · Build brand · Sell products", tone: "emerald" },
@@ -172,7 +172,7 @@ export const PROPOSAL_SLIDES: PresentationSlide[] = [
   {
     kicker: "Gap",
     title: "Not just fundraising. Not just selling. Not just community.",
-    body: "Tu Te Fund connects all three.",
+    body: "Tử Tế Fund connects all three.",
     lanes: [
       {
         title: "One journey",
@@ -190,7 +190,7 @@ export const PROPOSAL_SLIDES: PresentationSlide[] = [
   },
   {
     kicker: "Retention",
-    title: "What does Tu Te Fund solve?",
+    title: "What does Tử Tế Fund solve?",
     steps: [
       { n: "01", t: "Early validation", d: "Know the level of interest before a large investment." },
       { n: "02", t: "Lower risk", d: "Avoid producing more than people want." },
@@ -202,7 +202,7 @@ export const PROPOSAL_SLIDES: PresentationSlide[] = [
   },
   {
     kicker: "Business model",
-    title: "How does Tu Te Fund make money?",
+    title: "How does Tử Tế Fund make money?",
     cards: [
       {
         title: "Core",
@@ -287,7 +287,7 @@ export const PROPOSAL_SLIDES: PresentationSlide[] = [
     variant: "close",
     kicker: "Vision",
     title: "How far can an idea go?",
-    titleAccent: "Tu Te Fund",
+    titleAccent: "Tử Tế Fund",
     lanes: [
       {
         title: "The loop",

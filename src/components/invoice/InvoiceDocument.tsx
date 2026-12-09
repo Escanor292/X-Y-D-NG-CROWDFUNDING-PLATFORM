@@ -52,7 +52,7 @@ export function InvoiceDocument({ data }: { data: InvoiceDocumentData }) {
   const vat = data.vatAmount || 0;
   const total = data.totalAmount || goods + vat;
   const symbol = data.invoiceSymbol || "1C26TTF";
-  const sellerName = data.sellerName || "Tu Te Fund Platform Limited Liability Company";
+  const sellerName = data.sellerName || "Tử Tế Fund Platform Limited Liability Company";
   const number = data.invoiceNumber.replace(/^(INV-|PI-|TTF-)/i, "");
   const vatLabel = data.vatRateLabel || (vat > 0 ? "8%" : "Not subject to VAT");
   const kindLabel = data.kind === "PLATFORM_FEE" ? "Platform service-fee invoice" : "Sales invoice / gift receipt";

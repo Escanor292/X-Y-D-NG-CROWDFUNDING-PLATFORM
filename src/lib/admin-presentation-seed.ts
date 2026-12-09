@@ -25,7 +25,7 @@ export const PRESENTATION_MEDIA_FILES = [
 
 export const DEFAULT_PRESENTATION_DECK: PresentationDeck = {
   version: PRESENTATION_SEED_VERSION,
-  brand: "Tu Te Fund · Internal presentation",
+  brand: "Tử Tế Fund · Internal presentation",
   title: "Hybrid Donation + Reward model",
   slides: [...BUSINESS_SLIDES_A, ...BUSINESS_SLIDES_B, ...BUSINESS_SLIDES_C],
 };

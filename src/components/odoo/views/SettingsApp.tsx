@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Building2, Landmark, Check, Save } from "lucide-react";
 
 export function SettingsApp() {
-  const [tradeName, setTradeName] = useState("Household business / TuTe Fund company");
+  const [tradeName, setTradeName] = useState("Household business / Tử Tế Fund company");
   const [taxCode, setTaxCode] = useState("0318452201");
   const [address, setAddress] = useState("12 Nguyễn Văn Thủ, Đa Kao, District 1, Ho Chi Minh City");
   const [bankName, setBankName] = useState("Vietcombank");

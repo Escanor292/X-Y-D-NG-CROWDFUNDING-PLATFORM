@@ -395,8 +395,8 @@ async function emailPayoutUpdate(request: PayoutRow, status: PayoutStatus, note:
     await sendTransactionalEmail({
       email: creator.email,
       subject,
-      text: `${subject}\n\n${body.replace(/<[^>]+>/g, "")}\n\nTuTe Fund`,
-      html: `<div style="font-family:sans-serif;line-height:1.6">${body}<p>Bạn có thể theo dõi yêu cầu trong ví: /dashboard/creator/payout</p><p>TuTe Fund</p></div>`,
+      text: `${subject}\n\n${body.replace(/<[^>]+>/g, "")}\n\nTử Tế Fund`,
+      html: `<div style="font-family:sans-serif;line-height:1.6">${body}<p>Bạn có thể theo dõi yêu cầu trong ví: /dashboard/creator/payout</p><p>Tử Tế Fund</p></div>`,
     });
   } catch (error) {
     console.warn("[payout] could not send the payout email", error);

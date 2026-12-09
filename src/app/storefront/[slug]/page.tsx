@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const title = campaign ? `${campaign.title} — Official Store` : "Creative Store";
   return buildSocialMetadata({
     title,
-    description: campaign?.description || "The store for genuine creative products on Tu Te Fund.",
+    description: campaign?.description || "The store for genuine creative products on Tử Tế Fund.",
     path: `/storefront/${slug}`,
   });
 }
@@ -161,7 +161,7 @@ export default async function StorefrontPage({ params }: { params: Promise<{ slu
                   {brandName}
                 </h1>
                 <p className="mt-1 text-sm sm:text-base text-gray-600 font-light max-w-xl">
-                  {creator?.bio || campaign?.description?.slice(0, 160) || "Welcome to the official shop on Tu Te Fund."}
+                  {creator?.bio || campaign?.description?.slice(0, 160) || "Welcome to the official shop on Tử Tế Fund."}
                 </p>
               </div>
             </div>

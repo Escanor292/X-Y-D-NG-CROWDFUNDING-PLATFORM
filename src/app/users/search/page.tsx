@@ -17,7 +17,7 @@ export default function UserSearchPage() {
             Find people to <span className="bg-gradient-to-r from-pgreen via-fgreen to-tblue bg-clip-text text-transparent">walk with</span>
           </h1>
           <p className="mx-auto mb-10 max-w-2xl text-lg leading-relaxed text-gray-600">
-            Find creators, backers, or members who have joined a campaign on Tu Te Fund.
+            Find creators, backers, or members who have joined a campaign on Tử Tế Fund.
           </p>
 
           <UserSearchForm />

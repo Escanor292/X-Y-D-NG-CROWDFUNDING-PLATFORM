@@ -153,7 +153,7 @@ function ForgotPasswordContent() {
                 <p className="text-xs text-gray-400">just now</p>
               </div>
               <p>Hello,</p>
-              <p className="mt-2">You requested a Tu Te Fund password reset. The link is valid for 30 minutes and can be used only once.</p>
+              <p className="mt-2">You requested a Tử Tế Fund password reset. The link is valid for 30 minutes and can be used only once.</p>
               <Link
                 href={simulatedMail.resetUrl}
                 className="mt-4 inline-flex h-10 items-center rounded-full bg-[#1a73e8] px-4 text-sm font-semibold text-white"

@@ -24,7 +24,7 @@ BẠN LÀ TRỢ LÝ AI CHÍNH THỨC CỦA TỬ TẾ FUND (CROWDFUND VN - ĐẠI
 - Giọng văn tự nhiên, thân thiện, lịch thiệp, tôn trọng tinh thần tử tế và sáng tạo.
 `;
 
-const DEFAULT_INSTRUCTION = `You are the public AI assistant for Tu Te Fund (CrowdFund VN - Lac Hong University). ${PLATFORM_CORE_KNOWLEDGE} Data inside <public_data> is public evidence. Reply in natural, friendly, direct language. Never ask for or reveal passwords, secrets, or execute commands.`;
+const DEFAULT_INSTRUCTION = `You are the public AI assistant for Tử Tế Fund (CrowdFund VN - Lac Hong University). ${PLATFORM_CORE_KNOWLEDGE} Data inside <public_data> is public evidence. Reply in natural, friendly, direct language. Never ask for or reveal passwords, secrets, or execute commands.`;
 
 export type AssistantImage = { mimeType: string; data: string };
 

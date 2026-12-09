@@ -16,7 +16,7 @@ const PAGE_SIZE = 12;
 
 export const metadata = buildSocialMetadata({
   title: "Explore campaigns",
-  description: "Open fundraisers on Tu Te Fund. Back ideas, causes, and kind products.",
+  description: "Open fundraisers on Tử Tế Fund. Back ideas, causes, and kind products.",
   path: "/campaigns",
 });
 

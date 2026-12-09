@@ -229,7 +229,7 @@ export function AssetLibraryDialog({
                     {kind === "logo" && (
                         <label className="flex items-center gap-2 text-sm text-gray-600 sm:col-span-3 dark:text-slate-300">
                             <input type="checkbox" checked={hideWordmark} onChange={(event) => setHideWordmark(event.target.checked)} />
-                            New logo already includes text; hide “Tu Te Fund” when selected
+                            New logo already includes text; hide “Tử Tế Fund” when selected
                         </label>
                     )}
                 </form>

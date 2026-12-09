@@ -197,7 +197,7 @@ export default async function AdminDashboard() {
           </div>
           <h1 className="text-5xl font-black tracking-tighter text-gray-900">Dashboard</h1>
           <p className="text-lg font-medium text-gray-400">
-            Manage users, campaigns, blog, KYC, projects, products, and reports on Tu Te Fund
+            Manage users, campaigns, blog, KYC, projects, products, and reports on Tử Tế Fund
           </p>
           <div className="flex flex-wrap gap-4">
             <Link href="/dashboard/admin/moderation" className="inline-block self-center text-sm font-bold text-red-600 hover:text-red-700">

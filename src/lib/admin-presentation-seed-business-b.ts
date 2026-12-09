@@ -136,7 +136,7 @@ export const BUSINESS_SLIDES_B: PresentationSlide[] = [
           figures: [
             {
               key: "ga-ran-nen-tang.jpg",
-              alt: "Combo pre-order campaign on Tu Te Fund",
+              alt: "Combo pre-order campaign on Tử Tế Fund",
               caption: "Campaign page: progress and a button to order a ticket or combo. Numbers on the image are illustrative.",
             },
             {

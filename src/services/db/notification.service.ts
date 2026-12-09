@@ -1,4 +1,5 @@
 import { prisma } from '@/lib/prisma';
+import { sendNotificationEmail } from '@/lib/mail';
 import { normalizeNotificationSettings, notificationPreferenceKey } from '@/lib/profile-settings';
 
 export type NotificationType =
@@ -45,7 +46,7 @@ class NotificationService {
             try {
                 const recipient = await prisma.users.findUnique({
                     where: { id: data.userId },
-                    select: { notificationSettings: true },
+                    select: { email: true, name: true, notificationSettings: true },
                 });
                 const settings = normalizeNotificationSettings(recipient?.notificationSettings);
                 if (!settings[notificationPreferenceKey(data.type)]) return;
@@ -58,6 +59,14 @@ class NotificationService {
                         message: data.message,
                         payload: (data.payload ?? {}) as any,
                     },
+                });
+
+                await this.deliverEmail({
+                    email: recipient?.email,
+                    name: recipient?.name,
+                    title: data.title,
+                    message: data.message,
+                    href: data.payload?.href,
                 });
             } catch (err) {
                 console.warn('[NOTIFICATION] send failed', err);
@@ -74,26 +83,54 @@ class NotificationService {
             try {
                 const recipients = await prisma.users.findMany({
                     where: { id: { in: userIds } },
-                    select: { id: true, notificationSettings: true },
+                    select: { id: true, email: true, name: true, notificationSettings: true },
                 });
                 const preference = notificationPreferenceKey(data.type);
-                const allowedIds = recipients
-                    .filter((r) => normalizeNotificationSettings(r.notificationSettings)[preference])
-                    .map((r) => r.id);
-                if (allowedIds.length === 0) return;
+                const allowed = recipients.filter(
+                    (r) => normalizeNotificationSettings(r.notificationSettings)[preference]
+                );
+                if (allowed.length === 0) return;
                 await prisma.notifications.createMany({
-                    data: allowedIds.map((userId) => ({
-                        userId,
+                    data: allowed.map((recipient) => ({
+                        userId: recipient.id,
                         type: data.type,
                         title: data.title,
                         message: data.message,
                         payload: (data.payload ?? {}) as any,
                     })),
                 });
+
+                // Gửi kèm email, tối đa 200 người mỗi lượt để không dội API của nhà cung cấp.
+                const targets = allowed.slice(0, 200);
+                for (let index = 0; index < targets.length; index += 10) {
+                    await Promise.all(
+                        targets.slice(index, index + 10).map((recipient) =>
+                            this.deliverEmail({
+                                email: recipient.email,
+                                name: recipient.name,
+                                title: data.title,
+                                message: data.message,
+                                href: data.payload?.href,
+                            })
+                        )
+                    );
+                }
             } catch (err) {
                 console.warn('[NOTIFICATION] sendBulk failed', err);
             }
         });
+    }
+
+    /** Gửi bản email của thông báo. Không có email hoặc thiếu cấu hình thì bỏ qua êm. */
+    private async deliverEmail(data: {
+        email?: string | null;
+        name?: string | null;
+        title: string;
+        message: string;
+        href?: string;
+    }): Promise<void> {
+        if (!data.email) return;
+        await sendNotificationEmail(data);
     }
 
     public async markAsRead(notificationId: string, userId: string): Promise<void> {

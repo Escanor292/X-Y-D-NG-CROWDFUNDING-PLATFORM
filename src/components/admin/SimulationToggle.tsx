@@ -101,7 +101,7 @@ export default function SimulationToggle() {
       {showCelebration ? (
         <PledgeCelebration
           amountLabel={formatVND(350000)}
-          campaignTitle={t('Chiến dịch mẫu — Tử Tế Fund', 'Sample campaign — Tu Te Fund')}
+          campaignTitle={t('Chiến dịch mẫu — Tử Tế Fund', 'Sample campaign — Tử Tế Fund')}
           backerName={session?.user?.name}
           isAnonymous={showAnonymousSample}
           onClose={() => { setShowCelebration(false); setShowAnonymousSample(false); }}

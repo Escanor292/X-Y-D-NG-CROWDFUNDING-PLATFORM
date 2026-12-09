@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { Facebook, Instagram, Mail } from "lucide-react";
 import BrandMark from "@/components/layout/BrandMark";
 import { SiteLogo } from "@/components/layout/SiteLogo";
 import { useI18n } from "@/i18n";
@@ -65,10 +64,10 @@ export default function FooterNew({
               {t("footer.taxGuide")}
             </Link>
             <Link href="/policy" className="block cursor-pointer transition hover:opacity-100">
-              All policies
+              {t("footer.allPolicies")}
             </Link>
             <Link href="/gop-y" className="block cursor-pointer transition hover:opacity-100">
-              Feedback
+              {t("footer.feedback")}
             </Link>
           </div>
         </div>
@@ -77,17 +76,6 @@ export default function FooterNew({
           <h4 className="font-semibold mb-4 text-sm">{t("footer.contact")}</h4>
           <div className="space-y-2 text-sm text-white/60">
             <p>hello@tutefund.vn</p>
-            <div className="flex gap-3 mt-3">
-              <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center cursor-pointer hover:bg-white/20 transition">
-                <Facebook className="w-4 h-4" />
-              </div>
-              <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center cursor-pointer hover:bg-white/20 transition">
-                <Instagram className="w-4 h-4" />
-              </div>
-              <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center cursor-pointer hover:bg-white/20 transition">
-                <Mail className="w-4 h-4" />
-              </div>
-            </div>
           </div>
         </div>
       </div>

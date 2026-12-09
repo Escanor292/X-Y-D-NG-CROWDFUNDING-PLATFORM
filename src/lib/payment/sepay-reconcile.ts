@@ -11,6 +11,7 @@
  * `transaction_content`, `reference_number`). The mapping below accepts both.
  */
 import { applyBankCredit } from "@/lib/payment/bank-credit";
+import { readIntegrationSettings } from "@/lib/integration-settings";
 
 const SEPAY_TRANSACTIONS_URL = "https://my.sepay.vn/userapi/transactions/list";
 
@@ -51,8 +52,9 @@ export type SepaySyncResult = {
   message?: string;
 };
 
-export function isSepayApiConfigured() {
-  return Boolean((process.env.SEPAY_API_TOKEN || "").trim());
+export async function isSepayApiConfigured() {
+  const settings = await readIntegrationSettings();
+  return Boolean((settings.sepayApiToken || process.env.SEPAY_API_TOKEN || "").trim());
 }
 
 export function mapSepayTransaction(row: SepayApiTransaction): SepayCredit {
@@ -82,7 +84,8 @@ export function mapSepayTransaction(row: SepayApiTransaction): SepayCredit {
 }
 
 async function fetchTransactions(limit: number): Promise<SepayApiTransaction[]> {
-  const token = (process.env.SEPAY_API_TOKEN || "").trim();
+  const settings = await readIntegrationSettings();
+  const token = (settings.sepayApiToken || process.env.SEPAY_API_TOKEN || "").trim();
   if (!token) return [];
   const response = await fetch(`${SEPAY_TRANSACTIONS_URL}?limit=${limit}`, {
     headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
@@ -97,7 +100,7 @@ async function fetchTransactions(limit: number): Promise<SepayApiTransaction[]> 
 }
 
 export async function syncSepayTransactions(options: { limit?: number; dryRun?: boolean } = {}): Promise<SepaySyncResult> {
-  if (!isSepayApiConfigured()) {
+  if (!(await isSepayApiConfigured())) {
     return { configured: false, scanned: 0, settled: 0, ignored: 0, failed: 0, message: "SEPAY_API_TOKEN chưa cấu hình" };
   }
 

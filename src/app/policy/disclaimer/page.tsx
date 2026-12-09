@@ -7,10 +7,10 @@ export default function DisclaimerPage() {
       title="Disclaimer and limitation of responsibility"
       subtitle="Updated 25/11/2026. Read this together with the Terms of use before you contribute or open a campaign."
     >
-      <PolicyCard title="1. What Tu Te Fund is, and what it is not">
+      <PolicyCard title="1. What Tử Tế Fund is, and what it is not">
         <ul className="list-disc pl-5 space-y-2">
           <li>
-            Tu Te Fund is an intermediary platform: it publishes campaigns, receives VND transfers into an intermediary
+            Tử Tế Fund is an intermediary platform: it publishes campaigns, receives VND transfers into an intermediary
             bank account, reconciles them, and pays the money out or refunds it. It is <strong>not</strong> a charity
             fund, <strong>not</strong> a fundraising organization under Decree 93/2021/ND-CP, and <strong>not</strong> a
             bank, insurer, or investment fund.

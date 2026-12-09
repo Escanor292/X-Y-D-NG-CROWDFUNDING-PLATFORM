@@ -4,7 +4,7 @@ export default function PrivacyPage() {
   return (
     <PolicyShell
       title="Privacy policy"
-      subtitle="Updated 08/09/2026. Applies to accounts, payments, and identity profiles on Tu Te Fund."
+      subtitle="Updated 08/09/2026. Applies to accounts, payments, and identity profiles on Tử Tế Fund."
     >
       <PolicyCard title="1. Data we process">
         <ul className="list-disc pl-5 space-y-2">

@@ -1,14 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getToken } from "next-auth/jwt";
 
-const ROOT_DOMAIN = process.env.NEXT_PUBLIC_ROOT_DOMAIN || "platform.vn";
+const ROOT_DOMAIN = process.env.NEXT_PUBLIC_ROOT_DOMAIN || "fund.fitlhu.com";
 
 async function readSession(request: NextRequest) {
   const secret = process.env.AUTH_SECRET || process.env.NEXTAUTH_SECRET;
   const envUrl = process.env.AUTH_URL || process.env.NEXTAUTH_URL || "";
   // Cookie Secure flag follows NEXTAUTH_URL, not the public https host.
-  // Production currently has NEXTAUTH_URL=http://localhost:3000, so the cookie
-  // is the non-secure name. Try both so a later URL fix does not log everyone out.
+  // The cookie Secure flag depends on NEXTAUTH_URL. Try both names so a URL
+  // change does not log every session out at once.
   const secureFromEnv = envUrl.startsWith("https://");
   const primary = await getToken({ req: request, secret, secureCookie: secureFromEnv });
   if (primary) return primary;

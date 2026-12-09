@@ -185,7 +185,7 @@ export default function RegisterPage() {
                     <Link href="/policy/terms" target="_blank" className="text-pgreen hover:underline font-semibold">Terms of use</Link>
                     {", "}
                     <Link href="/policy/privacy" target="_blank" className="text-pgreen hover:underline font-semibold">Privacy policy</Link>
-                    {" "}and understand that Tu Te Fund is not a charity.
+                    {" "}and understand that Tử Tế Fund is not a charity.
                   </span>
                 </label>
 

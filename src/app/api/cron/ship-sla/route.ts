@@ -5,7 +5,7 @@ import { autoReleaseHeldRewards } from "@/lib/payment/release-reward";
 
 /** CRON: refund orders that are 2 days past the ship-by date and still not handed to a carrier. */
 export async function GET(request: Request) {
-  const denied = unauthorizedCron(request);
+  const denied = await unauthorizedCron(request);
   if (denied) return denied;
   try {
     const result = await refundLateCarrierHandoffs();

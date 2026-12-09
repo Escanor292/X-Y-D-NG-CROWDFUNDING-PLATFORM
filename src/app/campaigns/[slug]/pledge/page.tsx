@@ -82,7 +82,7 @@ function PledgePageContent() {
             >
               Refund policy
             </button>{" "}
-            of Tu Te Fund.
+            of Tử Tế Fund.
           </p>
           <RefundPolicyModal
             open={showRefundModal}

@@ -118,7 +118,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description: SITE_DESCRIPTION,
     applicationName: SITE_NAME,
-    keywords: ["fundraising", "crowdfunding", "Tu Te Fund", "campaign", "charity", "Vietnam"],
+    keywords: ["fundraising", "crowdfunding", "Tử Tế Fund", "campaign", "charity", "Vietnam"],
     icons: {
       icon: [{ url: icon, type }],
       apple: [{ url: icon }],

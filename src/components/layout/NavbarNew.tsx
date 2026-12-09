@@ -515,7 +515,7 @@ export default function NavbarNew({
                 </div>
               </div>
               <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white dark:bg-slate-800 text-pgreen border border-pgreen/20 shrink-0">
-                {isAdmin ? "Admin" : user?.role === "CREATOR_PRO" || user?.role === "CREATOR" ? "Creator" : t("nav.member")}
+                {isAdmin ? t("nav.roleAdmin") : user?.role === "CREATOR_PRO" || user?.role === "CREATOR" ? t("nav.roleCreator") : t("nav.member")}
               </span>
             </div>
           ) : (

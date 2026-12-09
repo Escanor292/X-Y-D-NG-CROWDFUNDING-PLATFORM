@@ -51,7 +51,7 @@ export async function analyzeSandbox(input: EkycAnalyzeInput): Promise<EkycAnaly
     notes.push("Sandbox: numbers starting with 111111 → REVIEW");
   }
 
-  const verdict = decideVerdict({
+  const verdict = await decideVerdict({
     livenessPassed,
     faceMatchScore,
     qualityOk: frontOk && backOk && selfieOk,

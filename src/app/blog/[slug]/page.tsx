@@ -89,7 +89,7 @@ export async function generateMetadata({
   } catch (error) {
     return {
       title: 'Blog',
-      description: 'News, stories, and updates from the Tu Te Fund crowdfunding community',
+      description: 'News, stories, and updates from the Tử Tế Fund crowdfunding community',
     };
   }
 }

@@ -4,7 +4,7 @@ import { buildSocialMetadata } from "@/lib/seo";
 
 export const metadata = buildSocialMetadata({
   title: "About",
-  description: "Tu Te Fund connects people with an idea, a project, or a need for support to a community ready to walk with them.",
+  description: "Tử Tế Fund connects people with an idea, a project, or a need for support to a community ready to walk with them.",
   path: "/gioi-thieu",
 });
 
@@ -22,13 +22,13 @@ export default function GioiThieuPage() {
         <div className="relative z-10 mx-auto max-w-7xl">
           <div className="text-center">
             <div className="mb-6 inline-flex items-center gap-2.5 rounded-full bg-white/55 px-5 py-2.5 text-xs font-bold text-pgreen shadow-lg backdrop-blur-md border border-white/70">
-              About Tu Te Fund
+              About Tử Tế Fund
             </div>
             <h1 className="font-display mb-5 font-black text-4xl text-dblue md:text-5xl lg:text-6xl">
               Where kindness can <span className="bg-gradient-to-r from-pgreen via-fgreen to-tblue bg-clip-text text-transparent">sow a seed</span> and spread
             </h1>
             <p className="mx-auto mb-10 max-w-3xl text-lg text-gray-600 leading-relaxed">
-              Tu Te Fund connects people who have an idea, a project, or a need for support with a community ready to walk with them through trust and transparency.
+              Tử Tế Fund connects people who have an idea, a project, or a need for support with a community ready to walk with them through trust and transparency.
             </p>
             <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
               <Link
@@ -48,16 +48,16 @@ export default function GioiThieuPage() {
         </div>
       </section>
 
-      {/* What is Tu Te Fund? */}
+      {/* What is Tử Tế Fund? */}
       <section className="px-6 py-20">
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-12 lg:grid-cols-2">
             <div className="flex flex-col justify-center">
               <h2 className="font-display mb-6 font-bold text-3xl text-dblue md:text-4xl">
-                What is Tu Te Fund?
+                What is Tử Tế Fund?
               </h2>
               <p className="mb-6 text-lg text-gray-600 leading-relaxed">
-                Tu Te Fund is a community crowdfunding platform that helps individuals, groups, and organizations share a story, launch a campaign, receive support, and post transparent progress updates.
+                Tử Tế Fund is a community crowdfunding platform that helps individuals, groups, and organizations share a story, launch a campaign, receive support, and post transparent progress updates.
               </p>
               <p className="text-gray-600 leading-relaxed">
                 We believe every story of kindness deserves to be heard, trusted, and turned into real action by the community.

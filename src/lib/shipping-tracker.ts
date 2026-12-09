@@ -169,7 +169,7 @@ export function generateTrackingData(params: {
     providedOriginCoords.length === 2 &&
     Number.isFinite(providedOriginCoords[0]) &&
     Number.isFinite(providedOriginCoords[1]);
-  const originName = originLabel?.trim() || "Tu Te Fund fulfillment hub (Ho Chi Minh City)";
+  const originName = originLabel?.trim() || "Tử Tế Fund fulfillment hub (Ho Chi Minh City)";
   const originCoords: [number, number] = hasOriginCoords
     ? [providedOriginCoords![0], providedOriginCoords![1]]
     : [10.7769, 106.7009];

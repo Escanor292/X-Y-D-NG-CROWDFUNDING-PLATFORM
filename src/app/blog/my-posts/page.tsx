@@ -18,7 +18,7 @@ export default function MyPostsPage() {
 
   useEffect(() => {
     if (status === 'unauthenticated') {
-      router.push('/auth/signin');
+      router.push('/auth/login');
     } else if (status === 'authenticated') {
       fetchMyPosts();
     }

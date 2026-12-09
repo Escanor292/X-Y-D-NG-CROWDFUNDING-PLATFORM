@@ -1,3 +1,5 @@
+import { readIntegrationSettings } from "@/lib/integration-settings";
+
 export type NationalVerifyInput = {
   idCardNumber: string;
   fullName: string;
@@ -15,8 +17,9 @@ export type NationalVerifyResult = {
 };
 
 export async function verifyNationalId(input: NationalVerifyInput): Promise<NationalVerifyResult> {
-  const base = process.env.VNEID_API_BASE_URL;
-  const key = process.env.VNEID_API_KEY;
+  const settings = await readIntegrationSettings();
+  const base = settings.vneidApiBaseUrl || process.env.VNEID_API_BASE_URL;
+  const key = settings.vneidApiKey || process.env.VNEID_API_KEY;
 
   if (base && key) {
     try {

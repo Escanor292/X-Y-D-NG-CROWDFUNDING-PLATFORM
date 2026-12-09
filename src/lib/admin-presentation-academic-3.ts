@@ -451,7 +451,7 @@ export const ACADEMIC_SLIDES_3: PresentationSlide[] = [
   {
     kicker: "Slide 51",
     title: "LEVEL 0 AND LEVEL 1 MODULES",
-    body: "Level 0 is M0 Tu Te Fund. Level 1 is M01–M06. Child functions are on the next three slides.",
+    body: "Level 0 is M0 Tử Tế Fund. Level 1 is M01–M06. Child functions are on the next three slides.",
     table: {
       headers: ["Code", "Module", "Goal", "Main files"],
       rows: [
@@ -512,7 +512,7 @@ export const ACADEMIC_SLIDES_3: PresentationSlide[] = [
     title: "LEVEL 0 DFD",
     body: "One process. Four external actors. Generated from the module list.",
     figures: [
-      { key: "dfd-cap-0.png", alt: "Level 0 DFD for Tu Te Fund", caption: "Diagram generated in code. Source: module M0 and the actors on slides 29–31." },
+      { key: "dfd-cap-0.png", alt: "Level 0 DFD for Tử Tế Fund", caption: "Diagram generated in code. Source: module M0 and the actors on slides 29–31." },
     ],
   },
   {
@@ -838,7 +838,7 @@ export const ACADEMIC_SLIDES_3: PresentationSlide[] = [
   {
     kicker: "Slide 68",
     title: "SRS-03 FUNDRAISING TASKS",
-    body: "Core business of Tu Te Fund, not a generic module.",
+    body: "Core business of Tử Tế Fund, not a generic module.",
     cards: [
       { title: "Campaign", body: "Create a DRAFT, submit for review, then ACTIVE or REJECTED with a reason. One campaign can include support and rewards." },
       { title: "Pledge", body: "A guest supports with Gmail. A backer orders a reward after signing in. PENDING does not add money yet." },

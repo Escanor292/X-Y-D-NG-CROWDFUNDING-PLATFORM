@@ -1,12 +1,7 @@
 import { v2 as cloudinary } from "cloudinary";
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
-
-cloudinary.config({
-  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-  api_key: process.env.CLOUDINARY_API_KEY,
-  api_secret: process.env.CLOUDINARY_API_SECRET,
-});
+import { readIntegrationSettings } from "@/lib/integration-settings";
 
 export async function POST(req: NextRequest) {
   try {
@@ -15,6 +10,20 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
+    const settings = await readIntegrationSettings();
+    const cloudName = settings.cloudinaryCloudName;
+    const apiKey = settings.cloudinaryApiKey;
+    const apiSecret = settings.cloudinaryApiSecret;
+
+    if (!cloudName || !apiKey || !apiSecret) {
+      console.error("[CLOUDINARY_CONFIG_ERROR] Missing Cloudinary credentials");
+      return NextResponse.json({
+        error: "Upload service not configured. Please contact administrator."
+      }, { status: 500 });
+    }
+
+    cloudinary.config({ cloud_name: cloudName, api_key: apiKey, api_secret: apiSecret });
+
     const formData = await req.formData();
     const file = formData.get("file") as File;
 
@@ -22,54 +31,42 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "No file uploaded" }, { status: 400 });
     }
 
-    // Validate file type (image + video)
     const validImageTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/gif'];
     const validVideoTypes = ['video/mp4', 'video/webm', 'video/quicktime'];
     const isVideo = file.type.startsWith('video/');
     const validTypes = [...validImageTypes, ...validVideoTypes];
     if (!validTypes.includes(file.type)) {
-      return NextResponse.json({ 
+      return NextResponse.json({
         error: isVideo
           ? "Invalid video type. Only MP4, WEBM, and MOV are allowed."
           : "Invalid file type. Only JPEG, PNG, WEBP, GIF, MP4, WEBM, and MOV are allowed."
       }, { status: 400 });
     }
 
-    // Validate file size (image 5MB, video 30MB)
     const maxSize = isVideo ? 30 * 1024 * 1024 : 5 * 1024 * 1024;
     if (file.size > maxSize) {
-      return NextResponse.json({ 
-        error: `File too large. Maximum size is ${isVideo ? '30MB' : '5MB'}.` 
+      return NextResponse.json({
+        error: `File too large. Maximum size is ${isVideo ? '30MB' : '5MB'}.`
       }, { status: 400 });
     }
 
-    // Check Cloudinary config
-    if (!process.env.CLOUDINARY_CLOUD_NAME || !process.env.CLOUDINARY_API_KEY || !process.env.CLOUDINARY_API_SECRET) {
-      console.error("[CLOUDINARY_CONFIG_ERROR] Missing Cloudinary credentials");
-      return NextResponse.json({ 
-        error: "Upload service not configured. Please contact administrator." 
-      }, { status: 500 });
-    }
-
-    // Convert the file to a buffer
     const arrayBuffer = await file.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);
 
-    // Upload to Cloudinary
     const result: any = await new Promise((resolve, reject) => {
       cloudinary.uploader.upload_stream(
-        { 
-          resource_type: "auto", 
+        {
+          resource_type: "auto",
           folder: "crowdfund-vn",
           transformation: isVideo
             ? [
-                { width: 1280, crop: "limit" }, // Limit video width
-                { quality: "auto:good" },       // Automatic quality
+                { width: 1280, crop: "limit" },
+                { quality: "auto:good" },
               ]
             : [
-                { width: 1920, height: 1080, crop: "limit" }, // Limit max size
-                { quality: "auto:good" }, // Auto quality optimization
-                { fetch_format: "auto" } // Auto format (WebP when supported)
+                { width: 1920, height: 1080, crop: "limit" },
+                { quality: "auto:good" },
+                { fetch_format: "auto" }
               ],
           flags: isVideo ? "video" : undefined,
         },
@@ -80,8 +77,8 @@ export async function POST(req: NextRequest) {
       ).end(buffer);
     });
 
-    return NextResponse.json({ 
-      secure_url: result.secure_url, // Matches the ImageUpload component
+    return NextResponse.json({
+      secure_url: result.secure_url,
       url: result.secure_url,
       publicId: result.public_id,
       width: result.width,
@@ -90,8 +87,8 @@ export async function POST(req: NextRequest) {
     });
   } catch (error: any) {
     console.error("[CLOUDINARY_UPLOAD_ERROR]", error);
-    return NextResponse.json({ 
-      error: error.message || "Upload failed. Please try again." 
+    return NextResponse.json({
+      error: error.message || "Upload failed. Please try again."
     }, { status: 500 });
   }
 }

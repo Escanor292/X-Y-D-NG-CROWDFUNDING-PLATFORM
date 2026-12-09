@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 
 const BODY = {
-  error: "Webhooks and payment gateways are off. Tu Te Fund reconciles intermediary bank transfers via admin settle.",
+  error: "Webhooks and payment gateways are off. Tử Tế Fund reconciles intermediary bank transfers via admin settle.",
   code: "ESCROW_BANK_ONLY",
 };
 

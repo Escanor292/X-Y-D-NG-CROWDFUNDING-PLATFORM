@@ -2,7 +2,7 @@ import { buildSocialMetadata } from "@/lib/seo";
 
 export const metadata = buildSocialMetadata({
   title: "Explore",
-  description: "Find campaigns, projects, and products fundraising on Tu Te Fund.",
+  description: "Find campaigns, projects, and products fundraising on Tử Tế Fund.",
   path: "/projects",
 });
 

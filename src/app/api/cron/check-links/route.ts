@@ -3,7 +3,7 @@ import { unauthorizedCron } from "@/lib/cron-auth";
 import { scanCreatorLinks } from "@/lib/link-checks";
 
 export async function GET(request: Request) {
-  const denied = unauthorizedCron(request);
+  const denied = await unauthorizedCron(request);
   if (denied) return denied;
   try {
     const result = await scanCreatorLinks({ limit: 20 });

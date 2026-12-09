@@ -39,8 +39,8 @@ const seatSelect = {
   graceUntil: true,
 } as const;
 
-function transferView(pledge: { id: string; amount: unknown; transactionId: string }, transferContent: string, extra: Record<string, unknown>) {
-  const escrow = getEscrowBankAccount();
+async function transferView(pledge: { id: string; amount: unknown; transactionId: string }, transferContent: string, extra: Record<string, unknown>) {
+  const escrow = await getEscrowBankAccount();
   return {
     pledgeId: pledge.id,
     amount: Number(pledge.amount),
@@ -172,7 +172,7 @@ export async function createMembershipPledge(params: {
           const seatHeld = holdStillOpen(current.holdUntil, now);
           return {
             ok: true as const,
-            ...transferView(open, buildTransferContent(open.id), {
+            ...(await transferView(open, buildTransferContent(open.id), {
               intent: "upgrade",
               holdUntil: current.holdUntil?.toISOString() || null,
               tierTitle: lockedTier.title,
@@ -180,7 +180,7 @@ export async function createMembershipPledge(params: {
               message: seatHeld
                 ? "The upgrade order is still open. Transfer the exact amount and reference."
                 : "The upgrade order can still receive money, but the new plan spot was released. If a spot is open, the upgrade goes through; if not, request a refund.",
-            }),
+            })),
           };
         }
       }
@@ -206,13 +206,13 @@ export async function createMembershipPledge(params: {
       });
       return {
         ok: true as const,
-        ...transferView(pledge, buildTransferContent(pledge.id), {
+        ...(await transferView(pledge, buildTransferContent(pledge.id), {
           intent: "upgrade",
           holdUntil: holdUntil.toISOString(),
           tierTitle: lockedTier.title,
           creatorName: tier.users.displayName || tier.users.name,
           message: `Upgrade to ${lockedTier.title} and keep the same end date. Transfer ${due.toLocaleString("vi-VN")}₫ before ${holdUntil.toLocaleString("vi-VN")}.`,
-        }),
+        })),
       };
     }
 
@@ -237,13 +237,13 @@ export async function createMembershipPledge(params: {
         if (open?.status === "PENDING") {
           return {
             ok: true as const,
-            ...transferView(open, buildTransferContent(open.id), {
+            ...(await transferView(open, buildTransferContent(open.id), {
               intent: "renew",
               holdUntil: current.holdUntil?.toISOString() || null,
               tierTitle: renewTier.title,
               reused: true,
               message: "The renewal order is still open. The new period starts when the old one ends.",
-            }),
+            })),
           };
         }
       }
@@ -267,13 +267,13 @@ export async function createMembershipPledge(params: {
       });
       return {
         ok: true as const,
-        ...transferView(pledge, buildTransferContent(pledge.id), {
+        ...(await transferView(pledge, buildTransferContent(pledge.id), {
           intent: "renew",
           holdUntil: holdUntil.toISOString(),
           tierTitle: renewTier.title,
           creatorName: tier.users.displayName || tier.users.name,
           message: `The new term starts when the current one ends. The order is held until ${holdUntil.toLocaleString("vi-VN")}.`,
-        }),
+        })),
       };
     }
 
@@ -284,7 +284,7 @@ export async function createMembershipPledge(params: {
     if (current?.pendingPledgeId && current.tierId === lockedTier.id && (state === "PENDING_PAYMENT" || state === "EXPIRED")) {
       const open = await tx.pledges.findUnique({ where: { id: current.pendingPledgeId }, select: { id: true, amount: true, transactionId: true, status: true } });
       if (open?.status === "PENDING") {
-        return { ok: true as const, ...transferView(open, buildTransferContent(open.id), { intent: "join", holdUntil: current.holdUntil?.toISOString() || null, tierTitle: lockedTier.title, reused: true, message: holdStillOpen(current.holdUntil, now) ? "Lệnh chuyển khoản vẫn đang mở. Quyền lợi mở khi tiền vào tài khoản." : "Lệnh cũ vẫn có thể nhận tiền, nhưng chỗ đã được trả lại. Nếu còn chỗ, quyền lợi sẽ mở; nếu không, hãy yêu cầu hoàn tiền." }) };
+        return { ok: true as const, ...(await transferView(open, buildTransferContent(open.id), { intent: "join", holdUntil: current.holdUntil?.toISOString() || null, tierTitle: lockedTier.title, reused: true, message: holdStillOpen(current.holdUntil, now) ? "Lệnh chuyển khoản vẫn đang mở. Quyền lợi mở khi tiền vào tài khoản." : "Lệnh cũ vẫn có thể nhận tiền, nhưng chỗ đã được trả lại. Nếu còn chỗ, quyền lợi sẽ mở; nếu không, hãy yêu cầu hoàn tiền." })) };
       }
     }
     if (!seatFree(rows, lockedTier.id, limit, current?.id)) {
@@ -319,13 +319,13 @@ export async function createMembershipPledge(params: {
     const content = buildTransferContent(pledge.id);
     return {
       ok: true as const,
-      ...transferView(pledge, content, {
+      ...(await transferView(pledge, content, {
         intent: "join",
         holdUntil: holdUntil.toISOString(),
         tierTitle: tier.title,
         creatorName: tier.users.displayName || tier.users.name,
         message: `Chỗ của bạn được giữ đến ${holdUntil.toLocaleString("vi-VN")}. Quyền lợi mở khi tiền vào tài khoản.`,
-      }),
+      })),
     };
   });
 }

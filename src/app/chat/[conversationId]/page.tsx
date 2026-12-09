@@ -4,8 +4,8 @@ import { redirect } from "next/navigation";
 import { ChatConversationClient } from "@/components/chat/ChatConversationClient";
 
 export const metadata: Metadata = {
-  title: "Chat | Tu Te Fund",
-  description: "Live chat on Tu Te Fund",
+  title: "Chat | Tử Tế Fund",
+  description: "Live chat on Tử Tế Fund",
 };
 
 interface ChatConversationPageProps {

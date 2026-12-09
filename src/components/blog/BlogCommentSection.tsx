@@ -52,7 +52,7 @@ export function BlogCommentSection({ postSlug }: BlogCommentSectionProps) {
       ) : (
         <div className="mb-8 p-4 bg-gray-50 rounded-lg text-center">
           <p className="text-gray-600">
-            <a href="/auth/signin" className="text-blue-600 hover:underline">
+            <a href="/auth/login" className="text-blue-600 hover:underline">
               Log in
             </a>{' '}
             to comment

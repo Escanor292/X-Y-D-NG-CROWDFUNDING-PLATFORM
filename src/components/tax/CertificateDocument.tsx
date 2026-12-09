@@ -37,7 +37,7 @@ function SealStamp() {
       viewBox="0 0 96 96"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      aria-label="Tu Te Fund verification seal"
+      aria-label="Tử Tế Fund verification seal"
       role="img"
     >
       <circle cx="48" cy="48" r="44" stroke="var(--app-pgreen, #2E8B57)" strokeWidth="2.5" />
@@ -111,7 +111,7 @@ export function CertificateDocument({
 
       <header className="mb-5 flex items-start justify-between border-b-2 border-pgreen pb-5">
         <div>
-          <p className="font-display text-xl font-black tracking-wide text-pgreen">🌱 Tu Te Fund</p>
+          <p className="font-display text-xl font-black tracking-wide text-pgreen">🌱 Tử Tế Fund</p>
           <p className="mt-0.5 text-[11px] uppercase tracking-widest text-gray-500">
             Community crowdfunding platform
           </p>
@@ -214,7 +214,7 @@ export function CertificateDocument({
       </section>
 
       <blockquote className="my-5 rounded-xl border border-pgreen/20 bg-[#fefdf9] px-4 py-3 text-sm italic leading-relaxed text-gray-600">
-        Thank you for trusting Tu Te Fund and choosing to walk with this campaign. Your generosity
+        Thank you for trusting Tử Tế Fund and choosing to walk with this campaign. Your generosity
         is a real encouragement for the fundraiser and the community. This document records your
         voluntary contribution as a mark of goodwill.
       </blockquote>
@@ -224,7 +224,7 @@ export function CertificateDocument({
       <div className="mb-5 grid grid-cols-2 gap-3 sm:gap-5">
         <div className="rounded-xl border border-[#c8d8b0] p-4 text-center">
           <p className="text-[11px] font-bold uppercase tracking-widest text-gray-400">Platform representative</p>
-          <p className="mb-2 text-[11px] font-bold uppercase tracking-widest text-gray-400">Tu Te Fund</p>
+          <p className="mb-2 text-[11px] font-bold uppercase tracking-widest text-gray-400">Tử Tế Fund</p>
           <p className="my-3 text-xs font-bold text-pgreen">✦ System digital signature ✦</p>
           <p className="text-sm font-bold text-dblue">Operations</p>
           <p className="mt-1 text-[10px] text-gray-400">Issued automatically — verify at the link below</p>

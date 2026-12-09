@@ -1,4 +1,5 @@
 import { analyzeSandbox } from "./sandbox";
+import { readIntegrationSettings } from "@/lib/integration-settings";
 import {
   decideVerdict,
   type EkycAnalyzeInput,
@@ -13,8 +14,9 @@ function asType(value: unknown): IdCardType {
 }
 
 export async function analyzeFpt(input: EkycAnalyzeInput): Promise<EkycAnalyzeResult> {
-  const base = process.env.FPT_EKYC_BASE_URL;
-  const key = process.env.FPT_EKYC_API_KEY;
+  const settings = await readIntegrationSettings();
+  const base = settings.fptEkycBaseUrl || process.env.FPT_EKYC_BASE_URL;
+  const key = settings.fptEkycApiKey || process.env.FPT_EKYC_API_KEY;
   if (!base || !key) {
     const fallback = await analyzeSandbox(input);
     return {
@@ -77,7 +79,7 @@ export async function analyzeFpt(input: EkycAnalyzeInput): Promise<EkycAnalyzeRe
   const livenessPassed = Boolean(liveJson.is_live ?? liveJson.data?.is_live ?? livenessScore >= 70);
   const faceMatchScore = Number(faceJson.similarity ?? faceJson.data?.similarity ?? faceJson.score ?? 0);
   const qualityOk = Boolean(ocr.idCardNumber && ocr.fullName);
-  const verdict = decideVerdict({ livenessPassed, faceMatchScore, qualityOk });
+  const verdict = await decideVerdict({ livenessPassed, faceMatchScore, qualityOk });
 
   return {
     provider: "fpt",

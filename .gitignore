@@ -1,22 +1,95 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
 # dependencies
 /node_modules
+/.pnp
+.pnp.js
+.yarn/install-state.gz
+
+# testing
+/coverage
 
 # next.js
 /.next/
 /out/
+
+# production
 /build
 
-# prisma client (sinh bang `prisma generate`)
-/prisma/generated/
-
-# env: chi giu file mau
-.env
-.env*.local
-!.env.example
-
 # misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# local env files
+.env*.local
+
+# vercel
+.vercel
+
+# typescript
 *.tsbuildinfo
 next-env.d.ts
-*.log
+
+# prisma
+/prisma/generated/
+node_modules
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
 .DS_Store
 Thumbs.db
+
+# Logs
+logs
+*.log
+
+# Database
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Temporary files
+*.tmp
+.temp/
+temp/
+
+# Test
+.nyc_output
+coverage/
+
+# Playwright
+/test-results/
+/playwright-report/
+/playwright/.cache/
+
+__pycache__/
+*.pyc
+
+# Agent teamwork orchestration
+.agents/teamwork/
+
+# Test reports
+test-reports/
+
+# QA Suite auto-generated deliverables (re-generate with npm run qa:suite)
+qa-suite/deliverables/
+.env*
+# Mau bien moi truong (chi placeholder) van duoc commit de nguoi khac chep
+!.env.example
+
+# VPS deploy bundle
+/deploy-vps/
+deploy/vps/auto-deploy.log
+*.log

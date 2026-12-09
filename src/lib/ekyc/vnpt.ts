@@ -7,10 +7,13 @@ import {
   type OcrFields,
 } from "./types";
 
+import { readIntegrationSettings } from "@/lib/integration-settings";
+
 async function getAccessToken() {
-  const base = process.env.VNPT_EKYC_BASE_URL;
-  const id = process.env.VNPT_EKYC_CLIENT_ID;
-  const secret = process.env.VNPT_EKYC_CLIENT_SECRET;
+  const settings = await readIntegrationSettings();
+  const base = settings.vnptEkycBaseUrl || process.env.VNPT_EKYC_BASE_URL;
+  const id = settings.vnptEkycClientId || process.env.VNPT_EKYC_CLIENT_ID;
+  const secret = settings.vnptEkycClientSecret || process.env.VNPT_EKYC_CLIENT_SECRET;
   if (!base || !id || !secret) return null;
 
   const res = await fetch(`${base.replace(/\/$/, "")}/oauth2/token`, {
@@ -36,7 +39,8 @@ export async function analyzeVnpt(input: EkycAnalyzeInput): Promise<EkycAnalyzeR
   const token = await getAccessToken();
   if (!token) throw new Error("VNPT_EKYC_NOT_CONFIGURED");
 
-  const base = process.env.VNPT_EKYC_BASE_URL!.replace(/\/$/, "");
+  const settings = await readIntegrationSettings();
+  const base = (settings.vnptEkycBaseUrl || process.env.VNPT_EKYC_BASE_URL || "").replace(/\/$/, "");
   const headers = {
     Authorization: `Bearer ${token}`,
     "Content-Type": "application/json",
@@ -90,7 +94,7 @@ export async function analyzeVnpt(input: EkycAnalyzeInput): Promise<EkycAnalyzeR
   const livenessPassed = Boolean(liveJson.passed ?? liveJson.data?.passed ?? livenessScore >= 70);
   const faceMatchScore = Number(faceJson.score ?? faceJson.data?.score ?? 0);
   const qualityOk = Boolean(ocr.idCardNumber && ocr.fullName);
-  const verdict = decideVerdict({ livenessPassed, faceMatchScore, qualityOk });
+  const verdict = await decideVerdict({ livenessPassed, faceMatchScore, qualityOk });
 
   return {
     provider: "vnpt",

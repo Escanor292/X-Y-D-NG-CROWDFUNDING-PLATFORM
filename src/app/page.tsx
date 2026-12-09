@@ -19,7 +19,7 @@ import T from "@/i18n/T";
 import { buildSocialMetadata } from "@/lib/seo";
 
 export const metadata = buildSocialMetadata({
-  title: "Tu Te Fund - Community fundraising in Vietnam",
+  title: "Tử Tế Fund - Community fundraising in Vietnam",
   description:
     "Open a campaign, take bank transfers through the platform escrow account, and withdraw after delivery. Fees, refund windows and payout rules are written down on the policy pages.",
   path: "/",

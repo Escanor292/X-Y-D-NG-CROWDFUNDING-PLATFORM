@@ -19,7 +19,7 @@ export async function POST(request: NextRequest) {
     const rec = await createEkycSession(userId);
     return NextResponse.json({
       sessionId: rec.sessionId,
-      provider: currentEkycProvider(),
+      provider: await currentEkycProvider(),
       consentAt: rec.consentAt,
       steps: ["id_front", "id_back", "liveness", "review"],
     });

@@ -5,7 +5,7 @@ const ITEMS = [
   {
     href: "/policy/terms",
     title: "Terms of use",
-    desc: "Platform rules, Tu Te Fund's role, and a ban on fake fundraising.",
+    desc: "Platform rules, Tử Tế Fund's role, and a ban on fake fundraising.",
     icon: FileText,
   },
   {
@@ -79,7 +79,7 @@ export default function PolicyIndexPage() {
         Policy center
       </h1>
       <p className="text-gray-500 text-lg leading-relaxed mb-10">
-        Tu Te Fund is a VND payment intermediary and campaign manager.
+        Tử Tế Fund is a VND payment intermediary and campaign manager.
         It is not a charity fund under Decree 93.
       </p>
 

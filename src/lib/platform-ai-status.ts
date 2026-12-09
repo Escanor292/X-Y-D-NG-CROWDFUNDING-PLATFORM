@@ -1,9 +1,10 @@
-const AI_BS_STATUS_URL =
-  process.env.AI_BS_PUBLIC_URL?.replace(/\/$/, "") || "https://ai-bs.vercel.app";
+import { readIntegrationSettings } from "@/lib/integration-settings";
 
 export async function arePlatformAssistantWidgetsEnabled() {
+  const settings = await readIntegrationSettings();
+  const baseUrl = (settings.aiBsPublicUrl || process.env.AI_BS_PUBLIC_URL || "https://ai-bs.vercel.app").replace(/\/$/, "");
   try {
-    const response = await fetch(`${AI_BS_STATUS_URL}/api/public/platform-widgets`, {
+    const response = await fetch(`${baseUrl}/api/public/platform-widgets`, {
       cache: "no-store",
       headers: { accept: "application/json" },
     });

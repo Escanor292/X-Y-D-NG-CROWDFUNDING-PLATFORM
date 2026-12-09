@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { applyBankCredit, bankCreditAuthorized } from "@/lib/payment/bank-credit";
 
 export async function POST(request: Request) {
-  if (!bankCreditAuthorized(request.headers.get("authorization"))) {
+  if (!(await bankCreditAuthorized(request.headers.get("authorization")))) {
     return NextResponse.json({ success: false, message: "Unauthorized" }, { status: 401 });
   }
   try {

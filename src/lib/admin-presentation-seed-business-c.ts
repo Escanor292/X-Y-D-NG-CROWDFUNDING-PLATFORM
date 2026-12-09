@@ -120,7 +120,7 @@ export const BUSINESS_SLIDES_C: PresentationSlide[] = [
         "Keep startup costs as low as possible for creators: the marketplace fee is charged only when a payout succeeds, not up front to open a shop or a workshop.",
         "Moat: backer data and income-and-expense tools that Facebook and Shopee do not have — creators do not leave the platform after the first fundraise.",
         "Both sides stay: creators manage the community; backers come back for a transparent profile and a pre-order price.",
-        "Do not fight the big marketplaces — use social networks to tell the story, then bring people to the profile on Tu Te Fund.",
+        "Do not fight the big marketplaces — use social networks to tell the story, then bring people to the profile on Tử Tế Fund.",
       ],
     },
 {

@@ -69,21 +69,20 @@ export default function CreatorChannelsClient({ user, campaigns }: Props) {
   const primaryCampaign = campaigns[0] || null;
   const storefrontSlug = primaryCampaign?.slug || user?.id || "demo";
 
+  const ROOT_DOMAIN = process.env.NEXT_PUBLIC_ROOT_DOMAIN || "fund.fitlhu.com";
+
   // Custom domain settings
-  const [customDomain, setCustomDomain] = useState(
-    primaryCampaign ? `${primaryCampaign.slug}.vn` : "mybrand.vn"
-  );
+  const [customDomain, setCustomDomain] = useState("");
   const [subdomain] = useState(storefrontSlug);
 
   // Shopee configuration form
-  const [shopeePartnerId] = useState("2008912");
   const [shopeeShopId] = useState(`VN_SHOP_${(user?.id || "888").slice(-4).toUpperCase()}`);
 
   const handleCopyCname = () => {
-    navigator.clipboard.writeText("cname.platform.vn");
+    navigator.clipboard.writeText(`cname.${ROOT_DOMAIN}`);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
-    toast.success("CNAME record copied: cname.platform.vn");
+    toast.success(`Đã copy bản ghi CNAME: cname.${ROOT_DOMAIN}`);
   };
 
   // Simulate receiving a Shopee order
@@ -263,12 +262,14 @@ export default function CreatorChannelsClient({ user, campaigns }: Props) {
               <div className="mt-4 pt-3 border-t border-gray-50 text-xs text-gray-600 space-y-2">
                 <div className="flex justify-between">
                   <span>Domain:</span>
-                  <strong className="text-violet-700 truncate max-w-[140px]">{customDomain}</strong>
+                  <strong className="text-violet-700 truncate max-w-[140px]">
+                    {customDomain || "Chưa nhập tên miền"}
+                  </strong>
                 </div>
                 <div className="flex justify-between">
                   <span>Subdomain:</span>
                   <span className="text-gray-900 font-mono text-[11px] truncate max-w-[140px]">
-                    {subdomain}.platform.vn
+                    {subdomain}.{ROOT_DOMAIN}
                   </span>
                 </div>
               </div>
@@ -300,10 +301,6 @@ export default function CreatorChannelsClient({ user, campaigns }: Props) {
                 Two-way stock sync between your campaign inventory and your Shopee shop.
               </p>
               <div className="mt-4 pt-3 border-t border-gray-50 text-xs text-gray-600 space-y-2">
-                <div className="flex justify-between">
-                  <span>Partner ID:</span>
-                  <span className="font-mono text-gray-900">{shopeePartnerId}</span>
-                </div>
                 <div className="flex justify-between">
                   <span>Shop ID:</span>
                   <span className="font-mono text-gray-900">{shopeeShopId}</span>
@@ -360,7 +357,7 @@ export default function CreatorChannelsClient({ user, campaigns }: Props) {
               Set a custom domain for your shop
             </h2>
             <p className="text-xs text-gray-500 mt-1 leading-relaxed">
-              You can attach a personal domain (for example, `yourbrand.vn`) to your shop on Tu Te Fund.
+              You can attach a personal domain (for example, `yourbrand.vn`) to your shop on Tử Tế Fund.
               The system issues a free HTTPS SSL certificate automatically.
             </p>
           </div>
@@ -388,7 +385,7 @@ export default function CreatorChannelsClient({ user, campaigns }: Props) {
                   <input
                     type="text"
                     readOnly
-                    value="cname.platform.vn"
+                    value={`cname.${ROOT_DOMAIN}`}
                     className="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-gray-200 text-sm font-mono text-gray-600 outline-none"
                   />
                   <button
@@ -409,7 +406,7 @@ export default function CreatorChannelsClient({ user, campaigns }: Props) {
                 <span>Free Automatic HTTPS SSL Certificate</span>
               </div>
               <p className="leading-relaxed">
-                After you add a CNAME record pointing at `cname.platform.vn`, the system activates the
+                After you add a CNAME record pointing at `cname.{ROOT_DOMAIN}`, the system activates the
                 SSL certificate within 60 seconds. Visitors to your site will see the green security lock.
               </p>
               <div className="pt-2 flex items-center gap-2">

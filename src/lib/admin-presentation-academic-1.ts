@@ -68,7 +68,7 @@ export const ACADEMIC_SLIDES_1: PresentationSlide[] = [
         ],
       },
       {
-        heading: "The gap Tu Te Fund aims to close",
+        heading: "The gap Tử Tế Fund aims to close",
         bullets: [
           "Combine no-reward fundraising and product pre-orders in the same campaign, while keeping the project's profile, transactions, and growth journey on one platform.",
         ],
@@ -88,14 +88,14 @@ export const ACADEMIC_SLIDES_1: PresentationSlide[] = [
         ["3. Core features", "What core activities can users perform?"],
         ["4. Strengths", "Which points has the market already proven or used well?"],
         ["5. Limitations", "Which points still make things difficult for creators or users in Vietnam?"],
-        ["6. Lesson to apply", "What can Tu Te Fund learn or adapt?"],
+        ["6. Lesson to apply", "What can Tử Tế Fund learn or adapt?"],
       ],
     },
     blocks: [
       {
         heading: "Survey principles",
         bullets: [
-          "Do not copy a model. Analyze it to find the gap, then choose the elements that fit Tu Te Fund.",
+          "Do not copy a model. Analyze it to find the gap, then choose the elements that fit Tử Tế Fund.",
         ],
       },
     ],
@@ -134,7 +134,7 @@ export const ACADEMIC_SLIDES_1: PresentationSlide[] = [
       {
         heading: "Survey conclusion",
         bullets: [
-          "Tu Te Fund can inherit the mechanisms that fit, but payment, verification, and operations need to be localized for the Vietnam market.",
+          "Tử Tế Fund can inherit the mechanisms that fit, but payment, verification, and operations need to be localized for the Vietnam market.",
           "These comparison points are taken from the Kickstarter, Indiegogo, and GoFundMe survey in the document.",
         ],
       },
@@ -159,7 +159,7 @@ export const ACADEMIC_SLIDES_1: PresentationSlide[] = [
           "Model: Domestic crowdfunding in Japan.",
           "Strengths: Localized experience and payment methods.",
           "Limitations: The market is mostly concentrated in Japan.",
-          "Lesson: Tu Te Fund should prioritize an experience and payments that fit users in Vietnam.",
+          "Lesson: Tử Tế Fund should prioritize an experience and payments that fit users in Vietnam.",
         ],
       },
       {
@@ -208,7 +208,7 @@ export const ACADEMIC_SLIDES_1: PresentationSlide[] = [
       {
         heading: "Conclusion",
         bullets: [
-          "The market already has many platforms that each serve a separate need. The gap Tu Te Fund aims at is connecting those needs in one journey.",
+          "The market already has many platforms that each serve a separate need. The gap Tử Tế Fund aims at is connecting those needs in one journey.",
           "These comparison points are taken from the Comicola, Thien Nguyen MB, and GiveNow survey.",
         ],
       },
@@ -217,9 +217,9 @@ export const ACADEMIC_SLIDES_1: PresentationSlide[] = [
   {
     kicker: "Slide 27",
     title: "MODEL COMPARISON",
-    body: "Where does Tu Te Fund inherit ideas, and where is it different?",
+    body: "Where does Tử Tế Fund inherit ideas, and where is it different?",
     table: {
-      headers: ["Criterion", "International platforms", "Platforms in Vietnam", "Tu Te Fund"],
+      headers: ["Criterion", "International platforms", "Platforms in Vietnam", "Tử Tế Fund"],
       rows: [
         ["Payment", "Cards, PayPal, Stripe", "Bank transfer, banking apps", "Wallets, international cards, NAPAS, VietQR"],
         ["Verification", "Passport, international address", "Manual, or it depends on the platform", "Citizen ID / tax ID / business license"],
@@ -235,7 +235,7 @@ export const ACADEMIC_SLIDES_1: PresentationSlide[] = [
       {
         heading: "What is different",
         bullets: [
-          "Tu Te Fund aims at one continuous journey: Prove demand → Raise funds / Pre-order → Produce → Sell → Build the brand.",
+          "Tử Tế Fund aims at one continuous journey: Prove demand → Raise funds / Pre-order → Produce → Sell → Build the brand.",
           "This table is edited from the comparison of existing systems in the document.",
         ],
       },

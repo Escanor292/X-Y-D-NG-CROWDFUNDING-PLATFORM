@@ -1,4 +1,5 @@
 import { redisGet, redisSet } from "@/lib/redis";
+import { getAssistantConfig, resolveAssistantKey } from "@/lib/assistant-config";
 import {
   cacheKey,
   needsTranslation,
@@ -58,9 +59,10 @@ function parseTranslatedList(raw: string, count: number): string[] | null {
 }
 
 async function callGemini(items: string[], signal: AbortSignal): Promise<string[]> {
-  const key = process.env.GEMINI_API_KEY;
+  const config = await getAssistantConfig();
+  const key = (config.provider === "gemini" ? resolveAssistantKey(config) : "") || process.env.GEMINI_API_KEY || "";
   if (!key) throw new Error("missing-gemini");
-  const model = process.env.GEMINI_MODEL || "gemini-3.1-flash-lite";
+  const model = (config.provider === "gemini" ? config.model : "") || process.env.GEMINI_MODEL || "gemini-3.1-flash-lite";
   const prompt = `Translate each Vietnamese crowdfunding string to natural English.\nKeep proper names, brand names, campaign codes (CF-...), numbers and currency as-is.\nIf a string is already English, copy it unchanged.\nReturn ONLY a JSON array of ${items.length} strings, same order.\n\nINPUT:\n${JSON.stringify(items)}`;
 
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;

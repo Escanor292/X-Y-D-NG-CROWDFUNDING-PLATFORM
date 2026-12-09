@@ -5,6 +5,7 @@ import {
   UGC_TRANSLATE_MAX_ITEMS,
 } from "@/lib/ugc-translate";
 import { redisRateLimit } from "@/lib/redis";
+import { getAssistantConfig, resolveAssistantKey } from "@/lib/assistant-config";
 
 const WINDOW_MS = 60_000;
 const MAX_REQUESTS_PER_WINDOW = 30;
@@ -54,7 +55,9 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ translations: [] });
   }
 
-  if (!process.env.GEMINI_API_KEY) {
+  const cfg = await getAssistantConfig();
+  const hasKey = cfg.provider === "gemini" ? Boolean(resolveAssistantKey(cfg)) : Boolean(process.env.GEMINI_API_KEY);
+  if (!hasKey) {
     return NextResponse.json({ translations: texts });
   }
 

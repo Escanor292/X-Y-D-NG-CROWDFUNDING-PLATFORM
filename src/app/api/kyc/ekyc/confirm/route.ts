@@ -7,7 +7,8 @@ import { validateIDCard } from "@/lib/kyc";
 import { notificationService } from "@/services/db/notification.service";
 import { getEkycSession } from "@/lib/ekyc/session-store";
 import { verifyNationalId } from "@/lib/ekyc/national";
-import { EKYC_PASS_SCORE, type IdCardType, type OcrFields } from "@/lib/ekyc/types";
+import { getEkycPassScore, type IdCardType, type OcrFields } from "@/lib/ekyc/types";
+import { readIntegrationSettings } from "@/lib/integration-settings";
 import { ekycDisabledResponse, isEkycEnabled } from "@/lib/platform-settings";
 import { storedAddress } from "@/lib/vn-address";
 
@@ -55,7 +56,8 @@ export async function POST(request: NextRequest) {
       chipDg1: chipDg1 || null,
       vneidCode: vneidCode || null,
     });
-    const autoVerify = (process.env.EKYC_AUTO_VERIFY || "true") !== "false";
+    const settings = await readIntegrationSettings();
+    const autoVerify = settings.ekycAutoVerify;
     let status: "VERIFIED" | "PENDING" | "REJECTED" = "PENDING";
     let rejectedReason: string | null = null;
     if (rec.analyze.verdict === "FAIL" || !rec.analyze.livenessPassed || national.status === "FAIL") {
@@ -65,7 +67,7 @@ export async function POST(request: NextRequest) {
       autoVerify &&
       rec.analyze.verdict === "PASS" &&
       !ocrEdited &&
-      rec.analyze.faceMatchScore >= EKYC_PASS_SCORE &&
+      rec.analyze.faceMatchScore >= (await getEkycPassScore()) &&
       national.status !== "REVIEW"
     ) {
       status = "VERIFIED";

@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { useI18n } from "@/i18n";
 import { formatVND } from "@/lib/utils";
 import { BANKS } from "@/lib/banks";
+import SavedAccountSelect, { rememberAccount, type SavedAccount } from "@/components/payment/SavedAccountSelect";
 import type { PayoutBalance } from "@/lib/payout/payout-rules";
 import {
   MIN_PAYOUT_AMOUNT as MIN_PAYOUT,
@@ -42,6 +43,7 @@ export default function PayoutClient({
   const [bankAccount, setBankAccount] = useState("");
   const [bankHolder, setBankHolder] = useState("");
   const [note, setNote] = useState("");
+  const [keepAccount, setKeepAccount] = useState(true);
   // One key per attempt: a retry of the same request cannot create a second withdrawal.
   const [requestKey, setRequestKey] = useState(() => crypto.randomUUID());
   const [busy, setBusy] = useState(false);
@@ -54,6 +56,12 @@ export default function PayoutClient({
   // Banks reject a transfer whose holder is a different person, so warn before the admin pays.
   const holderMismatch =
     bankHolder.trim().length >= 2 && Boolean(kycName) && !personNamesMatch(bankHolder, kycName);
+
+  const useSavedAccount = (account: SavedAccount) => {
+    setBankName(account.bankName);
+    setBankAccount(account.accountNumber);
+    setBankHolder(account.accountHolder);
+  };
 
   const submit = async () => {
     if (balance.withdrawable < MIN_PAYOUT) {
@@ -80,6 +88,13 @@ export default function PayoutClient({
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || MSG.createFailed);
       toast.success(data.message || MSG.requested);
+      if (keepAccount) {
+        await rememberAccount({
+          bankName,
+          accountNumber: bankAccount,
+          accountHolder: bankHolder,
+        }).catch(() => undefined);
+      }
       setRequestKey(crypto.randomUUID());
       setNote("");
       setAmount(0);
@@ -202,6 +217,8 @@ export default function PayoutClient({
               </span>
             </label>
 
+            <SavedAccountSelect onPick={useSavedAccount} />
+
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block space-y-1">
                 <span className="text-[11px] font-bold uppercase tracking-wide text-gray-500">Bank</span>
@@ -255,6 +272,16 @@ export default function PayoutClient({
                   {t("Tên KYC của bạn:", "Your KYC name:")} {kycName}
                 </span>
               ) : null}
+            </label>
+
+            <label className="flex items-center gap-2 text-[11px] font-semibold text-gray-600">
+              <input
+                type="checkbox"
+                checked={keepAccount}
+                onChange={(event) => setKeepAccount(event.target.checked)}
+                className="h-3.5 w-3.5 accent-pgreen"
+              />
+              {t("Lưu tài khoản này cho lần rút sau", "Save this account for the next withdrawal")}
             </label>
 
             <label className="block space-y-1">

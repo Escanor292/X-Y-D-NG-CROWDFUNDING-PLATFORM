@@ -42,7 +42,7 @@ export function BlogInteractionBar({
   const handleLike = async () => {
     if (!session?.user) {
       toast.error('Log in to like this post');
-      router.push('/login');
+      router.push('/auth/login');
       return;
     }
     if (likeLoading) return;
@@ -72,7 +72,7 @@ export function BlogInteractionBar({
   const handleBookmark = async () => {
     if (!session?.user) {
       toast.error('Log in to save this post');
-      router.push('/login');
+      router.push('/auth/login');
       return;
     }
     if (bookmarkLoading) return;

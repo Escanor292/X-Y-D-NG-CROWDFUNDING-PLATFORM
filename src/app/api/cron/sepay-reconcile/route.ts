@@ -8,7 +8,7 @@ import { syncSepayTransactions } from "@/lib/payment/sepay-reconcile";
  * applied is skipped instead of settling an order twice.
  */
 export async function GET(request: Request) {
-  const denied = unauthorizedCron(request);
+  const denied = await unauthorizedCron(request);
   if (denied) return denied;
   const dryRun = new URL(request.url).searchParams.get("dry") === "1";
   const result = await syncSepayTransactions({ limit: 50, dryRun });

@@ -11,7 +11,7 @@ import T from '@/i18n/T';
 
 export const metadata = buildSocialMetadata({
   title: 'Blog',
-  description: 'Stories, announcements, and impact logs from the Tu Te Fund community.',
+  description: 'Stories, announcements, and impact logs from the Tử Tế Fund community.',
   path: '/blog',
 });
 

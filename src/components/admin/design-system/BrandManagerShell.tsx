@@ -337,7 +337,7 @@ export function BrandManagerShell({
                         }
                     }}
                 />
-                The logo already includes lettering, so hide “Tu Te Fund”
+                The logo already includes lettering, so hide “Tử Tế Fund”
             </label>
 
             <AssetField

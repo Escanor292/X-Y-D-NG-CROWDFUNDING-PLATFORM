@@ -25,7 +25,7 @@ export default function CreatorTaxGuidePage() {
       </p>
 
       <section className="bg-amber-50 border border-amber-200 rounded-4xl p-6 mb-8 text-sm text-amber-950 leading-relaxed">
-        Tu Te Fund does <strong>not yet</strong> withhold, file, or pay tax on your behalf the way Shopee does. Creators track
+        Tử Tế Fund does <strong>not yet</strong> withhold, file, or pay tax on your behalf the way Shopee does. Creators track
         their own revenue, invoices, and returns. The marketplace issues a <strong>support certificate</strong> / <strong>payment receipt</strong>
         (not a VAT invoice), a CSV statement, and the Vault.
       </section>

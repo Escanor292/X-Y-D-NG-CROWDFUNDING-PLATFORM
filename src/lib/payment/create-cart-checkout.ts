@@ -259,7 +259,7 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    const escrow = getEscrowBankAccount();
+    const escrow = await getEscrowBankAccount();
     return NextResponse.json({
       message: "One transfer for the whole cart into the intermediary account.",
       pledgeId: anchor.id,

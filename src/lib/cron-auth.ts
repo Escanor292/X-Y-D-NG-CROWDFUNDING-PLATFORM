@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server";
+import { readIntegrationSettings } from "@/lib/integration-settings";
 
-/** When CRON_SECRET is set, require Bearer or ?secret=. If it is not configured, the job still runs, like the existing crons. */
-export function unauthorizedCron(request: Request): NextResponse | null {
-  const secret = process.env.CRON_SECRET;
+export async function unauthorizedCron(request: Request): Promise<NextResponse | null> {
+  const settings = await readIntegrationSettings();
+  const secret = settings.cronSecret || process.env.CRON_SECRET || "";
   if (!secret) return null;
   const header = request.headers.get("authorization");
   const query = new URL(request.url).searchParams.get("secret");

@@ -181,7 +181,7 @@ export function ChatSidebar({
                         />
                         <div>
                             <h2 className="font-semibold text-gray-900">{session?.user?.name || 'You'}</h2>
-                            <p className="text-xs text-gray-500">Tu Te Fund</p>
+                            <p className="text-xs text-gray-500">Tử Tế Fund</p>
                         </div>
                     </div>
                     <button

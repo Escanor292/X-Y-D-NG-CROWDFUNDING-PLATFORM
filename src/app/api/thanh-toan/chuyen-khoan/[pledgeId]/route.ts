@@ -49,7 +49,7 @@ export async function GET(
     return NextResponse.json({ error: "No permission to view this transfer" }, { status: 403 });
   }
 
-  const escrow = getEscrowBankAccount();
+  const escrow = await getEscrowBankAccount();
   const group = pledge.checkoutGroupId
     ? await prisma.pledges.findMany({
         where: { checkoutGroupId: pledge.checkoutGroupId, userId: pledge.userId },

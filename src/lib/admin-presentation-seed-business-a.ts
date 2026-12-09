@@ -3,7 +3,7 @@ import type { PresentationSlide } from "@/lib/admin-presentation-types";
 export const BUSINESS_SLIDES_A: PresentationSlide[] = [
 {
       variant: "hero",
-      kicker: "Tu Te Fund",
+      kicker: "Tử Tế Fund",
       title: "A hybrid crowdfunding platform",
       titleAccent: "Give and receive",
       body: "Where the journey starts: humanitarian fundraising, product preorders, and a place to keep project records.",
@@ -27,7 +27,7 @@ export const BUSINESS_SLIDES_A: PresentationSlide[] = [
       cards: [
         {
           title: "Global",
-          body: "Reward plus Donation is estimated at about USD 1.5–2.0 billion a year. Adding peer-to-peer lending and equity crowdfunding pushes the scale past about USD 15 billion. Tu Te Fund does not enter those last two segments.",
+          body: "Reward plus Donation is estimated at about USD 1.5–2.0 billion a year. Adding peer-to-peer lending and equity crowdfunding pushes the scale past about USD 15 billion. Tử Tế Fund does not enter those last two segments.",
         },
         {
           title: "United States",
@@ -52,7 +52,7 @@ export const BUSINESS_SLIDES_A: PresentationSlide[] = [
           heading: "Startup support policy — the gap that remains",
           bullets: [
             "The state is pushing projects from idea to market: Resolution 86/NQ-CP (the national strategy for innovative startups) and the National Innovative Startup Program for 2026–2035 (approved by the Ministry of Science and Technology on 15 Sep 2026).",
-            "The ecosystem still lacks a local platform that proves demand and keeps preorder money safe — that is where Tu Te Fund stands.",
+            "The ecosystem still lacks a local platform that proves demand and keeps preorder money safe — that is where Tử Tế Fund stands.",
             "Cut a creator's startup cost as far as possible: no fee to open a campaign, and no requirement to stock inventory before anyone orders.",
             "The same direction speeds innovation and the economy: ideas reach the market faster because demand is already proven, instead of burying capital in goods nobody has bought.",
             "It does not call itself a state fund, and it is not a vendor commissioned by the ministry. The target of 250–500 innovative startups commercializing research is not a marketplace KPI.",
@@ -68,7 +68,7 @@ export const BUSINESS_SLIDES_A: PresentationSlide[] = [
 {
       kicker: "Market",
       title: "Platform comparison — the world and Vietnam",
-      body: "Same crowdfunding niche, different products and different ways to earn. Tu Te Fund copies two revenue lines that already work: a Reward fee (Kickstarter/Comicola) and a Donation tip (GoFundMe) — plus per-order escrow and a four-channel domestic checkout, with money landing in an intermediary account.",
+      body: "Same crowdfunding niche, different products and different ways to earn. Tử Tế Fund copies two revenue lines that already work: a Reward fee (Kickstarter/Comicola) and a Donation tip (GoFundMe) — plus per-order escrow and a four-channel domestic checkout, with money landing in an intermediary account.",
       table: {
         headers: ["Platform", "Product / niche", "How it makes money", "Scale (estimate)", "Strengths", "Weaknesses"],
         rows: [
@@ -77,7 +77,7 @@ export const BUSINESS_SLIDES_A: PresentationSlide[] = [
           ["GoFundMe (US)", "Does not sell products. Personal situations (medical bills, tuition, fires), nonprofit funds, and disaster relief.", "0% required fee for the creator. It lives on an optional 0–15%+ tip at checkout. Gateway fees of about 2.9% + USD 0.30 per transaction come out of the donation.", "Revenue above USD 100 million a year from tips. Total raised above USD 15 billion.", "A 0% charity fee builds trust. It spreads on social networks.", "Donation only — no rewards or preorders. Available in only some countries."],
           ["Patreon (US)", "Digital content and membership: unreleased video, long essays, podcasts, HD files, a Discord role, and recurring gifts (stickers, shirts).", "Monthly or yearly subscription. Commission is Lite 5% / Pro 8% / Premium 12% of monthly revenue. Plus gateway and payout fees.", "Revenue about USD 100 million+ a year. Company valuation above USD 4 billion.", "Recurring monthly income. Exclusive fans.", "It does not raise a one-off sum for production or commerce."],
           ["Campfire (Japan)", "Japanese culture: anime CDs and shows, manga, local food and drink, crafts, and indie games.", "About a 12% platform fee plus about 5% gateway fee, roughly 17% on success. Sells domestic media packages. Convenience-store payment (7-Eleven, Lawson).", "Revenue about USD 25 million a year. Total raised above USD 700 million.", "Fully localized. People in Japan can pay cash at a convenience store.", "Closed to the Japanese market. High fees."],
-          ["Wadiz (Korea)", "An e-commerce preorder marketplace: cosmetics, fashion, home goods, and tech. The Partner branch is equity — Tu Te Fund does not do that.", "A 7–15% fee by Basic / Value / Expert plan. Product inspection and legal fees before listing. A full marketing package (video, photo, PR, in-app ads).", "Revenue about USD 30 million a year. Number one in Korea.", "Strong preorders. Goods are inspected.", "Expensive for small creators. Hard to join without a Korean legal entity."],
+          ["Wadiz (Korea)", "An e-commerce preorder marketplace: cosmetics, fashion, home goods, and tech. The Partner branch is equity — Tử Tế Fund does not do that.", "A 7–15% fee by Basic / Value / Expert plan. Product inspection and legal fees before listing. A full marketing package (video, photo, PR, in-app ads).", "Revenue about USD 30 million a year. Number one in Korea.", "Strong preorders. Goods are inspected.", "Expensive for small creators. Hard to join without a Korean legal entity."],
           ["Comicola (Vietnam)", "Vietnamese culture: comics (Thỏ Bảy Màu, Bad Luck), board games (Sử Hộ Vương), indie records, and cultural goods.", "An 8–10% fundraising fee on success. It then acts as publisher and distributor: a 20–40% distribution discount off the cover price in bookstores or on e-commerce sites.", "A few billion VND a year. Several large projects.", "Understands Vietnamese fandom. Helps with publishing and physical distribution.", "A narrow arts niche. No escrow held against a shipping SLA. The technology is still basic."],
           ["MB Thien Nguyen (Vietnam)", "100% humanitarian: highland schools, heart surgery, village bridges, and disaster relief.", "0% platform fee. The indirect benefit for MB is demand deposits on a four-digit account, more MB Bank app users (realtime statements), and CSR plus brand.", "Platform revenue is 0 (nonprofit). Donations above 2,000 billion VND.", "Realtime statements, a transparent account, and community trust.", "100% give. No rewards, and no commercial startups."],
           ["Kindmate / GiveNow (Vietnam)", "NGOs, conservation, education, and community livelihoods.", "A technical operating fee of about 3–5% of donations (to keep the infrastructure running). Funding from international funds and corporate CSR.", "A few billion VND a year.", "Connects NGOs. Donation paperwork is clear.", "Weak media reach. No preorders or product sales."]
@@ -85,7 +85,7 @@ export const BUSINESS_SLIDES_A: PresentationSlide[] = [
       },
       bullets: [
         "Three revenue patterns already exist: (1) a commercial Reward fee of 5–15% — Kickstarter, Indiegogo, Wadiz, Comicola; (2) 0% fee plus an optional tip — GoFundMe, above USD 100 million a year; (3) a 0% fee used to win demand deposits and users — MB Thien Nguyen.",
-        "Tu Te Fund combines them: an 8% fee on Rewards (like Comicola and Kickstarter) + 0% commission on donations and an optional tip on the Donation side (like GoFundMe) + escrow held against a shipping SLA and a domestic checkout (wallets, cards, NAPAS, VietQR), with money landing in an intermediary account — something foreign platforms cannot do in Vietnam.",
+        "Tử Tế Fund combines them: an 8% fee on Rewards (like Comicola and Kickstarter) + 0% commission on donations and an optional tip on the Donation side (like GoFundMe) + escrow held against a shipping SLA and a domestic checkout (wallets, cards, NAPAS, VietQR), with money landing in an intermediary account — something foreign platforms cannot do in Vietnam.",
       ],
     },
 {

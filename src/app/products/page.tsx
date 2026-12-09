@@ -6,7 +6,7 @@ import { asStringList, campaignExcerpt } from "@/lib/campaign-helpers";
 export const dynamic = "force-dynamic";
 
 export const metadata = buildSocialMetadata({
-  title: "Tu Te Fund Creative Market — Transparent Shopping & 7-Day Escrow Protection",
+  title: "Tử Tế Fund Creative Market — Transparent Shopping & 7-Day Escrow Protection",
   description:
     "Explore creative products from successful crowdfunding projects in Vietnam. Pay with VietQR Napas 24/7, with the Escrow fund holding the money for 7 days.",
   path: "/products",

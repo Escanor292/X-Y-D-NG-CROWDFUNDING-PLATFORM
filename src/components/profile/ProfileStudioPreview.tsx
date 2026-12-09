@@ -46,7 +46,7 @@ function PreviewHeader({ mode }: { mode: PreviewMode }) {
     >
       <div className="flex items-center gap-2">
         <div className="h-6 w-6 rounded-md" style={{ background: 'var(--profile-gradient)' }} />
-        <span className="text-[11px] font-black" style={{ color: 'var(--profile-text)', fontFamily: 'var(--profile-font-display)' }}>Tu Te Fund</span>
+        <span className="text-[11px] font-black" style={{ color: 'var(--profile-text)', fontFamily: 'var(--profile-font-display)' }}>Tử Tế Fund</span>
       </div>
       {mode === 'desktop' && (
         <div className="flex min-w-0 flex-1 justify-center gap-3 text-[10px] font-semibold" style={{ color: 'var(--profile-muted)' }}>
@@ -70,14 +70,14 @@ function PreviewFooter() {
   return (
     <div className="px-3 py-3 text-[10px]" style={{ background: 'var(--profile-primary)', color: 'var(--profile-contrast)', fontFamily: 'var(--profile-font)' }}>
       <div className="flex items-center justify-between gap-2">
-        <span className="font-black" style={{ fontFamily: 'var(--profile-font-display)' }}>Tu Te Fund</span>
+        <span className="font-black" style={{ fontFamily: 'var(--profile-font-display)' }}>Tử Tế Fund</span>
         <span className="opacity-70">Campaigns · About · Lookup</span>
       </div>
       <div
         className="mt-2 border-t pt-2 text-center opacity-50"
         style={{ borderColor: 'color-mix(in srgb, var(--profile-contrast) 22%, transparent)' }}
       >
-        © Tu Te Fund
+        © Tử Tế Fund
       </div>
     </div>
   );

@@ -109,7 +109,7 @@ export async function sendCertificateEmail(code: string) {
     : flowLabel.includes("ships now")
       ? "quà tặng — giao ngay"
       : "quà tặng — đặt trước";
-  const subject = `${kindLabelVi} ${certificate.code} — TửTế Fund`;
+  const subject = `${kindLabelVi} ${certificate.code} — Tử Tế Fund`;
   const text = [
     `Xin chào,`,
     ``,
@@ -256,7 +256,7 @@ export function certificateHtml(input: {
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Certificate ${input.code} — Tu Te Fund</title>
+  <title>Certificate ${input.code} — Tử Tế Fund</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&display=swap');
     * { box-sizing: border-box; }
@@ -332,7 +332,7 @@ export function certificateHtml(input: {
     <!-- HEADER -->
     <div class="header">
       <div class="logo-block">
-        <span class="logo-name">🌱 Tu Te Fund</span>
+        <span class="logo-name">🌱 Tử Tế Fund</span>
         <span class="logo-sub">Community crowdfunding platform</span>
       </div>
       <div class="header-right">
@@ -381,7 +381,7 @@ export function certificateHtml(input: {
 
     <!-- THANK YOU -->
     <div class="gratitude">
-      Thank you for trusting this campaign and choosing to walk with it on Tu Te Fund. Your generosity is a
+      Thank you for trusting this campaign and choosing to walk with it on Tử Tế Fund. Your generosity is a
       precious source of motivation for the fundraiser and the community. This document records your voluntary
       contribution as a meaningful mark of goodwill.
     </div>
@@ -391,7 +391,7 @@ export function certificateHtml(input: {
     <div class="sig-row">
       <div class="sig-box">
         <div class="sig-title">Platform representative</div>
-        <div class="sig-title">Tu Te Fund</div>
+        <div class="sig-title">Tử Tế Fund</div>
         <div class="sig-digital">✦ System digital signature ✦</div>
         <div class="sig-name">Operations</div>
         <div class="sig-note">Issued automatically and verifiable at the link below</div>
@@ -405,7 +405,7 @@ export function certificateHtml(input: {
 
     <!-- DISCLAIMER -->
     <div class="disclaimer">
-      ⓘ This is an internal payment-reconciliation document issued automatically by Tu Te Fund after the money is confirmed in
+      ⓘ This is an internal payment-reconciliation document issued automatically by Tử Tế Fund after the money is confirmed in
       the intermediary bank account. <strong>It is not a VAT invoice or an e-invoice under Decree 123/2020/ND-CP.</strong>
     </div>
 

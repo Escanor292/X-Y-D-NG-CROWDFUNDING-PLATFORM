@@ -57,7 +57,7 @@ export async function GET(request: Request) {
   });
   if (!pledge) return NextResponse.json({ error: "Không tìm thấy đơn hàng" }, { status: 404 });
 
-  const rail = resolveRefundRail();
+  const rail = await resolveRefundRail();
   return NextResponse.json({
     rail,
     configured: rail !== "manual",

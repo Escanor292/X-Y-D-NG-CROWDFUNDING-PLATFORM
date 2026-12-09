@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import { Palette } from "lucide-react";
 import ProfileEditForm from "@/components/profile/ProfileEditForm";
+import SavedAccountsManager from "@/components/payment/SavedAccountsManager";
 import { userHasPermission } from "@/lib/permissions";
 
 interface EditProfilePageProps {
@@ -84,6 +85,8 @@ export default async function EditProfilePage({ params }: EditProfilePageProps) 
         </div>
 
         <ProfileEditForm user={userData} />
+
+        <SavedAccountsManager />
       </div>
     </main>
   );

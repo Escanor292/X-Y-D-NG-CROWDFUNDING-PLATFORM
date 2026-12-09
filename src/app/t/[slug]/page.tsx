@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!shareable) return { title: "UI template" };
   return buildSocialMetadata({
     title: template.title,
-    description: template.description || "Personal page template on Tu Te Fund.",
+    description: template.description || "Personal page template on Tử Tế Fund.",
     path: `/t/${slug}`,
   });
 }

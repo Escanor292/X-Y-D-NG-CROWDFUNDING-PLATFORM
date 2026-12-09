@@ -76,7 +76,7 @@ export async function createEscrowPledge(params: {
   });
 
   const transferContent = buildTransferContent(pledge.id);
-  const escrow = getEscrowBankAccount();
+  const escrow = await getEscrowBankAccount();
   await prisma.pledges.update({
     where: { id: pledge.id },
     data: { transferCode: transferContent.replace(/\s/g, ""), updatedAt: new Date() },

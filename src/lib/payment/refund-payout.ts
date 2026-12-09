@@ -31,8 +31,8 @@ const CLAIMABLE_REFUND_STATUS = ["NO_REFUND", "REQUESTED", "FAILED"] as const;
 
 export type RefundRail = "sepay" | "manual";
 
-export function resolveRefundRail(): RefundRail {
-  return isSepayRefundConfigured() ? "sepay" : "manual";
+export async function resolveRefundRail(): Promise<RefundRail> {
+  return (await isSepayRefundConfigured()) ? "sepay" : "manual";
 }
 
 export type RefundPayoutOutcome =
@@ -180,7 +180,7 @@ export async function payRefundToSupporter(
   pledgeId: string,
   options: { reason?: string; includeTip?: boolean } = {},
 ): Promise<RefundPayoutOutcome> {
-  if (!isSepayRefundConfigured()) {
+  if (!(await isSepayRefundConfigured())) {
     return {
       ok: false,
       code: "not-configured",
@@ -286,7 +286,7 @@ export async function resumeRefundPayout(
   if (pledge.refundStatus !== "PROCESSING") {
     return { ok: false, code: "conflict", error: "Đơn này không ở trạng thái đang hoàn tiền." };
   }
-  if (!isSepayRefundConfigured()) {
+  if (!(await isSepayRefundConfigured())) {
     return {
       ok: false,
       code: "not-configured",

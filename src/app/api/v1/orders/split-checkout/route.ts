@@ -125,7 +125,7 @@ export async function POST(req: NextRequest) {
       grandTotal = Math.max(0, grandTotal - 22000);
     }
 
-    const escrow = getEscrowBankAccount();
+    const escrow = await getEscrowBankAccount();
     const transferContent = buildTransferContent(groupId);
     const qrCodeUrl = buildVietQrImageUrl({
       amount: grandTotal,

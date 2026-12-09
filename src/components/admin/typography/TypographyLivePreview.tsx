@@ -68,7 +68,7 @@ export function TypographyLivePreview({ config }: TypographyLivePreviewProps) {
                     lineHeight: config.lineHeight
                 }}
             >
-                Tu Te Fund is a community fundraising platform that connects generous people with meaningful
+                Tử Tế Fund is a community fundraising platform that connects generous people with meaningful
                 projects and campaigns. We believe every small contribution can create a large
                 change, and bring hope and opportunity to people in difficult circumstances.
             </p>

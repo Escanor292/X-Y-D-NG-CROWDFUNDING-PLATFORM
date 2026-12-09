@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { getEscrowBankAccount } from "@/lib/payment/escrow-account";
+import { readIntegrationSettings } from "@/lib/integration-settings";
 import { planGroupSettlement } from "@/lib/payment/cart-group";
 import { classifyIncomingCredit } from "@/lib/payment/bank-credit-record";
 import { retryStuckDigital } from "@/lib/payment/retry-digital";
@@ -11,8 +12,9 @@ export function extractTransferCode(content: string) {
   return match?.[0] || null;
 }
 
-export function bankCreditAuthorized(header: string | null) {
-  const expected = process.env.SEPAY_WEBHOOK_API_KEY?.trim();
+export async function bankCreditAuthorized(header: string | null) {
+  const settings = await readIntegrationSettings();
+  const expected = (settings.sepayWebhookApiKey || process.env.SEPAY_WEBHOOK_API_KEY || "").trim();
   if (!expected || !header?.startsWith("Apikey ")) return false;
   const given = header.slice("Apikey ".length);
   if (given.length !== expected.length) return false;
@@ -67,7 +69,8 @@ async function settleCheckoutGroup(
   if (plan.action !== "settle") return { success: true as const, ignored: "not-pending" as const, pledgeId: anchor.id, checkoutGroupId: anchor.checkoutGroupId };
 
   const base = body.referenceCode || (body.id ? `SEPAY-${body.id}` : "");
-  if (process.env.CART_GROUP_SETTLE_LEGACY === "1") {
+  const settings = await readIntegrationSettings();
+  if (settings.cartGroupSettleLegacy) {
     const legacy = await settleCheckoutGroupLegacy(plan.ids, base);
     if (!legacy.success) return legacy;
     return { success: true as const, pledgeId: anchor.id, pledgeIds: plan.ids, checkoutGroupId: anchor.checkoutGroupId };
@@ -95,7 +98,7 @@ async function applyBankCreditCore(body: {
   if (String(body.transferType || "").toLowerCase() !== "in") {
     return { success: true as const, ignored: "not-incoming" as const };
   }
-  const escrow = getEscrowBankAccount();
+  const escrow = await getEscrowBankAccount();
   if (body.accountNumber && escrow.accountNumber && body.accountNumber !== escrow.accountNumber) {
     return { success: true as const, ignored: "other-account" as const };
   }

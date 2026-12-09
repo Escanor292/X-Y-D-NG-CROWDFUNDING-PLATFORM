@@ -56,7 +56,7 @@ export async function POST(request: Request, context: { params: Promise<{ pledge
 
       // With the SePay refund rail configured this button moves the money back to the paying
       // account; without it the refund stays ledger-only.
-      if (resolveRefundRail() !== "manual") {
+      if ((await resolveRefundRail()) !== "manual") {
         const payout = await payRefundToSupporter(pledgeId, { reason: note, includeTip });
         if (!payout.ok) {
           return NextResponse.json(

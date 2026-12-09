@@ -5,7 +5,7 @@ import { ChatWithUser } from "@/components/chat/ChatWithUser";
 import { ChatPageClient } from "@/components/chat/ChatPageClient";
 
 export const metadata: Metadata = {
-  title: "Messages | Tu Te Fund",
+  title: "Messages | Tử Tế Fund",
   description: "Manage your messages",
 };
 

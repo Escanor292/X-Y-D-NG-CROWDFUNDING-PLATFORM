@@ -1,8 +1,5 @@
-/**
- * Intermediary bank account that holds funds.
- * Backers transfer here. Creators do not connect MoMo or VNPay; SePay reports incoming transfers.
- * When a campaign ends: if the goal is met, pay out to the creator's account; if not, refund the backer.
- */
+import { readIntegrationSettings } from "@/lib/integration-settings";
+
 export type EscrowBankAccount = {
   bankName: string;
   bankBin: string;
@@ -11,13 +8,14 @@ export type EscrowBankAccount = {
   branch?: string;
 };
 
-export function getEscrowBankAccount(): EscrowBankAccount {
+export async function getEscrowBankAccount(): Promise<EscrowBankAccount> {
+  const settings = await readIntegrationSettings();
   return {
-    bankName: process.env.ESCROW_BANK_NAME || "Vietcombank",
-    bankBin: process.env.ESCROW_BANK_BIN || "970436",
-    accountNumber: process.env.ESCROW_ACCOUNT_NUMBER || "0123456789",
-    accountHolder: process.env.ESCROW_ACCOUNT_HOLDER || "CONG TY TUTE FUND",
-    branch: process.env.ESCROW_BANK_BRANCH || undefined,
+    bankName: settings.escrowBankName || "Vietcombank",
+    bankBin: settings.escrowBankBin || "970436",
+    accountNumber: settings.escrowAccountNumber || "0123456789",
+    accountHolder: settings.escrowAccountHolder || "CONG TY TUTE FUND",
+    branch: settings.escrowBankBranch || undefined,
   };
 }
 
@@ -31,7 +29,11 @@ export function buildVietQrImageUrl(params: {
   addInfo: string;
   account?: EscrowBankAccount;
 }) {
-  const account = params.account || getEscrowBankAccount();
+  const account = params.account;
   const info = encodeURIComponent(params.addInfo);
-  return `https://img.vietqr.io/image/${account.bankBin}-${account.accountNumber}-compact2.png?amount=${Math.round(params.amount)}&addInfo=${info}&accountName=${encodeURIComponent(account.accountHolder)}`;
+  // Caller should pass account; fall back to defaults synchronously if not provided.
+  const bankBin = account?.bankBin || "970436";
+  const accountNumber = account?.accountNumber || "0123456789";
+  const accountHolder = account?.accountHolder || "CONG TY TUTE FUND";
+  return `https://img.vietqr.io/image/${bankBin}-${accountNumber}-compact2.png?amount=${Math.round(params.amount)}&addInfo=${info}&accountName=${encodeURIComponent(accountHolder)}`;
 }

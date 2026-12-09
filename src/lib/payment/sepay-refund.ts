@@ -14,21 +14,23 @@
  * once SePay turns the feature on for the escrow account.
  */
 import { prisma } from "@/lib/prisma";
+import { readIntegrationSettings } from "@/lib/integration-settings";
 
 const SEPAY_API = "https://userapi.sepay.vn/v2";
 
 export type SepayRefundConfig = { bankAccountId: string; apiToken: string };
 
-export function getSepayRefundConfig(): SepayRefundConfig | null {
-  const bankAccountId = (process.env.SEPAY_BANK_ACCOUNT_ID || "").trim();
-  const apiToken = (process.env.SEPAY_API_TOKEN || "").trim();
-  const enabled = (process.env.SEPAY_REFUND_ENABLED || "").trim() === "1";
+export async function getSepayRefundConfig(): Promise<SepayRefundConfig | null> {
+  const settings = await readIntegrationSettings();
+  const bankAccountId = (settings.sepayBankAccountId || process.env.SEPAY_BANK_ACCOUNT_ID || "").trim();
+  const apiToken = (settings.sepayApiToken || process.env.SEPAY_API_TOKEN || "").trim();
+  const enabled = settings.sepayRefundEnabled || (process.env.SEPAY_REFUND_ENABLED || "").trim() === "1";
   if (!enabled || !bankAccountId || !apiToken) return null;
   return { bankAccountId, apiToken };
 }
 
-export function isSepayRefundConfigured() {
-  return getSepayRefundConfig() !== null;
+export async function isSepayRefundConfigured() {
+  return (await getSepayRefundConfig()) !== null;
 }
 
 /** Same deterministic key per order, so a retry returns the first refund instead of paying twice. */
@@ -70,7 +72,7 @@ export async function refundSepayTransaction(input: {
   pledgeId: string;
   amount: number;
 }): Promise<SepayRefundResult> {
-  const config = getSepayRefundConfig();
+  const config = await getSepayRefundConfig();
   if (!config) return { ok: false, code: "not-configured", message: "Chưa bật rail hoàn tiền SePay." };
 
   let response: Response;
@@ -132,7 +134,7 @@ export async function refundSepayTransaction(input: {
 
 /** Read back one refund to see whether it succeeded. */
 export async function getSepayRefund(bankAccountId: string, refundId: string) {
-  const config = getSepayRefundConfig();
+  const config = await getSepayRefundConfig();
   if (!config) return null;
   try {
     const response = await fetch(`${SEPAY_API}/bank-accounts/${bankAccountId}/refunds/${encodeURIComponent(refundId)}`, {

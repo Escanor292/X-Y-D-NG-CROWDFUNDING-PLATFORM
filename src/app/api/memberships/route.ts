@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { createMembershipPledge, effectiveMembershipState } from "@/lib/membership";
-import { buildVietQrImageUrl } from "@/lib/payment/escrow-account";
+import { buildVietQrImageUrl, getEscrowBankAccount } from "@/lib/payment/escrow-account";
 import { simulationApplies } from "@/lib/payment/simulate-checkout";
 
 export async function GET() {
@@ -81,7 +81,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({
       ...result,
       simulated: true,
-      qrUrl: buildVietQrImageUrl({ amount: Number(result.amount), addInfo: result.transferContent }),
+      qrUrl: buildVietQrImageUrl({ amount: Number(result.amount), addInfo: result.transferContent, account: await getEscrowBankAccount() }),
       message: "Choose a saved card, add a new card, or scan VietQR. Confirm when you want to unlock access. No real money is charged.",
     });
   }

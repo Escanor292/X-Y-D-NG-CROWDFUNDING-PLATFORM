@@ -714,7 +714,7 @@ export default function CartPage() {
                 </button>
 
                 <p className="text-[11px] text-center text-gray-400 leading-relaxed">
-                  By placing the order, you agree to Tu Te Fund's operating rules and escrow dispute process.
+                  By placing the order, you agree to Tử Tế Fund's operating rules and escrow dispute process.
                 </p>
               </div>
             </div>

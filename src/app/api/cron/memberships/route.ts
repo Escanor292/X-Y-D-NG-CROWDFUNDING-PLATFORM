@@ -5,7 +5,7 @@ import { notificationService } from "@/services/db/notification.service";
 import { MEMBERSHIP_GRACE_MS, MEMBERSHIP_INVOICE_MS, dueReminder, effectiveMembershipState } from "@/lib/membership-state";
 
 export async function GET(request: Request) {
-  const denied = unauthorizedCron(request);
+  const denied = await unauthorizedCron(request);
   if (denied) return denied;
   const now = new Date();
   const invoiceBefore = new Date(now.getTime() - MEMBERSHIP_INVOICE_MS);

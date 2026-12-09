@@ -287,7 +287,7 @@ export async function getGhnOrderDetail(orderCode: string): Promise<GhnOrderDeta
 
 export type PledgeFulfillmentStatus = "PROCESSING" | "SHIPPED" | "DELIVERED" | "DELIVERY_FAILED" | "RETURNED";
 
-/** Quy đổi trạng thái GHN sang trạng thái đơn của TuTe Fund. Trả null khi chỉ là bước trung gian. */
+/** Quy đổi trạng thái GHN sang trạng thái đơn của Tử Tế Fund. Trả null khi chỉ là bước trung gian. */
 export function mapGhnStatus(status: string): PledgeFulfillmentStatus | null {
   switch (status) {
     case "ready_to_pick":

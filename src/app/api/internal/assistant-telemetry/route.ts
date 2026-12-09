@@ -1,6 +1,7 @@
 import { timingSafeEqual } from "crypto";
 import { NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
+import { readIntegrationSettings } from "@/lib/integration-settings";
 
 export const dynamic = "force-dynamic";
 
@@ -11,8 +12,9 @@ const responseHeaders = {
   Vary: "Authorization",
 } as const;
 
-function hasValidBearerToken(request: Request) {
-  const configuredKey = process.env.ASSISTANT_TELEMETRY_READ_KEY?.trim();
+async function hasValidBearerToken(request: Request) {
+  const settings = await readIntegrationSettings();
+  const configuredKey = (settings.assistantTelemetryReadKey || process.env.ASSISTANT_TELEMETRY_READ_KEY || "").trim();
   if (!configuredKey) return false;
   const authorization = request.headers.get("authorization");
   if (!authorization?.startsWith("Bearer ")) return false;
@@ -28,10 +30,12 @@ function parseRangeHours(value: string | null) {
 }
 
 export async function GET(request: Request) {
-  if (!process.env.ASSISTANT_TELEMETRY_READ_KEY?.trim()) {
+  const settings = await readIntegrationSettings();
+  const configuredKey = (settings.assistantTelemetryReadKey || process.env.ASSISTANT_TELEMETRY_READ_KEY || "").trim();
+  if (!configuredKey) {
     return NextResponse.json({ error: "Internal telemetry is not configured yet." }, { status: 503, headers: responseHeaders });
   }
-  if (!hasValidBearerToken(request)) {
+  if (!(await hasValidBearerToken(request))) {
     return NextResponse.json({ error: "No access to internal telemetry." }, { status: 401, headers: responseHeaders });
   }
 

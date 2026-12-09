@@ -57,7 +57,7 @@ const SIGNATURE_FIELDS: ColorFieldMeta[] = [
     {
         key: "pgreen",
         label: "Tu Te green (pgreen)",
-        description: "Tu Te Fund brand colors (text-pgreen, bg-pgreen).",
+        description: "Tử Tế Fund brand colors (text-pgreen, bg-pgreen).",
     },
     {
         key: "fgreen",
@@ -247,7 +247,7 @@ export function ColorPalettePicker({
                     <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-emerald-500 text-[9px] text-white font-bold">
                         🌱
                     </span>
-                    Tu Te Fund signature brand colors
+                    Tử Tế Fund signature brand colors
                 </div>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
                     {SIGNATURE_FIELDS.map(renderField)}

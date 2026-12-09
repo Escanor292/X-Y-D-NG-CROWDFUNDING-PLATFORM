@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { extractTextFromDescription } from '@/lib/utils';
 
-export const SITE_NAME = 'Tu Te Fund';
+export const SITE_NAME = 'Tử Tế Fund';
 export const SITE_TAGLINE = 'Kindness plants the future';
 export const SITE_DESCRIPTION =
   'Community fundraising in Vietnam: KYC-checked campaigns, money held in escrow until delivery, and written payout rules.';

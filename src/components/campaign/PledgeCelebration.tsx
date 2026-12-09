@@ -163,7 +163,7 @@ export default function PledgeCelebration({
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(255,229,106,0.38),transparent_58%)]" />
       <div ref={cardRef} className="relative z-10 flex min-h-full flex-col items-center justify-center px-6 py-16 text-center">
-        <p className="text-xs font-black uppercase tracking-[0.45em] text-[#FFE56A]">Tu Te Fund</p>
+        <p className="text-xs font-black uppercase tracking-[0.45em] text-[#FFE56A]">Tử Tế Fund</p>
         <h2 className="mt-6 font-black leading-none tracking-tight text-[18vw] sm:text-8xl">
           BÙNG NỔ
           <span className="block text-[#6BCB77]">TỬ TẾ</span>
