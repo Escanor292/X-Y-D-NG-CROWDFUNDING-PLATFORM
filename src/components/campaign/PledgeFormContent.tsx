@@ -205,11 +205,25 @@ const PledgeFormContent = memo(function PledgeFormContent({
                 setLoading(false);
                 return;
             }
+            if (!acceptedPledgeConsent) {
+                setError("Vui lòng tích đồng ý Chính sách Bảo vệ Dữ liệu Cá nhân trước khi ủng hộ");
+                setLoading(false);
+                return;
+            }
             if (!isAuthenticated && !guestEmail.trim()) {
                 setError("Vui lòng nhập địa chỉ Gmail để nhận giấy xác nhận ủng hộ");
                 setLoading(false);
                 return;
             }
+            void fetch("/api/me/consents", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    purpose: "CHECKOUT_FULFILLMENT",
+                    granted: true,
+                    guestIdentifier: !isAuthenticated ? guestEmail.trim() : undefined,
+                }),
+            }).catch(() => undefined);
             const res = await fetch("/api/payments", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
@@ -248,7 +262,7 @@ const PledgeFormContent = memo(function PledgeFormContent({
         } finally {
             setLoading(false);
         }
-    }, [campaignId, campaignTitle, currentUser, displayName, effectiveSelectedRewardId, guestEmail, isAnonymous, isAuthenticated, isRewardDonation, needsShippingAddress, paymentMethod, quantity, router, shippingAddress, shippingMethod, tipPercent, unitAmount, userHasShippingAddress]);
+    }, [acceptedPledgeConsent, campaignId, campaignTitle, currentUser, displayName, effectiveSelectedRewardId, guestEmail, isAnonymous, isAuthenticated, isRewardDonation, needsShippingAddress, paymentMethod, quantity, router, shippingAddress, shippingMethod, tipPercent, unitAmount, userHasShippingAddress]);
 
     const currentMethod = PAYMENT_METHODS[paymentMethod];
     const sliderColors = getSliderColors(currentMethod.colors.accent);
@@ -488,7 +502,7 @@ const PledgeFormContent = memo(function PledgeFormContent({
 
                     <button
                         type="submit"
-                        disabled={loading || productSubtotal < 50000 || (isRewardDonation && !isAuthenticated) || !acceptedPledgeConsent}
+                        disabled={loading || productSubtotal < 50000 || (isRewardDonation && !isAuthenticated)}
                         data-btn-type="gradient"
                         className="w-full gradient-green disabled:opacity-50 font-semibold py-3.5 rounded-xl transition hover:brightness-105"
                         style={{ color: "var(--app-btn-gradient-active-fg, var(--app-btn-gradient-fg, #ffffff))" }}

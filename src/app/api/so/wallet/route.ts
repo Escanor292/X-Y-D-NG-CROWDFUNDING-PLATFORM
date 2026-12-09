@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { decryptField } from "@/lib/compliance/field-crypto";
 import { isSimulationMode } from "@/lib/platform-settings";
 import { getCreatorPayoutOverview } from "@/lib/payout/payout-service";
 
@@ -109,7 +110,7 @@ export async function GET() {
       requestCode: w.referenceCode || w.sepayId,
       amount: Number(w.amount),
       bankName: meta.bankCode || dbUser?.bankName || "Bank",
-      bankAccount: meta.accountNumber || dbUser?.bankAccount || "Not updated",
+      bankAccount: meta.accountNumber || (dbUser?.bankAccount ? decryptField(dbUser.bankAccount, "user-bank") : "") || "Not updated",
       accountName: meta.accountName || dbUser?.name || session.user?.name || "Not updated",
       status: w.outcome === "PAYOUT_COMPLETED" || w.reviewStatus === "APPROVED" ? "APPROVED" : "PENDING",
       createdAt: w.createdAt.toISOString(),
@@ -125,7 +126,7 @@ export async function GET() {
       totalWithdrawn,
       totalRevenue,
       bankAccountName: dbUser?.name || session.user?.name || "Not updated",
-      bankAccountNumber: dbUser?.bankAccount || "Not updated",
+      bankAccountNumber: (dbUser?.bankAccount ? decryptField(dbUser.bankAccount, "user-bank") : "") || "Not updated",
       bankCode: dbUser?.bankName || "Not updated",
       isSimulation: isSim,
       transactions,

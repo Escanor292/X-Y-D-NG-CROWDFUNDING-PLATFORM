@@ -23,4 +23,5 @@ export function trackEvent(eventName: string, metadata: Record<string, unknown>)
     if (!getProductAnalyticsConsent()) return;
     const gtag = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
     if (typeof gtag === "function") gtag("event", eventName, metadata);
+    console.log("[Analytics]", eventName, metadata);
 }

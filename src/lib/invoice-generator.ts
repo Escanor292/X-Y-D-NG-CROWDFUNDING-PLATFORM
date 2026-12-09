@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { decryptField } from "@/lib/compliance/field-crypto";
 
 import type { InvoiceDocumentData } from "@/components/invoice/InvoiceDocument";
 
@@ -472,7 +473,7 @@ export async function mapBackerInvoiceToDocument(
 
     quantity?: number;
 
-    },
+  },
 ): Promise<InvoiceDocumentData> {
   const amount = Number(invoice.amount);
 
@@ -644,7 +645,7 @@ export async function getVatInvoiceView(number: string): Promise<InvoiceDocument
 
     const sellerTax = extractTaxCode(creator?.kyc_info?.occupation) || extractTaxCode(creator?.businessLicense);
 
-    const sellerBank = [creator?.bankAccount, creator?.bankName].filter(Boolean).join(" · ");
+    const sellerBank = [creator?.bankAccount ? decryptField(creator.bankAccount, "user-bank") : null, creator?.bankName].filter(Boolean).join(" · ");
 
     return await mapBackerInvoiceToDocument(backer, {
 
@@ -658,9 +659,13 @@ export async function getVatInvoiceView(number: string): Promise<InvoiceDocument
 
       sellerBank,
 
-      backerIdCard: backer.pledges.users?.kyc_info?.idCardNumber || backer.pledges.users?.idCard,
+      backerIdCard: backer.pledges.users?.kyc_info?.idCardNumber
+        ? decryptField(backer.pledges.users.kyc_info.idCardNumber, "kyc-id")
+        : backer.pledges.users?.idCard
+          ? decryptField(backer.pledges.users.idCard, "kyc-id")
+          : null,
 
-      backerBank: [backer.pledges.users?.bankAccount, backer.pledges.users?.bankName].filter(Boolean).join(" · "),
+      backerBank: [backer.pledges.users?.bankAccount ? decryptField(backer.pledges.users.bankAccount, "user-bank") : null, backer.pledges.users?.bankName].filter(Boolean).join(" · "),
 
       quantity: backer.pledges.quantity,
 
@@ -766,9 +771,13 @@ export async function getVatInvoiceView(number: string): Promise<InvoiceDocument
 
     backerAddress: creator.kyc_info?.currentAddress || creator.kyc_info?.permanentAddress || creator.shippingAddress,
 
-    backerIdCard: creator.kyc_info?.idCardNumber || creator.idCard,
+    backerIdCard: creator.kyc_info?.idCardNumber
+      ? decryptField(creator.kyc_info.idCardNumber, "kyc-id")
+      : creator.idCard
+        ? decryptField(creator.idCard, "kyc-id")
+        : null,
 
-    backerBank: [creator.bankAccount, creator.bankName].filter(Boolean).join(" · "),
+    backerBank: [creator.bankAccount ? decryptField(creator.bankAccount, "user-bank") : null, creator.bankName].filter(Boolean).join(" · "),
 
     campaignTitle: `Marketplace service fee · ${fee.campaigns?.title || "campaign"}`,
 

@@ -1,8 +1,32 @@
+import { v2 as cloudinary } from "cloudinary";
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { analyzeEkyc } from "@/lib/ekyc";
 import { getEkycSession, saveAnalyze } from "@/lib/ekyc/session-store";
 import { ekycDisabledResponse, isEkycEnabled } from "@/lib/platform-settings";
+import { readIntegrationSettings } from "@/lib/integration-settings";
+
+async function resolvePrivateKycUrl(url: string): Promise<string> {
+  if (!url.startsWith("/api/admin/kyc/media")) return url;
+  const match = url.match(/publicId=([^&]+)/);
+  if (!match?.[1]) return url;
+  const publicId = decodeURIComponent(match[1]);
+  const settings = await readIntegrationSettings();
+  if (!settings.cloudinaryCloudName || !settings.cloudinaryApiKey || !settings.cloudinaryApiSecret) {
+    return url;
+  }
+  cloudinary.config({
+    cloud_name: settings.cloudinaryCloudName,
+    api_key: settings.cloudinaryApiKey,
+    api_secret: settings.cloudinaryApiSecret,
+  });
+  return cloudinary.url(publicId, {
+    type: "authenticated",
+    sign_url: true,
+    secure: true,
+    expires_at: Math.floor(Date.now() / 1000) + 600,
+  });
+}
 
 export async function POST(request: NextRequest) {
   try {
@@ -20,7 +44,19 @@ export async function POST(request: NextRequest) {
     const rec = await getEkycSession(sessionId, userId);
     if (!rec) return NextResponse.json({ error: "eKYC session expired. Please start again." }, { status: 410 });
     try {
-      const result = await analyzeEkyc({ sessionId, userId, frontImageUrl, backImageUrl, selfieImageUrl, hint });
+      const [resolvedFront, resolvedBack, resolvedSelfie] = await Promise.all([
+        resolvePrivateKycUrl(frontImageUrl),
+        resolvePrivateKycUrl(backImageUrl),
+        resolvePrivateKycUrl(selfieImageUrl),
+      ]);
+      const result = await analyzeEkyc({
+        sessionId,
+        userId,
+        frontImageUrl: resolvedFront,
+        backImageUrl: resolvedBack,
+        selfieImageUrl: resolvedSelfie,
+        hint,
+      });
       await saveAnalyze(sessionId, userId, result);
       return NextResponse.json({
         sessionId,

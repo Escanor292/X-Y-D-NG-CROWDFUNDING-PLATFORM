@@ -22,7 +22,9 @@ export async function GET(request: NextRequest) {
   }
 
   const isAdmin = user.role === "ADMIN" || user.isAdmin === true;
-  if (!isAdmin) {
+  const safeOwnerId = String(user.id).replace(/[^a-zA-Z0-9_-]/g, "");
+  const ownedByFolder = publicId.startsWith(`crowdfund-vn-kyc/${safeOwnerId}/`);
+  if (!isAdmin && !ownedByFolder) {
     const owned = await prisma.kyc_info.findUnique({
       where: { userId: user.id },
       select: { idCardFrontImage: true, idCardBackImage: true, selfieImage: true },

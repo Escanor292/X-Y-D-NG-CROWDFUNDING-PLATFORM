@@ -55,11 +55,12 @@ export async function POST(req: NextRequest) {
     const arrayBuffer = await file.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);
 
+    const uploaderId = String((session.user as { id?: string }).id || "user").replace(/[^a-zA-Z0-9_-]/g, "");
     const result: any = await new Promise((resolve, reject) => {
       cloudinary.uploader.upload_stream(
         {
           resource_type: "auto",
-          folder: isKyc ? "crowdfund-vn-kyc" : "crowdfund-vn",
+          folder: isKyc ? `crowdfund-vn-kyc/${uploaderId}` : "crowdfund-vn",
           type: isKyc ? "authenticated" : "upload",
           transformation: isVideo
             ? [
