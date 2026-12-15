@@ -85,7 +85,7 @@ export function ColorPresetSelector({ currentConfig, onSelectPreset }: ColorPres
                                     {preset.tags.map((tag) => (
                                         <span
                                             key={tag}
-                                            className="rounded-full bg-gray-100 px-2 py-0.5 text-[10px] font-medium text-gray-600 dark:bg-gray-800 dark:text-gray-300"
+                                            className="rounded-full bg-gray-100 px-2 py-0.5 text-[0.625rem] font-medium text-gray-600 dark:bg-gray-800 dark:text-gray-300"
                                         >
                                             {tag}
                                         </span>

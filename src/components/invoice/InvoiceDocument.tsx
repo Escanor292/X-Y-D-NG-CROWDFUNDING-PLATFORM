@@ -39,7 +39,7 @@ function money(amount: number) {
 
 function Field({ label, value }: { label: string; value?: string | null }) {
   return (
-    <div className="grid grid-cols-[9.5rem_1fr] gap-2 border-b border-gray-300 py-0.5 text-[12px] sm:grid-cols-[11rem_1fr] sm:text-[13px]">
+    <div className="grid grid-cols-[9.5rem_1fr] gap-2 border-b border-gray-300 py-0.5 text-[0.75rem] sm:grid-cols-[11rem_1fr] sm:text-[0.8125rem]">
       <span className="text-gray-500">{label}:</span>
       <span className="font-medium text-gray-900">{value || "\u00a0"}</span>
     </div>
@@ -59,7 +59,7 @@ export function InvoiceDocument({ data }: { data: InvoiceDocumentData }) {
 
   return (
     <article className="relative mx-auto w-full max-w-[210mm] overflow-hidden bg-white px-4 py-5 text-gray-900 shadow-[0_18px_50px_rgba(26,31,28,0.12)] print:shadow-none sm:px-8 sm:py-7">
-      <p className="text-center text-[9px] leading-relaxed text-gray-500 sm:text-[10px]">
+      <p className="text-center text-[0.5625rem] leading-relaxed text-gray-500 sm:text-[0.625rem]">
         E-invoice software provider: VNPT Business Center — Telecommunications Services Corporation branch.
       </p>
 
@@ -70,7 +70,7 @@ export function InvoiceDocument({ data }: { data: InvoiceDocumentData }) {
           </div>
           <div>
             <p className="text-sm font-black leading-tight text-emerald-800">TU TE FUND</p>
-            <p className="text-[10px] uppercase tracking-wider text-gray-500">Crowdfunding</p>
+            <p className="text-[0.625rem] uppercase tracking-wider text-gray-500">Crowdfunding</p>
           </div>
         </div>
         <div className="text-center">
@@ -78,9 +78,9 @@ export function InvoiceDocument({ data }: { data: InvoiceDocumentData }) {
             Value-added tax invoice
           </h1>
           <p className="mt-1 text-sm">{data.issuedAt}</p>
-          <p className="mt-0.5 text-[11px] text-gray-500">{kindLabel}</p>
+          <p className="mt-0.5 text-[0.6875rem] text-gray-500">{kindLabel}</p>
         </div>
-        <div className="text-right text-[12px] leading-relaxed sm:text-[13px]">
+        <div className="text-right text-[0.75rem] leading-relaxed sm:text-[0.8125rem]">
           <p>
             Serial: <strong>{symbol}</strong>
           </p>
@@ -90,7 +90,7 @@ export function InvoiceDocument({ data }: { data: InvoiceDocumentData }) {
         </div>
       </header>
 
-      <section className="mt-4 space-y-0.5 text-[12px] sm:text-[13px]">
+      <section className="mt-4 space-y-0.5 text-[0.75rem] sm:text-[0.8125rem]">
         <p>
           <span className="text-gray-500">Seller:</span>{" "}
           <strong className="uppercase">{sellerName}</strong>
@@ -122,7 +122,7 @@ export function InvoiceDocument({ data }: { data: InvoiceDocumentData }) {
       </section>
 
       <div className="mt-4 overflow-x-auto">
-        <table className="w-full min-w-[540px] border-collapse border border-gray-800 text-left text-[12px] sm:text-[13px]">
+        <table className="w-full min-w-[540px] border-collapse border border-gray-800 text-left text-[0.75rem] sm:text-[0.8125rem]">
           <thead>
             <tr className="bg-gray-50">
               <th className="border border-gray-800 px-2 py-1.5">No.</th>
@@ -156,7 +156,7 @@ export function InvoiceDocument({ data }: { data: InvoiceDocumentData }) {
         </table>
       </div>
 
-      <section className="mt-3 space-y-1 text-[13px]">
+      <section className="mt-3 space-y-1 text-[0.8125rem]">
         <div className="flex justify-between">
           <span>Goods total:</span>
           <strong>{money(goods + (data.tipAmount || 0))}</strong>
@@ -167,16 +167,16 @@ export function InvoiceDocument({ data }: { data: InvoiceDocumentData }) {
             VAT: <strong>{money(vat)}</strong>
           </span>
         </div>
-        <div className="flex justify-between border-t border-gray-200 pt-1 text-[15px]">
+        <div className="flex justify-between border-t border-gray-200 pt-1 text-[0.9375rem]">
           <span>Total amount due:</span>
           <strong>{money(total)}</strong>
         </div>
         {data.amountWords ? (
-          <p className="text-[12px] italic text-gray-600">Amount in words: {data.amountWords}</p>
+          <p className="text-[0.75rem] italic text-gray-600">Amount in words: {data.amountWords}</p>
         ) : null}
       </section>
 
-      <section className="mt-8 grid grid-cols-3 gap-2 text-center text-[11px] sm:text-[12px]">
+      <section className="mt-8 grid grid-cols-3 gap-2 text-center text-[0.6875rem] sm:text-[0.75rem]">
         <div>
           <p className="font-semibold">Buyer</p>
           <p className="text-gray-500">(Sign and print your full name)</p>
@@ -191,7 +191,7 @@ export function InvoiceDocument({ data }: { data: InvoiceDocumentData }) {
         </div>
       </section>
 
-      <footer className="mt-6 space-y-1 text-center text-[10px] text-gray-500 sm:text-[11px]">
+      <footer className="mt-6 space-y-1 text-center text-[0.625rem] text-gray-500 sm:text-[0.6875rem]">
         <p>(Verify when issuing, delivering, and receiving the invoice)</p>
         {data.taxAuthorityCode ? <p>Tax authority code: {data.taxAuthorityCode}</p> : (
           <p>Tax authority code: not sent to the tax authority — an internal document in the e-invoice format.</p>

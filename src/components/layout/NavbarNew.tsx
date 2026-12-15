@@ -514,7 +514,7 @@ export default function NavbarNew({
                   {user?.email}
                 </div>
               </div>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white dark:bg-slate-800 text-pgreen border border-pgreen/20 shrink-0">
+              <span className="text-[0.625rem] font-bold px-2 py-0.5 rounded-full bg-white dark:bg-slate-800 text-pgreen border border-pgreen/20 shrink-0">
                 {isAdmin ? t("nav.roleAdmin") : user?.role === "CREATOR_PRO" || user?.role === "CREATOR" ? t("nav.roleCreator") : t("nav.member")}
               </span>
             </div>
@@ -542,7 +542,7 @@ export default function NavbarNew({
         <div className="flex-1 overflow-y-auto px-3 py-2 space-y-4 overscroll-contain">
           {/* Main Navigation */}
           <div>
-            <div className="px-3 text-[10px] font-bold uppercase tracking-wider text-gray-400 dark:text-slate-500 mb-1">
+            <div className="px-3 text-[0.625rem] font-bold uppercase tracking-wider text-gray-400 dark:text-slate-500 mb-1">
               {t("nav.sectionBrowse")}
             </div>
             <div className="space-y-0.5">
@@ -600,7 +600,7 @@ export default function NavbarNew({
           {/* User Section (when logged in) */}
           {session && (
             <div>
-              <div className="px-3 text-[10px] font-bold uppercase tracking-wider text-gray-400 dark:text-slate-500 mb-1">
+              <div className="px-3 text-[0.625rem] font-bold uppercase tracking-wider text-gray-400 dark:text-slate-500 mb-1">
                 {t("nav.sectionAccount")}
               </div>
               <div className="space-y-0.5">
@@ -686,7 +686,7 @@ export default function NavbarNew({
           {/* Management / Admin (when relevant) */}
           {(can("campaign.manage") || isAdmin) && (
             <div>
-              <div className="px-3 text-[10px] font-bold uppercase tracking-wider text-gray-400 dark:text-slate-500 mb-1">
+              <div className="px-3 text-[0.625rem] font-bold uppercase tracking-wider text-gray-400 dark:text-slate-500 mb-1">
                 {t("nav.sectionManage")}
               </div>
               <div className="space-y-0.5">

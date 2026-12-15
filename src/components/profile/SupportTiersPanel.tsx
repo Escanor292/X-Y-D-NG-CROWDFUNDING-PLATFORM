@@ -309,7 +309,7 @@ export default function SupportTiersPanel({
         <div className="mt-4 rounded-2xl bg-white px-4 py-3 text-sm text-dblue">
           {mine.fanCard && mine.status === "ACTIVE" && (
             <div className="mb-3 rounded-2xl border border-pgreen/30 bg-cream px-4 py-3">
-              <p className="text-[11px] font-black uppercase tracking-[0.18em] text-pgreen">Membership card</p>
+              <p className="text-[0.6875rem] font-black uppercase tracking-[0.18em] text-pgreen">Membership card</p>
               <p className="font-display text-xl font-black">{mine.tierTitle || "Member"} · {creatorName}</p>
             </div>
           )}

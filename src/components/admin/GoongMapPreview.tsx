@@ -240,15 +240,15 @@ export default function GoongMapPreview() {
       {open && (
         <div className="mt-4 space-y-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-black ${maptilesStatus.tone}`}>
+            <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.6875rem] font-black ${maptilesStatus.tone}`}>
               {maptilesStatus.icon}
               {maptilesStatus.text}
             </span>
-            <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-black ${tilesStatus.tone}`}>
+            <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.6875rem] font-black ${tilesStatus.tone}`}>
               {tilesStatus.icon}
               {tilesStatus.text}
             </span>
-            <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-black ${config?.hasGeocoding ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}`}>
+            <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[0.6875rem] font-black ${config?.hasGeocoding ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}`}>
               {config?.hasGeocoding ? "Geocoding đã có khoá" : "Thiếu khoá Geocoding"}
             </span>
           </div>

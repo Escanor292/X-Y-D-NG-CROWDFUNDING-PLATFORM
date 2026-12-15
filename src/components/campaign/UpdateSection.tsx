@@ -424,13 +424,13 @@ export default function UpdateSection({ campaignId, slug, isCreator }: UpdateSec
                         <div className="flex items-center gap-3">
                           <h4 className="text-2xl font-black text-gray-900 tracking-tight leading-[0.9] group-hover:text-blue-600 transition">{update.title}</h4>
                           {update.isPinned && (
-                            <span className="px-2 py-1 bg-amber-100 text-amber-700 rounded-lg text-[10px] font-black uppercase flex items-center gap-1">
+                            <span className="px-2 py-1 bg-amber-100 text-amber-700 rounded-lg text-[0.625rem] font-black uppercase flex items-center gap-1">
                               <Pin size={10} />
                               Ghim
                             </span>
                           )}
                         </div>
-                        <span className="text-[10px] text-gray-400 font-black uppercase tracking-widest leading-none bg-gray-50 px-3 py-1 rounded-full">{formatFullDateTime(update.createdAt)}</span>
+                        <span className="text-[0.625rem] text-gray-400 font-black uppercase tracking-widest leading-none bg-gray-50 px-3 py-1 rounded-full">{formatFullDateTime(update.createdAt)}</span>
                       </div>
 
                       {asStringList(update.tags).length > 0 && (

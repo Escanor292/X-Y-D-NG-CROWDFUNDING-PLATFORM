@@ -61,7 +61,7 @@ function OneLineRow({ children }: { children: ReactNode }) {
 }
 
 const chipClass =
-  "inline-flex max-w-full shrink-0 items-center gap-1 whitespace-nowrap rounded-md border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide";
+  "inline-flex max-w-full shrink-0 items-center gap-1 whitespace-nowrap rounded-md border px-2 py-0.5 text-[0.625rem] font-bold uppercase tracking-wide";
 
 function visibleHashtags(tags: unknown, title: string) {
   const list = asStringList(tags);
@@ -289,7 +289,7 @@ export const CampaignCard = memo(function CampaignCard({ project }: CampaignCard
 
         <div className="absolute top-3 left-3 flex flex-wrap gap-2">
           <span
-            className={`px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider ${
+            className={`px-2.5 py-1 rounded-lg text-[0.625rem] font-black uppercase tracking-wider ${
               project.completionState === "ONGOING"
                 ? "shadow-md"
                 : STATE_BADGE[project.completionState] || "bg-[#1e293b] text-white shadow-md"
@@ -307,7 +307,7 @@ export const CampaignCard = memo(function CampaignCard({ project }: CampaignCard
           </span>
           {project.isFeatured && (
             <span
-              className="px-2 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider shadow-sm"
+              className="px-2 py-1 rounded-lg text-[0.625rem] font-black uppercase tracking-wider shadow-sm"
               style={{
                 backgroundColor: "var(--app-accent, #d97706)",
                 color: "var(--app-primary-foreground, #ffffff)",
@@ -319,7 +319,7 @@ export const CampaignCard = memo(function CampaignCard({ project }: CampaignCard
         </div>
         <div className="absolute top-3 right-3">
           <span
-            className="px-2 py-1 rounded-lg text-[10px] font-mono font-bold bg-black/70 text-white backdrop-blur"
+            className="px-2 py-1 rounded-lg text-[0.625rem] font-mono font-bold bg-black/70 text-white backdrop-blur"
             title={project.campaignCode}
           >
             {project.campaignCode.length > 10
@@ -370,7 +370,7 @@ export const CampaignCard = memo(function CampaignCard({ project }: CampaignCard
                 href={getTagFilterUrl(tag)}
                 onClick={(e) => handleTagClick(e, tag)}
                 aria-label={`Lọc chiến dịch theo thẻ: ${getTagLabel(tag)}`}
-                className="shrink-0 whitespace-nowrap max-w-[8rem] truncate px-2 py-0.5 rounded-md bg-gray-50 text-[10px] font-semibold text-gray-500 hover:bg-gray-100 transition-colors"
+                className="shrink-0 whitespace-nowrap max-w-[8rem] truncate px-2 py-0.5 rounded-md bg-gray-50 text-[0.625rem] font-semibold text-gray-500 hover:bg-gray-100 transition-colors"
               >
                 #{getTagLabel(tag)}
               </Link>

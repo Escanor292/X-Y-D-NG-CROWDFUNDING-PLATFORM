@@ -17,6 +17,7 @@ import { resolveFontVar } from "@/lib/typography-shared";
 import { TypographyApplier } from "@/components/layout/TypographyApplier";
 import { getColorConfig, buildColorCssVars } from "@/lib/color-config";
 import { getBrandConfig } from "@/lib/brand-config";
+import { readIntegrationSettings } from "@/lib/integration-settings";
 import { getRadiusConfig, buildRadiusCssVars } from "@/lib/radius-config";
 import { DEFAULT_ICON_PATH, iconMime } from "@/lib/brand-shared";
 
@@ -155,14 +156,16 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [ga4MeasurementId, typographyConfig, colorConfig, radiusConfig, brand, banner] = await Promise.all([
+  const [ga4MeasurementId, typographyConfig, colorConfig, radiusConfig, brand, banner, contactSettings] = await Promise.all([
     getGa4MeasurementId(),
     getTypographyConfig(),
     getColorConfig(),
     getRadiusConfig(),
     getBrandConfig(),
     getSystemBanner(),
+    readIntegrationSettings(),
   ]);
+  const contactEmail = contactSettings.platformPhone || "hello@fund.fitlhu.com";
 
   const fontVariables = `${playfair.variable} ${sourceSans.variable} ${nunito.variable} ${beVietnam.variable} ${montserrat.variable} ${lora.variable} ${inter.variable} ${roboto.variable}`;
 
@@ -205,6 +208,7 @@ export default async function RootLayout({
             <SiteFrame
               logoUrl={brand.logoUrl}
               hideWordmark={brand.hideWordmark}
+              contactEmail={contactEmail}
               banner={banner.enabled ? { message: banner.message, href: banner.href } : null}
             >{children}</SiteFrame>
           </CartProvider>

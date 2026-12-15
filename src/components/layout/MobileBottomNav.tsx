@@ -85,7 +85,7 @@ export default function MobileBottomNav() {
                   </div>
                 )}
               </div>
-              <span className={`max-w-full truncate px-0.5 text-[10px] font-medium ${isActive ? "text-pgreen" : "text-gray-500 dark:text-slate-400"}`}>
+              <span className={`max-w-full truncate px-0.5 text-[0.625rem] font-medium ${isActive ? "text-pgreen" : "text-gray-500 dark:text-slate-400"}`}>
                 {item.label}
               </span>
             </Link>

@@ -166,7 +166,7 @@ export default function PledgeCelebration({
         <p className="text-xs font-black uppercase tracking-[0.45em] text-[#FFE56A]">Tử Tế Fund</p>
         <h2 className="mt-6 font-black leading-none tracking-tight text-[18vw] sm:text-8xl">
           BÙNG NỔ
-          <span className="block text-[#6BCB77]">TỬ TẾ</span>
+          <span className="block text-fgreen">TỬ TẾ</span>
         </h2>
         <p className="mt-6 text-3xl font-black text-[#FFE56A] sm:text-5xl">{amountLabel}</p>
         <p className="mt-3 max-w-xl text-lg font-semibold text-white/85">{campaignTitle || "Bạn vừa tiếp sức cho một chiến dịch"}</p>

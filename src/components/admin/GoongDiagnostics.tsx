@@ -123,7 +123,7 @@ export default function GoongDiagnostics({
       </div>
 
       <div className="mt-4 rounded-2xl border border-emerald-100 bg-white/80 p-3">
-        <p className="text-[11px] font-black uppercase tracking-wider text-emerald-900">
+        <p className="text-[0.6875rem] font-black uppercase tracking-wider text-emerald-900">
           Các chỗ trong hệ thống đang dùng Goong
         </p>
         <ul className="mt-2 space-y-2">
@@ -136,7 +136,7 @@ export default function GoongDiagnostics({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-bold text-slate-800">{feature.title}</span>
                   <span
-                    className={`rounded-full px-2 py-0.5 text-[10px] font-black uppercase tracking-wider ${
+                    className={`rounded-full px-2 py-0.5 text-[0.625rem] font-black uppercase tracking-wider ${
                       feature.needs === "none"
                         ? "bg-slate-100 text-slate-600"
                         : ready
@@ -148,7 +148,7 @@ export default function GoongDiagnostics({
                   </span>
                 </div>
                 <p className="mt-1 text-slate-600">
-                  <span className="font-mono text-[10px] text-slate-400">{feature.api}</span> — {feature.where}
+                  <span className="font-mono text-[0.625rem] text-slate-400">{feature.api}</span> — {feature.where}
                 </p>
               </li>
             );
@@ -157,7 +157,7 @@ export default function GoongDiagnostics({
       </div>
 
       <div className="mt-3 grid gap-2 sm:grid-cols-2">
-        <label className="text-[11px] font-bold text-emerald-900">
+        <label className="text-[0.6875rem] font-bold text-emerald-900">
           Địa chỉ để thử geocode
           <input
             value={address}
@@ -165,7 +165,7 @@ export default function GoongDiagnostics({
             className="mt-1 h-10 w-full rounded-xl border border-emerald-200 bg-white px-3 text-sm font-medium text-slate-800"
           />
         </label>
-        <label className="text-[11px] font-bold text-emerald-900">
+        <label className="text-[0.6875rem] font-bold text-emerald-900">
           Từ khoá để thử autocomplete
           <input
             value={input}
@@ -195,13 +195,13 @@ export default function GoongDiagnostics({
                     )}
                     {step.label}
                   </span>
-                  <span className="flex items-center gap-2 text-[11px] font-semibold text-slate-400">
+                  <span className="flex items-center gap-2 text-[0.6875rem] font-semibold text-slate-400">
                     {step.status ? <span>HTTP {step.status}</span> : null}
                     <span>{step.ms} ms</span>
                   </span>
                 </div>
                 <p className="mt-1 text-slate-600">{step.message}</p>
-                {step.sample ? <p className="mt-1 font-mono text-[11px] text-slate-500">{step.sample}</p> : null}
+                {step.sample ? <p className="mt-1 font-mono text-[0.6875rem] text-slate-500">{step.sample}</p> : null}
               </li>
             ))}
           </ul>

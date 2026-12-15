@@ -241,7 +241,7 @@ export default function AdminTenantsPage() {
                       </div>
                       <div>
                         <div className="font-bold text-slate-900 text-sm">{partner.name}</div>
-                        <div className="text-[11px] text-slate-400 font-mono mt-0.5">
+                        <div className="text-[0.6875rem] text-slate-400 font-mono mt-0.5">
                           Joined {formatDate(partner.joinedAt)}
                         </div>
                       </div>
@@ -254,7 +254,7 @@ export default function AdminTenantsPage() {
 
                   <td className="py-4 px-5">
                     <span className="font-bold text-slate-700">{partner.campaignCount} campaigns</span>
-                    <span className="block text-[11px] text-slate-400">{partner.activeCampaignCount} active</span>
+                    <span className="block text-[0.6875rem] text-slate-400">{partner.activeCampaignCount} active</span>
                   </td>
 
                   <td className="py-4 px-5">
@@ -263,7 +263,7 @@ export default function AdminTenantsPage() {
 
                   <td className="py-4 px-5">
                     {partner.kycStatus === "VERIFIED" ? (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100/70 text-emerald-800">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[0.6875rem] font-bold bg-emerald-100/70 text-emerald-800">
                         <CheckCircle2 size={12} /> KYC done
                       </span>
                     ) : partner.kycStatus === "PENDING" ? (
@@ -271,12 +271,12 @@ export default function AdminTenantsPage() {
                         type="button"
                         onClick={() => void approveKyc(partner)}
                         disabled={busyId === partner.id}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 hover:bg-amber-200 transition disabled:opacity-50"
+                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[0.6875rem] font-bold bg-amber-100 text-amber-800 hover:bg-amber-200 transition disabled:opacity-50"
                       >
                         <AlertCircle size={12} /> {busyId === partner.id ? "Approving..." : "Approve KYC"}
                       </button>
                     ) : (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[0.6875rem] font-bold bg-slate-100 text-slate-600">
                         {partner.kycStatus === "REJECTED" ? "Rejected" : "Not submitted"}
                       </span>
                     )}
@@ -284,7 +284,7 @@ export default function AdminTenantsPage() {
 
                   <td className="py-4 px-5">
                     <span
-                      className={`inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-bold ${
+                      className={`inline-flex items-center px-2.5 py-1 rounded-full text-[0.6875rem] font-bold ${
                         partner.status === "BANNED" ? "bg-red-100 text-red-700" : "bg-slate-100 text-slate-800"
                       }`}
                     >

@@ -31,7 +31,7 @@ export default async function BackerDashboard() {
           </div>
           <div className="bg-white px-8 py-6 rounded-4xl border border-gray-100 shadow-soft flex items-center gap-6">
             <div>
-              <div className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Total support</div>
+              <div className="text-[0.625rem] font-black text-gray-400 uppercase tracking-widest mb-1">Total support</div>
               <div className="text-2xl font-black text-blue-600">{formatVND(totalSupported)}</div>
             </div>
             <div className="w-12 h-12 bg-blue-50 rounded-2xl flex items-center justify-center text-blue-600">
@@ -58,7 +58,7 @@ export default async function BackerDashboard() {
                       </Link>
                       <div className="flex flex-wrap justify-center md:justify-start gap-4 items-center">
                         <span className="text-sm font-bold text-gray-900">{formatVND(Number(pledge.amount))}</span>
-                        <span className="text-[10px] text-gray-400 font-black uppercase tracking-widest flex items-center gap-1">
+                        <span className="text-[0.625rem] text-gray-400 font-black uppercase tracking-widest flex items-center gap-1">
                           <Clock size={12} /> {formatDate(pledge.createdAt)}
                         </span>
                       </div>
@@ -68,7 +68,7 @@ export default async function BackerDashboard() {
                       {pledge.donation_certificate ? (
                         <Link
                           href={`/chung-tu/${pledge.donation_certificate.code}`}
-                          className="px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-widest bg-emerald-50 text-emerald-700"
+                          className="px-4 py-2 rounded-full text-[0.625rem] font-black uppercase tracking-widest bg-emerald-50 text-emerald-700"
                         >
                           {pledge.donation_certificate.code}
                         </Link>
@@ -76,12 +76,12 @@ export default async function BackerDashboard() {
                       {pledge.backer_invoices?.invoiceNumber ? (
                         <Link
                           href={`/hoa-don/${encodeURIComponent(pledge.backer_invoices.invoiceNumber)}`}
-                          className="px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-widest bg-red-50 text-red-700"
+                          className="px-4 py-2 rounded-full text-[0.625rem] font-black uppercase tracking-widest bg-red-50 text-red-700"
                         >
                           Invoice {pledge.backer_invoices.invoiceNumber}
                         </Link>
                       ) : null}
-                      <span className={`px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-widest flex items-center gap-2 ${pledge.status === "SUCCESS" ? "bg-emerald-50 text-emerald-600" : "bg-orange-50 text-orange-600"
+                      <span className={`px-4 py-2 rounded-full text-[0.625rem] font-black uppercase tracking-widest flex items-center gap-2 ${pledge.status === "SUCCESS" ? "bg-emerald-50 text-emerald-600" : "bg-orange-50 text-orange-600"
                         }`}>
                         {pledge.status === "SUCCESS" ? <CheckCircle2 size={14} /> : <Clock size={14} />}
                         {pledge.status === "SUCCESS" ? "Success" : "Pending"}

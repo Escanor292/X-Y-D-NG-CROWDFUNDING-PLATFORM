@@ -138,10 +138,10 @@ function PaymentSuccessContent() {
           </div>
           <div className="space-y-4">
             <div>
-              <div className="mb-1 text-[10px] font-bold uppercase text-gray-400">Payment ID</div>
+              <div className="mb-1 text-[0.625rem] font-bold uppercase text-gray-400">Payment ID</div>
               <div className="flex items-center justify-between rounded-xl border border-gray-200 bg-white px-4 py-3">
                 <code className="mr-2 truncate font-mono text-xs font-bold text-gray-600">{paymentId}</code>
-                <button onClick={copyToClipboard} className="text-pgreen">{copied ? <span className="text-[10px] font-black">Copied</span> : <Copy size={16} />}</button>
+                <button onClick={copyToClipboard} className="text-pgreen">{copied ? <span className="text-[0.625rem] font-black">Copied</span> : <Copy size={16} />}</button>
               </div>
             </div>
           </div>

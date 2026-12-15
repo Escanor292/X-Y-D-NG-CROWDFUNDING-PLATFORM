@@ -130,7 +130,7 @@ export function CartBadge() {
   const { totalCount } = useCart();
   if (totalCount === 0) return null;
   return (
-    <span className="absolute -top-1 -right-1 min-w-4 h-4 px-1 rounded-full bg-red-500 text-white text-[10px] font-bold flex items-center justify-center border border-white">
+    <span className="absolute -top-1 -right-1 min-w-4 h-4 px-1 rounded-full bg-red-500 text-white text-[0.625rem] font-bold flex items-center justify-center border border-white">
       {totalCount > 99 ? "99+" : totalCount}
     </span>
   );
@@ -221,10 +221,10 @@ export function CartDropdown() {
                 )}
               </Link>
               <div className="flex-1 min-w-0">
-                <Link href={`/products/${item.id}`} className="block text-[13px] font-medium text-gray-900 line-clamp-2 hover:text-pgreen">
+                <Link href={`/products/${item.id}`} className="block text-[0.8125rem] font-medium text-gray-900 line-clamp-2 hover:text-pgreen">
                   {item.title}
                 </Link>
-                <div className="text-pgreen text-[13px] font-bold mt-0.5">
+                <div className="text-pgreen text-[0.8125rem] font-bold mt-0.5">
                   {formatVND(item.price)}
                 </div>
                 <div className="flex items-center gap-1.5 mt-1">
@@ -235,7 +235,7 @@ export function CartDropdown() {
                   >
                     <Minus size={12} />
                   </button>
-                  <span className="text-[13px] font-bold text-gray-800 w-6 text-center">
+                  <span className="text-[0.8125rem] font-bold text-gray-800 w-6 text-center">
                     {item.qty}
                   </span>
                   <button
@@ -275,7 +275,7 @@ export function CartDropdown() {
           >
             Check out the cart
           </Link>
-          <p className="text-[10px] text-gray-400 text-center">
+          <p className="text-[0.625rem] text-gray-400 text-center">
             One transfer covers the whole cart. The total is an estimate; the server recalculates it at checkout.
           </p>
         </div>

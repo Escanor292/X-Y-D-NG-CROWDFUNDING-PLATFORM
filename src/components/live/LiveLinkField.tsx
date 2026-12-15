@@ -79,7 +79,7 @@ export default function LiveLinkField({
           <Radio className="h-4 w-4 text-red-500" />
           <span>Livestream / video link (Optional)</span>
         </label>
-        <span className="text-[11px] font-medium text-gray-400">YouTube, Twitch, Facebook, TikTok</span>
+        <span className="text-[0.6875rem] font-medium text-gray-400">YouTube, Twitch, Facebook, TikTok</span>
       </div>
       <Input
         type="url"

@@ -87,26 +87,26 @@ export function ProductMessageCard({ data, className = "" }: { data: ProductCard
         )}
         </div>
         <div className="flex-1 min-w-0 py-2 pr-1">
-          <p className="text-[13px] font-semibold text-gray-900 line-clamp-2 leading-snug">
+          <p className="text-[0.8125rem] font-semibold text-gray-900 line-clamp-2 leading-snug">
             {data.title}
           </p>
           <div className="flex items-baseline gap-2 mt-0.5">
-            <span className="text-[13px] font-extrabold text-pgreen">
+            <span className="text-[0.8125rem] font-extrabold text-pgreen">
               {typeof data.price === "number" ? formatVND(data.price) : data.price}
             </span>
             {originalNum && originalNum > (priceNum || 0) && (
               <>
-                <span className="text-[11px] text-gray-400 line-through">
+                <span className="text-[0.6875rem] text-gray-400 line-through">
                   {formatVND(originalNum)}
                 </span>
-                <span className="text-[10px] font-bold text-white bg-red-500 px-1 rounded">
+                <span className="text-[0.625rem] font-bold text-white bg-red-500 px-1 rounded">
                   -{Math.round(((originalNum - (priceNum || 0)) / originalNum) * 100)}%
                 </span>
               </>
             )}
           </div>
-          {data.isPreorder && <span className="block text-[10px] font-semibold text-amber-700">Pre-order{data.deliveryDate ? ` · ships ${new Date(data.deliveryDate).toLocaleDateString("vi-VN")}` : ""}</span>}
-          <span className="text-[10px] text-pgreen font-medium underline">
+          {data.isPreorder && <span className="block text-[0.625rem] font-semibold text-amber-700">Pre-order{data.deliveryDate ? ` · ships ${new Date(data.deliveryDate).toLocaleDateString("vi-VN")}` : ""}</span>}
+          <span className="text-[0.625rem] text-pgreen font-medium underline">
             View product ›
           </span>
         </div>

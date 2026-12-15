@@ -254,7 +254,7 @@ export default function AdminEscrowPage() {
                   <td className="py-4 px-6 font-mono font-bold text-gray-900">
                     {p.requestCode}
                     {p.isSimulated && (
-                      <span className="ml-2 text-[10px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded font-sans font-bold">
+                      <span className="ml-2 text-[0.625rem] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded font-sans font-bold">
                         Simulation
                       </span>
                     )}
@@ -268,17 +268,17 @@ export default function AdminEscrowPage() {
                   <td className="py-4 px-6 font-semibold uppercase text-gray-800">{p.accountName}</td>
                   <td className="py-4 px-6">
                     {p.status === "PENDING" && (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full">
+                      <span className="inline-flex items-center gap-1 text-[0.6875rem] font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full">
                         <Clock size={12} /> Awaiting review
                       </span>
                     )}
                     {p.status === "APPROVED" && (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
+                      <span className="inline-flex items-center gap-1 text-[0.6875rem] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
                         <CheckCircle2 size={12} /> Paid out
                       </span>
                     )}
                     {p.status === "REJECTED" && (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-bold text-red-700 bg-red-50 px-2.5 py-1 rounded-full">
+                      <span className="inline-flex items-center gap-1 text-[0.6875rem] font-bold text-red-700 bg-red-50 px-2.5 py-1 rounded-full">
                         <X size={12} /> Rejected
                       </span>
                     )}

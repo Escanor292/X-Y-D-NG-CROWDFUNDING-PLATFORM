@@ -138,7 +138,7 @@ export function ColorPalettePicker({
                     <label className="text-xs font-bold text-gray-800 dark:text-gray-200">
                         {field.label}
                     </label>
-                    <span className="text-[11px] font-mono font-medium text-gray-500 uppercase dark:text-gray-400">
+                    <span className="text-[0.6875rem] font-mono font-medium text-gray-500 uppercase dark:text-gray-400">
                         {val}
                     </span>
                 </div>
@@ -169,7 +169,7 @@ export function ColorPalettePicker({
                     />
                 </div>
 
-                <p className="text-[11px] leading-tight text-gray-500 dark:text-gray-400">
+                <p className="text-[0.6875rem] leading-tight text-gray-500 dark:text-gray-400">
                     {field.description}
                 </p>
             </div>
@@ -244,7 +244,7 @@ export function ColorPalettePicker({
             {/* Section 2: Signature Colors */}
             <div className="space-y-3">
                 <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-300">
-                    <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-emerald-500 text-[9px] text-white font-bold">
+                    <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-emerald-500 text-[0.5625rem] text-white font-bold">
                         🌱
                     </span>
                     Tử Tế Fund signature brand colors

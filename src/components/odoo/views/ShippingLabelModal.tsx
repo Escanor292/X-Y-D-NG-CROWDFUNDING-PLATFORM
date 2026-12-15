@@ -73,7 +73,7 @@ export function ShippingLabelModal({
           <div className="flex items-center justify-between border-b-2 border-black pb-2">
             <div>
               <div className="text-base font-black tracking-tight uppercase">TU TE FUND LOGISTICS</div>
-              <div className="text-[10px] text-gray-600 font-medium">{courierName}</div>
+              <div className="text-[0.625rem] text-gray-600 font-medium">{courierName}</div>
             </div>
             <div className="text-right">
               <span className="inline-block px-2 py-0.5 border border-black font-mono font-bold text-xs uppercase">
@@ -107,25 +107,25 @@ export function ShippingLabelModal({
           </div>
 
           {/* Sender & Recipient Box */}
-          <div className="grid grid-cols-2 gap-2 border-b border-black pb-2 text-[11px]">
+          <div className="grid grid-cols-2 gap-2 border-b border-black pb-2 text-[0.6875rem]">
             <div className="border-r border-black pr-2 space-y-0.5">
-              <span className="font-bold uppercase text-[10px] text-gray-700 block">From (Sender):</span>
+              <span className="font-bold uppercase text-[0.625rem] text-gray-700 block">From (Sender):</span>
               <div className="font-bold">TU TE FUND (CENTRAL WAREHOUSE)</div>
               <div>12 Nguyễn Văn Thủ, Da Kao, District 1, Ho Chi Minh City</div>
               <div>Hotline: 0908 123 456</div>
             </div>
 
             <div className="pl-1 space-y-0.5">
-              <span className="font-bold uppercase text-[10px] text-gray-700 block">To (Recipient):</span>
+              <span className="font-bold uppercase text-[0.625rem] text-gray-700 block">To (Recipient):</span>
               <div className="font-bold text-sm">{recipientName}</div>
               <div className="font-semibold">{recipientPhone}</div>
-              <div className="text-[11px] leading-tight">{recipientAddress}</div>
+              <div className="text-[0.6875rem] leading-tight">{recipientAddress}</div>
             </div>
           </div>
 
           {/* Content Checklist (Pick & Pack) */}
-          <div className="border-b border-black pb-2 text-[11px] space-y-1">
-            <div className="flex items-center justify-between font-bold text-[10px] uppercase text-gray-700">
+          <div className="border-b border-black pb-2 text-[0.6875rem] space-y-1">
+            <div className="flex items-center justify-between font-bold text-[0.625rem] uppercase text-gray-700">
               <span>Goods contents (count check):</span>
               <span>Qty: {itemQty}</span>
             </div>
@@ -137,7 +137,7 @@ export function ShippingLabelModal({
           {/* Payment & COD Box */}
           <div className="grid grid-cols-2 gap-2 pt-1 items-center">
             <div className="space-y-0.5">
-              <span className="text-[10px] uppercase font-bold text-gray-700 block">Collect from recipient (COD):</span>
+              <span className="text-[0.625rem] uppercase font-bold text-gray-700 block">Collect from recipient (COD):</span>
               {isPaid || codAmount === 0 ? (
                 <div className="font-black text-xs text-black border-2 border-black inline-block px-1.5 py-0.5">
                   NO COLLECTION (ALREADY PAID)
@@ -150,14 +150,14 @@ export function ShippingLabelModal({
             </div>
 
             <div className="text-right space-y-0.5">
-              <div className="text-[9px] text-gray-600">Recipient signature</div>
+              <div className="text-[0.5625rem] text-gray-600">Recipient signature</div>
               <div className="h-10 border border-dashed border-gray-400 rounded"></div>
-              <div className="text-[8px] text-gray-500">(Confirm the goods are intact)</div>
+              <div className="text-[0.5rem] text-gray-500">(Confirm the goods are intact)</div>
             </div>
           </div>
 
           {/* Instructions note */}
-          <div className="text-[9px] text-gray-600 border-t border-black pt-1 flex justify-between">
+          <div className="text-[0.5625rem] text-gray-600 border-t border-black pt-1 flex justify-between">
             <span>Instructions: Allow viewing, not trying</span>
             <span>Printed: {new Date().toLocaleDateString("vi-VN")}</span>
           </div>

@@ -130,10 +130,10 @@ export default function PayoutQueueClient({ initialPayouts }: { initialPayouts: 
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="font-mono text-xs font-bold text-slate-500">{payout.id}</span>
-                      <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${PAYOUT_STATUS_TONE[payout.status] || "bg-slate-100 text-slate-700"}`}>
+                      <span className={`rounded-full px-2 py-0.5 text-[0.625rem] font-bold ${PAYOUT_STATUS_TONE[payout.status] || "bg-slate-100 text-slate-700"}`}>
                         {PAYOUT_STATUS_LABEL[payout.status] || payout.status}
                       </span>
-                      <span className="text-[11px] text-gray-400">
+                      <span className="text-[0.6875rem] text-gray-400">
                         {new Date(payout.createdAt).toLocaleString("vi-VN")}
                       </span>
                     </div>
@@ -149,20 +149,20 @@ export default function PayoutQueueClient({ initialPayouts }: { initialPayouts: 
                       </span>
                     </p>
                     {payout.nameMatchesKyc === false ? (
-                      <p className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-2 py-1.5 text-[11px] font-bold text-amber-900">
+                      <p className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-2 py-1.5 text-[0.6875rem] font-bold text-amber-900">
                         {t("Tên chủ tài khoản không khớp KYC", "Account holder does not match KYC")}
                         {payout.kycName ? ` (${payout.kycName})` : t(" (chưa có KYC)", " (no KYC on file)")}
                         {t(" — hãy kiểm tra với người gây quỹ trước khi chuyển.", " — check with the creator before transferring.")}
                       </p>
                     ) : null}
                     {payout.note ? (
-                      <p className="mt-1 text-[11px] text-gray-500">
+                      <p className="mt-1 text-[0.6875rem] text-gray-500">
                         {t("Ghi chú: ", "Note: ")}
                         {payout.note}
                       </p>
                     ) : null}
                     {payout.transferRef ? (
-                      <p className="mt-1 font-mono text-[11px] text-emerald-700">
+                      <p className="mt-1 font-mono text-[0.6875rem] text-emerald-700">
                         {t("Mã giao dịch ngân hàng: ", "Bank ref: ")}
                         {payout.transferRef}
                       </p>
@@ -199,7 +199,7 @@ export default function PayoutQueueClient({ initialPayouts }: { initialPayouts: 
                           value={refs[payout.id] || ""}
                           onChange={(event) => setRefs((current) => ({ ...current, [payout.id]: event.target.value }))}
                           placeholder={t("Mã giao dịch ngân hàng", "Bank transfer ref")}
-                          className="w-full rounded-xl border border-gray-200 px-3 py-2 font-mono text-[11px] outline-none focus:border-pgreen sm:w-40"
+                          className="w-full rounded-xl border border-gray-200 px-3 py-2 font-mono text-[0.6875rem] outline-none focus:border-pgreen sm:w-40"
                         />
                         <button
                           type="button"
@@ -270,7 +270,7 @@ function PayoutQr({ payout }: { payout: PayoutRequestView }) {
           className="h-44 w-44 shrink-0 rounded-xl border border-white bg-white object-contain"
         />
       ) : (
-        <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-[11px] font-semibold text-amber-900 sm:w-44">
+        <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-[0.6875rem] font-semibold text-amber-900 sm:w-44">
           {t(
             `VietQR không nhận diện “${payout.bankName}”. Hãy chuyển khoản thủ công bằng thông tin tài khoản ở trên.`,
             `VietQR does not recognise “${payout.bankName}”. Transfer manually with the account details above.`,
@@ -295,7 +295,7 @@ function PayoutQr({ payout }: { payout: PayoutRequestView }) {
             <Copy size={12} /> {t("Sao chép", "Copy")}
           </button>
         </p>
-        <p className="text-[11px] text-slate-500">
+        <p className="text-[0.6875rem] text-slate-500">
           {t(
             "Quét bằng ứng dụng ngân hàng; số tiền và nội dung đã được điền sẵn.",
             "Scan with a banking app; the amount and reference are already filled in.",

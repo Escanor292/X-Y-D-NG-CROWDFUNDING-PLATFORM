@@ -141,7 +141,7 @@ export function SettingsApp() {
               />
             </div>
 
-            <div className="p-3 bg-emerald-50 rounded-lg border border-emerald-100 text-[11px] text-pgreen leading-relaxed">
+            <div className="p-3 bg-emerald-50 rounded-lg border border-emerald-100 text-[0.6875rem] text-pgreen leading-relaxed">
               This account is used to generate a dynamic VietQR code for POS counter payments and every support pledge on the platform.
             </div>
           </div>

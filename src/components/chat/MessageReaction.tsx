@@ -83,7 +83,7 @@ export function ReactionRow({
                     className="inline-flex items-center justify-center h-6 min-w-6 rounded-full border border-dashed border-gray-300 text-gray-400 hover:border-blue-400 hover:text-blue-500 hover:bg-blue-50 text-xs px-1 transition-colors"
                 >
                     <span className="text-sm leading-none">👍</span>
-                    <span className="text-[10px] font-semibold ml-0.5">+</span>
+                    <span className="text-[0.625rem] font-semibold ml-0.5">+</span>
                 </button>
             </div>
         );
@@ -103,7 +103,7 @@ export function ReactionRow({
                 className="inline-flex items-center justify-center h-7 min-w-7 rounded-full border border-dashed border-gray-300 text-gray-400 hover:border-blue-400 hover:text-blue-500 hover:bg-blue-50 text-xs px-1 transition-colors"
             >
                 <span className="text-sm leading-none">👍</span>
-                <span className="text-[10px] font-semibold ml-0.5">+</span>
+                <span className="text-[0.625rem] font-semibold ml-0.5">+</span>
             </button>
 
             {/* Common emoji picker */}

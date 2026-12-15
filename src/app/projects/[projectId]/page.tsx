@@ -47,7 +47,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     if (project.isLocked && !isOwner && !isAdmin) {
         return (
             <main className="mx-auto flex min-h-[70vh] max-w-2xl flex-col items-center justify-center px-6 py-16 text-center">
-                <span className="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[11px] font-black uppercase tracking-widest text-amber-700">
+                <span className="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[0.6875rem] font-black uppercase tracking-widest text-amber-700">
                     Members
                 </span>
                 <h1 className="mt-4 text-3xl font-black tracking-tight text-slate-900">{project.title}</h1>

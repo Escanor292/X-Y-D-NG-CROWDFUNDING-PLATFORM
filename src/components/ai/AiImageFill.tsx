@@ -208,7 +208,7 @@ export default function AiImageFill({
           <button
             type="button"
             onClick={clearAll}
-            className="inline-flex items-center gap-1 rounded-full border border-line bg-surface px-2.5 py-1 text-[11px] font-bold text-muted hover:border-rose-300 hover:text-rose-600"
+            className="inline-flex items-center gap-1 rounded-full border border-line bg-surface px-2.5 py-1 text-[0.6875rem] font-bold text-muted hover:border-rose-300 hover:text-rose-600"
             title="Xoá trắng tên và mô tả để tự viết"
           >
             <X size={13} /> Xoá nội dung
@@ -221,7 +221,7 @@ export default function AiImageFill({
           <div key={`${url}-${index}`} className="group relative h-20 w-20 overflow-hidden rounded-control border border-line bg-surface">
             <img src={url} alt={`Ảnh sản phẩm ${index + 1}`} className="h-full w-full object-cover" />
             {index === 0 && (
-              <span className="absolute bottom-0 left-0 right-0 bg-ink/70 py-0.5 text-center text-[9px] font-bold uppercase tracking-wide text-white">
+              <span className="absolute bottom-0 left-0 right-0 bg-ink/70 py-0.5 text-center text-[0.5625rem] font-bold uppercase tracking-wide text-white">
                 Ảnh bìa
               </span>
             )}
@@ -244,7 +244,7 @@ export default function AiImageFill({
             className="flex h-20 w-20 flex-col items-center justify-center gap-1 rounded-control border-2 border-dashed border-pgreen/40 bg-surface/60 text-pgreen transition hover:border-pgreen hover:bg-surface disabled:opacity-60"
           >
             {reading ? <Loader2 size={18} className="animate-spin" /> : <ImagePlus size={18} />}
-            <span className="text-[10px] font-bold">{reading ? "Đang đọc" : "Thêm ảnh"}</span>
+            <span className="text-[0.625rem] font-bold">{reading ? "Đang đọc" : "Thêm ảnh"}</span>
           </button>
         )}
 
@@ -266,7 +266,7 @@ export default function AiImageFill({
 
       {(description || lastImage) && (
         <div className="mt-3">
-          <label className="text-[11px] font-bold uppercase tracking-wide text-muted">
+          <label className="text-[0.6875rem] font-bold uppercase tracking-wide text-muted">
             Yêu cầu chỉnh sửa
           </label>
           <div className="mt-1 flex flex-col gap-2 sm:flex-row">

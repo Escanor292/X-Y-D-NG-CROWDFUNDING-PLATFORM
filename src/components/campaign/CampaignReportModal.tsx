@@ -372,7 +372,7 @@ export default function CampaignReportModal({
                                         className="flex h-20 w-20 flex-col items-center justify-center gap-1 rounded-2xl border border-dashed border-gray-300 text-gray-400 hover:border-gray-500 hover:text-gray-600 disabled:opacity-50"
                                     >
                                         {uploading ? <Loader2 size={16} className="animate-spin" /> : <ImagePlus size={16} />}
-                                        <span className="text-[10px] font-bold">Add photo</span>
+                                        <span className="text-[0.625rem] font-bold">Add photo</span>
                                     </button>
                                 )}
                             </div>

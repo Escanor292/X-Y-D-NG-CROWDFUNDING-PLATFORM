@@ -97,12 +97,12 @@ export default function ShopeeProductCard({
             className="w-full h-full object-cover"
           />
           {discount !== null && discount > 0 && (
-            <span className="absolute top-2 right-2 bg-pgreen text-white text-[11px] font-black px-1.5 py-0.5 rounded-sm shadow">
+            <span className="absolute top-2 right-2 bg-pgreen text-white text-[0.6875rem] font-black px-1.5 py-0.5 rounded-sm shadow">
               -{discount}%
             </span>
           )}
           {product.isPreorder && (
-            <span className="absolute bottom-2 left-2 bg-amber-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-sm shadow">
+            <span className="absolute bottom-2 left-2 bg-amber-500 text-white text-[0.625rem] font-bold px-1.5 py-0.5 rounded-sm shadow">
               {t("product.preorder")}
             </span>
           )}
@@ -112,7 +112,7 @@ export default function ShopeeProductCard({
             </div>
           )}
           {images.length > 1 && (
-            <span className="absolute bottom-1.5 right-1.5 bg-black/60 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">
+            <span className="absolute bottom-1.5 right-1.5 bg-black/60 text-white text-[0.625rem] font-bold px-1.5 py-0.5 rounded-full">
               +{images.length - 1}
             </span>
           )}
@@ -120,11 +120,11 @@ export default function ShopeeProductCard({
 
         {/* Product details */}
         <div className="p-2.5 pb-3 flex flex-col flex-1">
-          <h3 className={`font-medium text-gray-900 text-[13px] leading-snug ${nameLines} group-hover:text-pgreen transition`}>
+          <h3 className={`font-medium text-gray-900 text-[0.8125rem] leading-snug ${nameLines} group-hover:text-pgreen transition`}>
             {product.title}
           </h3>
           {product.location || (product.isPreorder && product.deliveryDate) ? (
-            <div className="mt-1 flex items-center gap-2 text-[11px] leading-tight">
+            <div className="mt-1 flex items-center gap-2 text-[0.6875rem] leading-tight">
               {product.location ? (
                 <span className="flex min-w-0 items-center gap-1 text-gray-500">
                   <MapPin size={11} className="shrink-0 text-pgreen" />
@@ -134,7 +134,7 @@ export default function ShopeeProductCard({
                 <span className="min-w-0" />
               )}
               {product.isPreorder && product.deliveryDate ? (
-                <span className="ml-auto shrink-0 text-right text-[10px] font-semibold text-amber-700">
+                <span className="ml-auto shrink-0 text-right text-[0.625rem] font-semibold text-amber-700">
                   {t("product.expected")} {new Date(product.deliveryDate).toLocaleDateString(dateLocale)}
                 </span>
               ) : null}
@@ -142,7 +142,7 @@ export default function ShopeeProductCard({
           ) : null}
           {/* Rating sits above the price so the floating cart button below never covers it. */}
           <div className="mt-auto pt-2">
-            <div className="flex items-center gap-2 text-[10px]">
+            <div className="flex items-center gap-2 text-[0.625rem]">
               <span className="inline-flex items-center gap-0.5 font-semibold text-amber-600">
                 <Star size={11} className="fill-amber-400 text-amber-400" />
                 {product.reviewCount ? Number(product.averageRating || 0).toFixed(1) : t("product.new")}
@@ -152,17 +152,17 @@ export default function ShopeeProductCard({
               <span className="text-gray-500">{t("product.sold")} {product.soldCount || 0}</span>
             </div>
             {product.stock !== null && product.stock !== undefined && (
-              <div className="text-[10px] text-gray-400 mt-1">{t("product.stock")}: {product.stock}</div>
+              <div className="text-[0.625rem] text-gray-400 mt-1">{t("product.stock")}: {product.stock}</div>
             )}
           </div>
           {/* pr-9 keeps the price clear of the cart button floating in the corner. */}
           <div className="mt-1.5 flex items-end pr-9">
             <div className="min-w-0">
-              <div className="text-pgreen text-[15px] font-black leading-tight whitespace-nowrap truncate">
+              <div className="text-pgreen text-[0.9375rem] font-black leading-tight whitespace-nowrap truncate">
                 {product.minAmount ? formatVND(product.minAmount) : t("product.contact")}
               </div>
               {discount !== null && discount > 0 && product.maxAmount && (
-                <div className="text-[11px] text-gray-400 line-through leading-tight truncate">
+                <div className="text-[0.6875rem] text-gray-400 line-through leading-tight truncate">
                   {formatVND(product.maxAmount)}
                 </div>
               )}

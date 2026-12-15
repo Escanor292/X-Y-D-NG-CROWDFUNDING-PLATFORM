@@ -49,7 +49,7 @@ function NoteAvatar({
         {showBubble ? (
           <span
             className={cn(
-              "w-full rounded-xl border px-1 py-0.5 text-center text-[10px] leading-tight line-clamp-2 break-all",
+              "w-full rounded-xl border px-1 py-0.5 text-center text-[0.625rem] leading-tight line-clamp-2 break-all",
               empty ? "border-gray-200 bg-white text-gray-400" : "border-gray-200 bg-white text-gray-800",
             )}
           >
@@ -63,7 +63,7 @@ function NoteAvatar({
           {initials(name)}
         </AvatarFallback>
       </Avatar>
-      <span className="mt-1 w-full truncate text-center text-[11px] text-gray-600">{caption}</span>
+      <span className="mt-1 w-full truncate text-center text-[0.6875rem] text-gray-600">{caption}</span>
     </button>
   );
 }

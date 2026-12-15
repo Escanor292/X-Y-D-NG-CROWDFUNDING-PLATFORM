@@ -113,7 +113,7 @@ export function ButtonModeManager({
                 <h4 className="font-bold text-gray-900 dark:text-white">
                   Chế độ Nút chuyển sắc (Gradient)
                 </h4>
-                <p className="text-[11px] text-gray-500 dark:text-gray-400">
+                <p className="text-[0.6875rem] text-gray-500 dark:text-gray-400">
                   Hiệu ứng dải màu chuyển động sinh động, bắt mắt
                 </p>
               </div>
@@ -134,7 +134,7 @@ export function ButtonModeManager({
             </div>
           </div>
 
-          <p className="mt-3 text-[11px] text-gray-500 leading-relaxed dark:text-gray-400">
+          <p className="mt-3 text-[0.6875rem] text-gray-500 leading-relaxed dark:text-gray-400">
             • Áp dụng dải màu mượt từ <span className="font-mono font-bold text-gray-700 dark:text-gray-300">{pgreen}</span> sang <span className="font-mono font-bold text-gray-700 dark:text-gray-300">{fgreen}</span>.<br />
             • Phù hợp với phong cách hiện đại, tạo điểm nhấn hành động mạnh mẽ.
           </p>
@@ -161,7 +161,7 @@ export function ButtonModeManager({
                 <h4 className="font-bold text-gray-900 dark:text-white">
                   Chế độ Nút 1 màu (Solid 1-Color)
                 </h4>
-                <p className="text-[11px] text-gray-500 dark:text-gray-400">
+                <p className="text-[0.6875rem] text-gray-500 dark:text-gray-400">
                   Màu phẳng nguyên bản, tối giản, đồng nhất
                 </p>
               </div>
@@ -182,7 +182,7 @@ export function ButtonModeManager({
             </div>
           </div>
 
-          <p className="mt-3 text-[11px] text-gray-500 leading-relaxed dark:text-gray-400">
+          <p className="mt-3 text-[0.6875rem] text-gray-500 leading-relaxed dark:text-gray-400">
             • Áp dụng 1 màu đồng nhất phẳng <span className="font-mono font-bold text-gray-700 dark:text-gray-300">{flatColor}</span> (không dải gradient).<br />
             • Toàn bộ 24 nút chuyển sắc trên hệ thống sẽ <strong>tự động đồng bộ sang 1 màu</strong>.
           </p>
@@ -245,7 +245,7 @@ export function ButtonModeManager({
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {/* Card 1: Nút chuyển sắc */}
           <div className="rounded-2xl border border-emerald-100 bg-white p-3.5 shadow-sm dark:border-gray-800 dark:bg-gray-900">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
+            <span className="text-[0.6875rem] font-bold uppercase tracking-wider text-gray-400">
               Nút chuyển sắc gốc
             </span>
             <div className="mt-1 flex items-baseline gap-1.5">
@@ -254,14 +254,14 @@ export function ButtonModeManager({
               </span>
               <span className="text-xs text-gray-500">vị trí</span>
             </div>
-            <p className="mt-1 text-[10px] text-gray-500">
+            <p className="mt-1 text-[0.625rem] text-gray-500">
               {isSolid ? "👉 Đã đồng bộ sang 1 màu" : "Đang hiển thị gradient"}
             </p>
           </div>
 
           {/* Card 2: Nút 1 màu cố định */}
           <div className="rounded-2xl border border-blue-100 bg-white p-3.5 shadow-sm dark:border-gray-800 dark:bg-gray-900">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
+            <span className="text-[0.6875rem] font-bold uppercase tracking-wider text-gray-400">
               Nút 1 màu cố định
             </span>
             <div className="mt-1 flex items-baseline gap-1.5">
@@ -270,14 +270,14 @@ export function ButtonModeManager({
               </span>
               <span className="text-xs text-gray-500">vị trí</span>
             </div>
-            <p className="mt-1 text-[10px] text-gray-500">
+            <p className="mt-1 text-[0.625rem] text-gray-500">
               Nút chức năng / quản trị
             </p>
           </div>
 
           {/* Card 3: Nút viền / phụ */}
           <div className="rounded-2xl border border-gray-100 bg-white p-3.5 shadow-sm dark:border-gray-800 dark:bg-gray-900">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
+            <span className="text-[0.6875rem] font-bold uppercase tracking-wider text-gray-400">
               Nút viền / Phụ trợ
             </span>
             <div className="mt-1 flex items-baseline gap-1.5">
@@ -286,14 +286,14 @@ export function ButtonModeManager({
               </span>
               <span className="text-xs text-gray-500">vị trí</span>
             </div>
-            <p className="mt-1 text-[10px] text-gray-500">
+            <p className="mt-1 text-[0.625rem] text-gray-500">
               Outline, secondary, cancel
             </p>
           </div>
 
           {/* Card 4: Tổng số nút */}
           <div className="rounded-2xl border border-gray-100 bg-white p-3.5 shadow-sm dark:border-gray-800 dark:bg-gray-900">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
+            <span className="text-[0.6875rem] font-bold uppercase tracking-wider text-gray-400">
               Tổng số nút kiểm soát
             </span>
             <div className="mt-1 flex items-baseline gap-1.5">
@@ -302,7 +302,7 @@ export function ButtonModeManager({
               </span>
               <span className="text-xs text-gray-500">vị trí</span>
             </div>
-            <p className="mt-1 text-[10px] text-gray-500">
+            <p className="mt-1 text-[0.625rem] text-gray-500">
               Kiểm kê 100% toàn sàn
             </p>
           </div>
@@ -369,28 +369,28 @@ export function ButtonModeManager({
                   className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-gray-100 bg-gray-50/50 p-2.5 text-xs dark:border-gray-800 dark:bg-gray-950/40"
                 >
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-[11px] text-gray-400 w-5 text-right">
+                    <span className="font-mono text-[0.6875rem] text-gray-400 w-5 text-right">
                       #{index + 1}
                     </span>
                     <div>
                       <span className="font-bold text-gray-900 dark:text-white">
                         {item.name}
                       </span>
-                      <p className="text-[11px] text-gray-500 dark:text-gray-400">
+                      <p className="text-[0.6875rem] text-gray-500 dark:text-gray-400">
                         {item.location}
                       </p>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-[10px] text-gray-400 hidden sm:inline">
+                    <span className="font-mono text-[0.625rem] text-gray-400 hidden sm:inline">
                       {item.component.split("/").pop()}
                     </span>
 
                     {/* Trạng thái đồng bộ theo buttonMode */}
                     {activeTab === "gradient" ? (
                       <span
-                        className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                        className={`rounded-full px-2 py-0.5 text-[0.625rem] font-bold ${
                           isSolid
                             ? "bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300"
                             : "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300"
@@ -399,7 +399,7 @@ export function ButtonModeManager({
                         {isSolid ? "Đã đồng bộ sang 1 màu" : "Đang chuyển sắc"}
                       </span>
                     ) : (
-                      <span className="rounded-full bg-slate-200 px-2 py-0.5 text-[10px] font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                      <span className="rounded-full bg-slate-200 px-2 py-0.5 text-[0.625rem] font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
                         {activeTab === "solid" ? "Nút 1 màu" : "Nút viền"}
                       </span>
                     )}

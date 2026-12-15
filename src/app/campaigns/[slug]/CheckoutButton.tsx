@@ -123,7 +123,7 @@ export default function CheckoutButton({
                         <div className="font-bold text-gray-900 line-clamp-1">{r.title}</div>
                         <div className="text-green-600 font-black text-xs">{formatVND(r.amount)}</div>
                       </div>
-                      <div className="text-[10px] text-gray-400 line-clamp-2">{r.description}</div>
+                      <div className="text-[0.625rem] text-gray-400 line-clamp-2">{r.description}</div>
                     </button>
                   ))}
                 </div>
@@ -139,9 +139,9 @@ export default function CheckoutButton({
                      className="w-full accent-green-600 h-2 bg-gray-100 rounded-full cursor-pointer appearance-none"
                    />
                    <div className="flex justify-between mt-2 px-1">
-                      <span className="text-[10px] text-gray-400 font-bold">0%</span>
-                      <span className="text-[10px] text-gray-400 font-bold">{tipPercentage}%</span>
-                      <span className="text-[10px] text-gray-400 font-bold">30%</span>
+                      <span className="text-[0.625rem] text-gray-400 font-bold">0%</span>
+                      <span className="text-[0.625rem] text-gray-400 font-bold">{tipPercentage}%</span>
+                      <span className="text-[0.625rem] text-gray-400 font-bold">30%</span>
                    </div>
                 </div>
 
@@ -204,7 +204,7 @@ export default function CheckoutButton({
                       </div>
                       <ShieldCheck size={20} className={isAnonymous ? "text-green-600" : "text-gray-300"} />
                    </button>
-                   <p className="text-[10px] text-gray-400 italic px-2">
+                   <p className="text-[0.625rem] text-gray-400 italic px-2">
                      * You will still get a transaction lookup code after the payment succeeds.
                    </p>
                 </div>
@@ -238,7 +238,7 @@ export default function CheckoutButton({
                        </div>
                        <div className="text-left">
                           <div className="font-black text-emerald-900">Intermediary bank transfer</div>
-                          <div className="text-[10px] text-emerald-500 font-bold uppercase">Held until the campaign closes</div>
+                          <div className="text-[0.625rem] text-emerald-500 font-bold uppercase">Held until the campaign closes</div>
                        </div>
                     </div>
                     <div className="w-8 h-8 rounded-full bg-emerald-600/10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition">

@@ -64,7 +64,7 @@ export default function CampaignMediaView({
           </button>
         </div>
 
-        <span className="text-[11px] font-medium text-gray-400 hidden sm:inline px-2">
+        <span className="text-[0.6875rem] font-medium text-gray-400 hidden sm:inline px-2">
           {activeTab === "live" ? "Opening the live stream" : "View campaign photos"}
         </span>
       </div>

@@ -61,7 +61,7 @@ export default function OwnerEditPanel({ isOwner, blocks, besideEye = false }: O
         <div className="mb-2 w-80 max-w-[min(22rem,calc(100vw-5.75rem))] overflow-hidden rounded-3xl border border-pgreen/15 bg-white shadow-xl animate-in fade-in slide-in-from-bottom-2 duration-200">
           <div className="flex items-center justify-between border-b border-gray-100 bg-gray-50/70 px-4 py-2.5">
             <span className="text-xs font-bold text-dblue">Quick edit</span>
-            <span className="text-[11px] font-medium text-gray-500">{blocks.length} items</span>
+            <span className="text-[0.6875rem] font-medium text-gray-500">{blocks.length} items</span>
           </div>
 
           <div className="max-h-[calc(100vh-14rem)] overflow-y-auto p-3 space-y-2.5">
@@ -80,7 +80,7 @@ export default function OwnerEditPanel({ isOwner, blocks, besideEye = false }: O
                         <span className="text-sm font-bold text-dblue truncate">
                           {block.label}
                         </span>
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-pgreen bg-fgreen/10 px-1.5 py-0.5 rounded">
+                        <span className="text-[0.625rem] font-bold uppercase tracking-wider text-pgreen bg-fgreen/10 px-1.5 py-0.5 rounded">
                           Edit now
                         </span>
                       </div>

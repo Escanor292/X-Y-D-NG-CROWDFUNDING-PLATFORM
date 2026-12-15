@@ -93,7 +93,7 @@ export default function AdminModerationPage() {
     <div className="min-h-screen bg-slate-50/50 px-6 py-12">
       <div className="mx-auto max-w-7xl space-y-8">
         <div>
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-red-50 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-red-600">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-red-50 px-3 py-1 text-[0.625rem] font-black uppercase tracking-widest text-red-600">
             <ShieldAlert size={12} /> Moderation
           </div>
           <h1 className="text-4xl font-black text-gray-900">Search and lock content</h1>

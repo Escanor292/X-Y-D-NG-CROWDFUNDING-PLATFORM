@@ -82,7 +82,7 @@ function TransferInner() {
 
       {data.lines && data.lines.length > 1 && (
         <div className="rounded-3xl border bg-white p-5 text-sm">
-          <div className="mb-2 text-[11px] font-bold uppercase text-gray-400">Whole cart · {data.lineCount} items</div>
+          <div className="mb-2 text-[0.6875rem] font-bold uppercase text-gray-400">Whole cart · {data.lineCount} items</div>
           <ul className="space-y-2">
             {data.lines.map((line, index) => (
               <li key={`${index}-${line.title}`} className="flex items-start justify-between gap-3">
@@ -117,7 +117,7 @@ function TransferInner() {
         {rows.map(([label, value, key]) => (
           <div key={key} className="flex items-center justify-between gap-3 border-b border-gray-50 py-2 last:border-0">
             <div>
-              <div className="text-[11px] font-bold uppercase text-gray-400">{label}</div>
+              <div className="text-[0.6875rem] font-bold uppercase text-gray-400">{label}</div>
               <div className="font-semibold text-gray-900">{value}</div>
             </div>
             <button

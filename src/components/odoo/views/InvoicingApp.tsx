@@ -214,7 +214,7 @@ export function InvoicingApp({
                         {inv.paymentMethod}
                       </td>
                       <td className="py-3 px-4 text-center">
-                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 border border-emerald-200">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[0.6875rem] font-semibold text-emerald-700 border border-emerald-200">
                           <CheckCircle className="h-3 w-3" /> {inv.status}
                         </span>
                       </td>
@@ -239,7 +239,7 @@ export function InvoicingApp({
                   <span className="text-gray-400">•</span>
                   <span className="text-xs font-semibold text-gray-800">{entry.ref}</span>
                 </div>
-                <div className="text-[11px] text-gray-400 font-mono">
+                <div className="text-[0.6875rem] text-gray-400 font-mono">
                   {new Date(entry.date).toLocaleString("vi-VN")}
                 </div>
               </div>

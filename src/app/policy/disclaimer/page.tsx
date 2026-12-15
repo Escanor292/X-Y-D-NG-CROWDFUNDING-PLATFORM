@@ -1,7 +1,12 @@
 import Link from "next/link";
 import { PolicyCard, PolicyShell } from "@/components/policy/PolicyShell";
+import { readIntegrationSettings } from "@/lib/integration-settings";
 
-export default function DisclaimerPage() {
+export const dynamic = "force-dynamic";
+
+export default async function DisclaimerPage() {
+  const settings = await readIntegrationSettings();
+  const contact = settings.platformPhone || "hello@fund.fitlhu.com";
   return (
     <PolicyShell
       title="Disclaimer and limitation of responsibility"
@@ -104,8 +109,8 @@ export default function DisclaimerPage() {
       <PolicyCard title="8. Complaints, governing law, contact">
         <p>
           These pages are governed by the law of Vietnam. If something goes wrong, contact us first at{" "}
-          <a href="mailto:hello@fund.fitlhu.com" className="text-pgreen font-bold hover:underline">
-            hello@fund.fitlhu.com
+          <a href={`mailto:${contact}`} className="text-pgreen font-bold hover:underline">
+            {contact}
           </a>{" "}
           with the campaign or transaction code; we answer within three working days. A dispute that cannot be settled
           that way goes to the competent court in Vietnam. The{" "}

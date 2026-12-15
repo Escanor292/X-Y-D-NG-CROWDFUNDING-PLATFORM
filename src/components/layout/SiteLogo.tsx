@@ -4,8 +4,8 @@ import { LAC_HONG_CRANE_PATH, LAC_HONG_LOGO_PATH } from "@/lib/brand-shared";
 function LhuLockup({ size }: { size: "nav" | "footer" }) {
     const plate = size === "footer" ? "rounded-xl bg-white px-2.5 py-1.5" : "";
     const crane = size === "nav" ? "h-9 w-auto sm:h-11" : "h-10 w-auto";
-    const name = size === "nav" ? "text-[13px] tracking-[0.04em] sm:text-sm" : "text-[11px] tracking-[0.03em]";
-    const tag = size === "nav" ? "text-[9px]" : "text-[8px]";
+    const name = size === "nav" ? "text-[0.8125rem] tracking-[0.04em] sm:text-sm" : "text-[0.6875rem] tracking-[0.03em]";
+    const tag = size === "nav" ? "text-[0.5625rem]" : "text-[0.5rem]";
     return (
         <span className={`inline-flex items-center gap-2 ${plate}`}>
             <img src={LAC_HONG_CRANE_PATH} alt="" className={`${crane} object-contain`} />

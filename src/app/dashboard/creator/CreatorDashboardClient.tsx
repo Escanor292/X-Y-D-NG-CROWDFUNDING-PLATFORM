@@ -139,7 +139,7 @@ export default function CreatorDashboardClient({
                 {/* Header Section */}
                 <div className="flex flex-col md:flex-row justify-between items-end gap-8 animate-fade-in-up">
                     <div className="space-y-4">
-                        <div className="inline-flex items-center gap-2 px-3 py-1 bg-pgreen/10 text-pgreen rounded-full text-[10px] font-black uppercase tracking-widest border border-pgreen/20">
+                        <div className="inline-flex items-center gap-2 px-3 py-1 bg-pgreen/10 text-pgreen rounded-full text-[0.625rem] font-black uppercase tracking-widest border border-pgreen/20">
                             <Zap size={12} fill="currentColor" /> {isPro ? "Creator Pro mode" : "Creator mode"}
                         </div>
                         <h1 className="text-5xl md:text-6xl font-black text-gray-900 tracking-tighter leading-none">My campaigns</h1>
@@ -181,7 +181,7 @@ export default function CreatorDashboardClient({
                             <Target size={32} />
                         </div>
                         <div>
-                            <div className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Total raised</div>
+                            <div className="text-[0.625rem] font-black text-gray-400 uppercase tracking-widest mb-1">Total raised</div>
                             <div className="text-2xl font-black text-gray-900">{formatVND(totalRaised)}</div>
                         </div>
                     </div>
@@ -191,7 +191,7 @@ export default function CreatorDashboardClient({
                             <Users size={32} />
                         </div>
                         <div>
-                            <div className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Supporter</div>
+                            <div className="text-[0.625rem] font-black text-gray-400 uppercase tracking-widest mb-1">Supporter</div>
                             <div className="text-2xl font-black text-gray-900">{totalBackers} Backers</div>
                         </div>
                     </div>
@@ -201,7 +201,7 @@ export default function CreatorDashboardClient({
                             <Activity size={32} />
                         </div>
                         <div>
-                            <div className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Live campaigns</div>
+                            <div className="text-[0.625rem] font-black text-gray-400 uppercase tracking-widest mb-1">Live campaigns</div>
                             <div className="text-2xl font-black text-gray-900">{(campaigns || []).filter(c => c.status === "ACTIVE").length} / {(campaigns || []).length}</div>
                         </div>
                     </div>

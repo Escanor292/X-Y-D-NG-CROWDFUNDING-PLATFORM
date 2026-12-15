@@ -93,7 +93,7 @@ export function ColorRevisionList({
                                             {rev.name}
                                         </span>
                                         {isActive && (
-                                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400">
+                                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[0.6875rem] font-bold text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400">
                                                 <CheckCircle className="h-3 w-3" />
                                                 Active
                                             </span>

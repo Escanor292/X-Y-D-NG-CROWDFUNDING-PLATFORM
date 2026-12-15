@@ -42,7 +42,7 @@ export default function ProductGallery({ images, videoUrl }: ProductGalleryProps
           />
         )}
         {videoUrl && (
-          <span className="absolute top-3 left-3 inline-flex items-center gap-1 text-[10px] font-bold text-white bg-black/60 backdrop-blur px-2 py-1 rounded-full">
+          <span className="absolute top-3 left-3 inline-flex items-center gap-1 text-[0.625rem] font-bold text-white bg-black/60 backdrop-blur px-2 py-1 rounded-full">
             <Play size={9} /> VIDEO
           </span>
         )}

@@ -199,7 +199,7 @@ export default function AdminNav({ actions }: AdminNavProps = {}) {
       {/* TIER 2: child tabs shown for the selected group (full width, not cramped) */}
       {activeCluster.subItems.length > 0 && (
         <div className="-mx-1 flex flex-wrap items-center gap-1.5 px-1 pt-1.5 pb-0.5 md:mx-0 md:px-0 border-t border-slate-100 w-full">
-          <span className="text-[10px] font-black uppercase text-slate-400 tracking-wider mr-1 shrink-0">
+          <span className="text-[0.625rem] font-black uppercase text-slate-400 tracking-wider mr-1 shrink-0">
             {activeCluster.label}:
           </span>
           {activeCluster.subItems.map((sub) => {

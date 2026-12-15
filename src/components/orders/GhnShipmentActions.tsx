@@ -154,7 +154,7 @@ export default function GhnShipmentActions({
         </span>
         <div>
           <h4 className="text-sm font-bold text-slate-900">Vận đơn Giao Hàng Nhanh</h4>
-          <p className="text-[11px] text-slate-500">
+          <p className="text-[0.6875rem] text-slate-500">
             Tạo vận đơn thật và đồng bộ trạng thái từ GHN. Cần token, ShopId và người gửi trong{" "}
             <Link href="/dashboard/admin/van-chuyen" className="font-semibold text-emerald-700 hover:underline">
               Admin → Vận chuyển
@@ -194,7 +194,7 @@ export default function GhnShipmentActions({
               ))}
             </ol>
           ) : (
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[0.6875rem] text-slate-500">
               Bấm đồng bộ để lấy các mốc hành trình GHN đã ghi nhận.
             </p>
           )}
@@ -211,7 +211,7 @@ export default function GhnShipmentActions({
           </p>
 
           <div className="grid gap-3 sm:grid-cols-3">
-            <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+            <label className="block text-[0.625rem] font-bold uppercase tracking-wider text-slate-400">
               Tỉnh/Thành GHN
               <select
                 value={provinceId || ""}
@@ -226,7 +226,7 @@ export default function GhnShipmentActions({
                 ))}
               </select>
             </label>
-            <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+            <label className="block text-[0.625rem] font-bold uppercase tracking-wider text-slate-400">
               Quận/Huyện GHN
               <select
                 value={districtId || ""}
@@ -242,7 +242,7 @@ export default function GhnShipmentActions({
                 ))}
               </select>
             </label>
-            <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+            <label className="block text-[0.625rem] font-bold uppercase tracking-wider text-slate-400">
               Phường/Xã GHN
               <select
                 value={wardCode}
@@ -275,7 +275,7 @@ export default function GhnShipmentActions({
           ) : null}
 
           <div className="flex flex-wrap items-end gap-3">
-            <label className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+            <label className="block text-[0.625rem] font-bold uppercase tracking-wider text-slate-400">
               Khối lượng (gram)
               <input
                 value={weightGrams}

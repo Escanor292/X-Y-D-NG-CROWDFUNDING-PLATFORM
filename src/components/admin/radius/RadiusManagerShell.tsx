@@ -131,7 +131,7 @@ export function RadiusManagerShell({ initialActive }: RadiusManagerShellProps) {
                                         <span className="text-sm font-bold text-gray-900 dark:text-white">
                                             {preset.name}
                                         </span>
-                                        <span className="font-mono text-[11px] text-gray-400">
+                                        <span className="font-mono text-[0.6875rem] text-gray-400">
                                             {preset.config.base}px
                                         </span>
                                     </span>
@@ -184,9 +184,9 @@ export function RadiusManagerShell({ initialActive }: RadiusManagerShellProps) {
                                             <span className="text-sm font-bold text-gray-800 dark:text-gray-100">
                                                 {role.label}
                                             </span>
-                                            <p className="text-[11px] text-gray-500 dark:text-gray-400">{role.hint}</p>
+                                            <p className="text-[0.6875rem] text-gray-500 dark:text-gray-400">{role.hint}</p>
                                         </div>
-                                        <label className="flex cursor-pointer items-center gap-1.5 text-[11px] font-semibold text-gray-500 dark:text-gray-400">
+                                        <label className="flex cursor-pointer items-center gap-1.5 text-[0.6875rem] font-semibold text-gray-500 dark:text-gray-400">
                                             <input
                                                 type="checkbox"
                                                 checked={override === null}
@@ -243,7 +243,7 @@ export function RadiusManagerShell({ initialActive }: RadiusManagerShellProps) {
                         </button>
                     </div>
 
-                    <p className="mt-3 flex items-start gap-1.5 text-[11px] text-gray-500 dark:text-gray-400">
+                    <p className="mt-3 flex items-start gap-1.5 text-[0.6875rem] text-gray-500 dark:text-gray-400">
                         <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                         Đang áp dụng: mốc {active.base}px
                         {active.presetId === DEFAULT_RADIUS_CONFIG.presetId ? " (bộ chuẩn)" : ` (bộ ${active.presetId})`}.
@@ -260,7 +260,7 @@ export function RadiusManagerShell({ initialActive }: RadiusManagerShellProps) {
                     <div className="mt-3 overflow-x-auto">
                         <table className="w-full min-w-[520px] text-left text-xs">
                             <thead>
-                                <tr className="border-b border-gray-100 text-[11px] uppercase tracking-wider text-gray-400 dark:border-gray-700">
+                                <tr className="border-b border-gray-100 text-[0.6875rem] uppercase tracking-wider text-gray-400 dark:border-gray-700">
                                     <th className="py-2 pr-3 font-bold">Thành phần</th>
                                     <th className="py-2 pr-3 font-bold">Token</th>
                                     <th className="py-2 pr-3 font-bold">Giá trị</th>
@@ -271,8 +271,8 @@ export function RadiusManagerShell({ initialActive }: RadiusManagerShellProps) {
                                 {guidelines.map((row) => (
                                     <tr key={row.token + row.element} className="border-b border-gray-50 align-top dark:border-gray-800">
                                         <td className="py-2 pr-3 font-semibold text-gray-800 dark:text-gray-100">{row.element}</td>
-                                        <td className="py-2 pr-3 font-mono text-[11px] text-emerald-700 dark:text-emerald-400">{row.token}</td>
-                                        <td className="py-2 pr-3 font-mono text-[11px] font-bold text-gray-700 dark:text-gray-200">{row.value}</td>
+                                        <td className="py-2 pr-3 font-mono text-[0.6875rem] text-emerald-700 dark:text-emerald-400">{row.token}</td>
+                                        <td className="py-2 pr-3 font-mono text-[0.6875rem] font-bold text-gray-700 dark:text-gray-200">{row.value}</td>
                                         <td className="py-2 text-gray-500 dark:text-gray-400">{row.rule}</td>
                                     </tr>
                                 ))}

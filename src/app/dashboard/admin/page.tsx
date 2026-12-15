@@ -192,7 +192,7 @@ export default async function AdminDashboard() {
     <div className="min-h-screen bg-slate-50/50 px-6 py-12">
       <div className="mx-auto w-full max-w-[1720px] space-y-10">
         <div className="space-y-3">
-          <div className="inline-flex items-center gap-2 rounded-full border border-red-100 bg-red-50 px-3 py-1 text-[10px] font-black uppercase tracking-widest text-red-600">
+          <div className="inline-flex items-center gap-2 rounded-full border border-red-100 bg-red-50 px-3 py-1 text-[0.625rem] font-black uppercase tracking-widest text-red-600">
             <ShieldCheck size={12} fill="currentColor" /> Admin Control Panel
           </div>
           <h1 className="text-5xl font-black tracking-tighter text-gray-900">Dashboard</h1>
@@ -220,9 +220,9 @@ export default async function AdminDashboard() {
               <div className={`mb-4 flex h-12 w-12 items-center justify-center rounded-2xl ${s.bg} ${s.color} transition-transform group-hover:scale-110`}>
                 <s.icon size={24} />
               </div>
-              <div className="mb-1 text-[10px] font-black uppercase text-gray-400">{s.label}</div>
+              <div className="mb-1 text-[0.625rem] font-black uppercase text-gray-400">{s.label}</div>
               <div className="mb-1 text-2xl font-black text-gray-900">{s.value}</div>
-              <div className="text-[9px] font-medium text-gray-400">{s.trend}</div>
+              <div className="text-[0.5625rem] font-medium text-gray-400">{s.trend}</div>
             </Link>
           ))}
         </div>
@@ -265,7 +265,7 @@ export default async function AdminDashboard() {
                     <div className="font-bold text-gray-900">{user.name || "Untitled"}</div>
                     <div className="text-xs text-gray-400">{user.email}</div>
                   </div>
-                  <div className={`rounded px-2 py-1 text-[9px] font-black uppercase ${
+                  <div className={`rounded px-2 py-1 text-[0.5625rem] font-black uppercase ${
                     user.role === "ADMIN" ? "bg-red-100 text-red-600" :
                     user.role === "CREATOR" || user.role === "CREATOR_PRO" ? "bg-blue-100 text-blue-600" :
                     "bg-gray-100 text-gray-600"
@@ -296,7 +296,7 @@ export default async function AdminDashboard() {
                     <div className="truncate font-bold text-gray-900">{campaign.title}</div>
                     <div className="text-xs text-gray-400">By {campaign.users.name || "Anonymous"}</div>
                   </div>
-                  <div className={`ml-4 whitespace-nowrap rounded px-2 py-1 text-[9px] font-black uppercase ${
+                  <div className={`ml-4 whitespace-nowrap rounded px-2 py-1 text-[0.5625rem] font-black uppercase ${
                     campaign.status === "ACTIVE" ? "bg-green-100 text-green-600" :
                     campaign.status === "PENDING_REVIEW" ? "bg-amber-100 text-amber-600" :
                     campaign.status === "SUCCESS" ? "bg-blue-100 text-blue-600" :

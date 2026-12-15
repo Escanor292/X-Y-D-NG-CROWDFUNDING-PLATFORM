@@ -56,7 +56,7 @@ function Switch({ on, label, hint, onClick }: { on: boolean; label: string; hint
     >
       <span>
         <span className="block text-sm font-semibold text-gray-800">{label}</span>
-        <span className="mt-0.5 block text-[11px] text-gray-500">{hint}</span>
+        <span className="mt-0.5 block text-[0.6875rem] text-gray-500">{hint}</span>
       </span>
       <span className={`relative mt-0.5 h-7 w-12 shrink-0 rounded-full transition ${on ? "bg-emerald-600" : "bg-gray-300"}`}>
         <span className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition ${on ? "left-6" : "left-1"}`} />
@@ -156,7 +156,7 @@ export default function AdminShippingPage() {
     <div className="min-h-screen bg-slate-50/50 px-6 py-12">
       <div className="mx-auto max-w-3xl space-y-8">
         <div>
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-3 py-1 text-[10px] font-black uppercase tracking-widest text-gray-500">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-3 py-1 text-[0.625rem] font-black uppercase tracking-widest text-gray-500">
             <Truck size={12} /> Vận chuyển
           </div>
           <h1 className="text-4xl font-black tracking-tight text-gray-900">Thiết lập Giao Hàng Nhanh</h1>

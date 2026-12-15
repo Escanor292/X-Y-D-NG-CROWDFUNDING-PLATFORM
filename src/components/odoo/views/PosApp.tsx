@@ -392,7 +392,7 @@ export function PosApp({
 
               <div className="flex items-center gap-3">
                 <div className="text-right">
-                  <label className="block text-[11px] text-gray-600 font-medium mb-1">
+                  <label className="block text-[0.6875rem] text-gray-600 font-medium mb-1">
                     Cash actually counted:
                   </label>
                   <input
@@ -504,7 +504,7 @@ export function PosApp({
                     } ${isOutOfStock ? "opacity-50 cursor-not-allowed" : ""}`}
                   >
                     {inCart && (
-                      <span className="absolute top-2 right-2 h-5 w-5 rounded-full bg-pgreen text-white text-[11px] font-bold flex items-center justify-center shadow">
+                      <span className="absolute top-2 right-2 h-5 w-5 rounded-full bg-pgreen text-white text-[0.6875rem] font-bold flex items-center justify-center shadow">
                         {inCart.qty}
                       </span>
                     )}
@@ -513,12 +513,12 @@ export function PosApp({
                       {p.title}
                     </div>
 
-                    <div className="text-[10px] text-gray-400 font-mono mt-0.5">
+                    <div className="text-[0.625rem] text-gray-400 font-mono mt-0.5">
                       {p.sku || "SKU-STD"}
                     </div>
 
                     {p.campaigns?.title && (
-                      <div className="text-[10px] text-gray-400 truncate mt-0.5">
+                      <div className="text-[0.625rem] text-gray-400 truncate mt-0.5">
                         {p.campaigns.title}
                       </div>
                     )}
@@ -527,7 +527,7 @@ export function PosApp({
                       <div className="text-xs font-bold text-pgreen">
                         {vnd(Number(p.price || 0))}
                       </div>
-                      <div className="text-[10px] text-gray-500">
+                      <div className="text-[0.625rem] text-gray-500">
                         {p.stock !== null ? `Stock: ${p.stock}` : "Available"}
                       </div>
                     </div>
@@ -556,7 +556,7 @@ export function PosApp({
               >
                 <span>{c.label}</span>
                 {c.items.length > 0 && (
-                  <span className={`text-[10px] px-1 rounded-full ${c.id === activeCartId ? "bg-white/20" : "bg-gray-200"}`}>
+                  <span className={`text-[0.625rem] px-1 rounded-full ${c.id === activeCartId ? "bg-white/20" : "bg-gray-200"}`}>
                     {c.items.reduce((s, i) => s + i.qty, 0)}
                   </span>
                 )}
@@ -577,7 +577,7 @@ export function PosApp({
 
           <button
             onClick={handleHoldCart}
-            className="flex items-center gap-1 text-[11px] font-bold text-pgreen hover:underline shrink-0"
+            className="flex items-center gap-1 text-[0.6875rem] font-bold text-pgreen hover:underline shrink-0"
             title="Hold the current order and open a new cart for the next customer"
           >
             <Plus className="h-3 w-3" />
@@ -591,7 +591,7 @@ export function PosApp({
             <div className="flex flex-col items-center justify-center h-48 text-gray-400 text-xs text-center">
               <ShoppingCart className="h-8 w-8 mb-2 stroke-[1.5]" />
               <p>Nothing in {currentCart.label} yet</p>
-              <p className="text-[11px] text-gray-400 mt-0.5">Select an item on the left to add to the order</p>
+              <p className="text-[0.6875rem] text-gray-400 mt-0.5">Select an item on the left to add to the order</p>
             </div>
           ) : (
             cartItems.map((item) => (
@@ -603,7 +603,7 @@ export function PosApp({
                   <div className="text-xs font-semibold text-gray-900 line-clamp-1">
                     {item.title}
                   </div>
-                  <div className="text-[11px] text-pgreen font-bold">
+                  <div className="text-[0.6875rem] text-pgreen font-bold">
                     {vnd(item.price)}
                   </div>
                 </div>
@@ -659,7 +659,7 @@ export function PosApp({
           </form>
 
           {appliedVoucher && (
-            <div className="flex items-center justify-between p-1.5 bg-emerald-50 rounded border border-emerald-200 text-[11px] text-emerald-800 font-semibold">
+            <div className="flex items-center justify-between p-1.5 bg-emerald-50 rounded border border-emerald-200 text-[0.6875rem] text-emerald-800 font-semibold">
               <span className="flex items-center gap-1">
                 <Tag className="h-3 w-3" />
                 Voucher {appliedVoucher.code} ({appliedVoucher.type === "percent" ? `-${appliedVoucher.discount}%` : `-${vnd(appliedVoucher.discount)}`})
@@ -685,7 +685,7 @@ export function PosApp({
             </div>
           )}
 
-          <div className="flex justify-between text-[11px] text-gray-500">
+          <div className="flex justify-between text-[0.6875rem] text-gray-500">
             <span>Member accrual (1%):</span>
             <span className="font-semibold text-emerald-700">+{loyaltyPointsEarned} pts</span>
           </div>
@@ -793,7 +793,7 @@ export function PosApp({
                       <button
                         key={amt}
                         onClick={() => setTenderAmount(amt)}
-                        className="px-2 py-1 rounded bg-white border border-gray-200 text-[11px] font-semibold text-gray-700 hover:bg-gray-100"
+                        className="px-2 py-1 rounded bg-white border border-gray-200 text-[0.6875rem] font-semibold text-gray-700 hover:bg-gray-100"
                       >
                         {vnd(amt)}
                       </button>
@@ -807,7 +807,7 @@ export function PosApp({
                 </div>
               ) : (
                 <div className="flex flex-col items-center justify-center p-3 bg-white rounded-xl border border-emerald-200 text-center">
-                  <p className="text-[11px] text-gray-500 mb-2">
+                  <p className="text-[0.6875rem] text-gray-500 mb-2">
                     The customer scans the VietQR below with a banking app
                   </p>
                   {vietQrUrl && (

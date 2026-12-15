@@ -117,7 +117,7 @@ export default function ProjectsManagementClient({
             {/* Header Section */}
             <div className="flex flex-col md:flex-row justify-between items-end gap-8">
                <div className="space-y-4">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 bg-purple-50 text-purple-600 rounded-full text-[10px] font-black uppercase tracking-widest border border-purple-100">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 bg-purple-50 text-purple-600 rounded-full text-[0.625rem] font-black uppercase tracking-widest border border-purple-100">
                      <FolderKanban size={12} /> Manage projects
                   </div>
                   <h1 className="text-5xl md:text-6xl font-black text-gray-900 tracking-tighter leading-none">My projects</h1>
@@ -140,7 +140,7 @@ export default function ProjectsManagementClient({
                      <FolderKanban size={32} />
                   </div>
                   <div>
-                     <div className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Total Projects</div>
+                     <div className="text-[0.625rem] font-black text-gray-400 uppercase tracking-widest mb-1">Total Projects</div>
                      <div className="text-2xl font-black text-gray-900">{totalProjects}</div>
                   </div>
                </div>
@@ -150,7 +150,7 @@ export default function ProjectsManagementClient({
                      <Target size={32} />
                   </div>
                   <div>
-                     <div className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Total raised</div>
+                     <div className="text-[0.625rem] font-black text-gray-400 uppercase tracking-widest mb-1">Total raised</div>
                      <div className="text-2xl font-black text-gray-900">{formatVND(totalRaised)}</div>
                   </div>
                </div>
@@ -160,7 +160,7 @@ export default function ProjectsManagementClient({
                      <Activity size={32} />
                   </div>
                   <div>
-                     <div className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">Live campaigns</div>
+                     <div className="text-[0.625rem] font-black text-gray-400 uppercase tracking-widest mb-1">Live campaigns</div>
                      <div className="text-2xl font-black text-gray-900">{activeCampaignsCount}</div>
                   </div>
                </div>

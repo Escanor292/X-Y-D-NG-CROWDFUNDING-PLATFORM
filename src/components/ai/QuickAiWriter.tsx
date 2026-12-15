@@ -186,10 +186,10 @@ export default function QuickAiWriter({
                 placeholder={meta.placeholder}
                 className="mt-1 w-full rounded-control border border-line bg-surface px-3 py-2 text-sm text-ink"
               />
-              <span className="mt-1 block text-[11px] font-medium text-muted">{meta.hint}</span>
+              <span className="mt-1 block text-[0.6875rem] font-medium text-muted">{meta.hint}</span>
             </label>
 
-            <p className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[11px] leading-relaxed text-amber-900">
+            <p className="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[0.6875rem] leading-relaxed text-amber-900">
               Lưu ý bảo vệ dữ liệu (Luật 91/2025/QH15): Nội dung sẽ được gửi qua nhà cung cấp AI bên thứ ba ở nước ngoài. Hệ thống tự động che email/SĐT/CCCD, tuy nhiên vui lòng <strong>không nhập số CCCD, mật khẩu, tài khoản ngân hàng hoặc hồ sơ bệnh án</strong>.
             </p>
 
@@ -230,7 +230,7 @@ export default function QuickAiWriter({
 
             {result && (
               <div className="mt-4">
-                <div className="mb-1 text-[11px] font-bold uppercase tracking-wider text-muted">
+                <div className="mb-1 text-[0.6875rem] font-bold uppercase tracking-wider text-muted">
                   Bản nháp {meta.html ? "(HTML)" : "(văn bản)"}
                 </div>
                 <textarea

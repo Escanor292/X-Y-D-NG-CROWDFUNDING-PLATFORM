@@ -134,7 +134,7 @@ function ForgotPasswordContent() {
               <div className="flex items-center gap-2 font-semibold text-[#202124]">
                 <span className="text-xl">M</span>
                 <span>Gmail</span>
-                <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-amber-800">Simulation</span>
+                <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[0.625rem] font-bold uppercase tracking-wide text-amber-800">Simulation</span>
               </div>
               <button type="button" onClick={() => setGmailOpen(false)} className="rounded-full p-1 text-gray-500 hover:bg-gray-100" aria-label="Close">
                 <X size={18} />

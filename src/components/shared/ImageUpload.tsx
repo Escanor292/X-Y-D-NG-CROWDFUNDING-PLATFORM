@@ -136,7 +136,7 @@ export function ImageUpload({ value, onChange, onFile, className, label, capture
             </div>
             <div className="text-center">
               <p className="text-sm font-black uppercase tracking-tighter">Click to take or upload a photo</p>
-              <p className="text-[10px] font-medium opacity-60">PNG, JPG, WEBP (Max 5MB)</p>
+              <p className="text-[0.625rem] font-medium opacity-60">PNG, JPG, WEBP (Max 5MB)</p>
             </div>
           </div>
         )}

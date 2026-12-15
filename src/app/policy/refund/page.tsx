@@ -1,7 +1,12 @@
 import Link from "next/link";
 import { PolicyCard, PolicyShell } from "@/components/policy/PolicyShell";
+import { readIntegrationSettings } from "@/lib/integration-settings";
 
-export default function RefundPolicyPage() {
+export const dynamic = "force-dynamic";
+
+export default async function RefundPolicyPage() {
+  const settings = await readIntegrationSettings();
+  const contact = settings.platformPhone || "hello@fund.fitlhu.com";
   return (
     <PolicyShell
       title="Refund policy"
@@ -93,8 +98,8 @@ export default function RefundPolicyPage() {
             /lookup
           </Link>{" "}
           and contact us at{" "}
-          <a href="mailto:hello@fund.fitlhu.com" className="text-pgreen font-bold hover:underline">
-            hello@fund.fitlhu.com
+          <a href={`mailto:${contact}`} className="text-pgreen font-bold hover:underline">
+            {contact}
           </a>{" "}
           with the order code and the bank slip. We answer within three working days. Related documents:{" "}
           <Link href="/policy/payments" className="text-pgreen font-bold hover:underline">

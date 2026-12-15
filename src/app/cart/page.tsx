@@ -318,7 +318,7 @@ export default function CartPage() {
                         <span className="text-xs font-black uppercase text-amber-900 tracking-wider">
                           Simulation mode is on (whole marketplace)
                         </span>
-                        <span className="text-[10px] font-bold bg-amber-200 text-amber-900 px-2 py-0.5 rounded-full">
+                        <span className="text-[0.625rem] font-bold bg-amber-200 text-amber-900 px-2 py-0.5 rounded-full">
                           Sandbox Active
                         </span>
                       </div>
@@ -349,7 +349,7 @@ export default function CartPage() {
                       <div>
                         <div className="flex items-center gap-2">
                           <span className="text-xs font-bold text-gray-400 uppercase tracking-wider">STORE</span>
-                          <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-100/70 px-2 py-0.5 rounded-md">
+                          <span className="inline-flex items-center gap-1 text-[0.6875rem] font-bold text-emerald-700 bg-emerald-100/70 px-2 py-0.5 rounded-md">
                             <CheckCircle2 size={11} /> KYC verified
                           </span>
                         </div>
@@ -489,21 +489,21 @@ export default function CartPage() {
                   <ShieldCheck className="w-5 h-5 text-pgreen shrink-0 mt-0.5" />
                   <div>
                     <h4 className="text-xs font-bold text-dblue">7-day escrow protection</h4>
-                    <p className="text-[11px] text-gray-500 mt-0.5">Funds held in escrow and released only when the buyer is satisfied.</p>
+                    <p className="text-[0.6875rem] text-gray-500 mt-0.5">Funds held in escrow and released only when the buyer is satisfied.</p>
                   </div>
                 </div>
                 <div className="glass rounded-2xl p-4 border border-white/80 flex items-start gap-3 shadow-xs">
                   <Truck className="w-5 h-5 text-tblue shrink-0 mt-0.5" />
                   <div>
                     <h4 className="text-xs font-bold text-dblue">Linked waybills</h4>
-                    <p className="text-[11px] text-gray-500 mt-0.5">Automatically split Sub-Orders and sync with GHN / Viettel Post.</p>
+                    <p className="text-[0.6875rem] text-gray-500 mt-0.5">Automatically split Sub-Orders and sync with GHN / Viettel Post.</p>
                   </div>
                 </div>
                 <div className="glass rounded-2xl p-4 border border-white/80 flex items-start gap-3 shadow-xs">
                   <CreditCard className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
                   <div>
                     <h4 className="text-xs font-bold text-dblue">Secure Bank Transfer</h4>
-                    <p className="text-[11px] text-gray-500 mt-0.5">Scan the SePay VietQR for the exact amount.</p>
+                    <p className="text-[0.6875rem] text-gray-500 mt-0.5">Scan the SePay VietQR for the exact amount.</p>
                   </div>
                 </div>
               </div>
@@ -649,7 +649,7 @@ export default function CartPage() {
                       Apply
                     </button>
                   </form>
-                  {voucherError && <p className="text-[11px] text-red-600 font-semibold mt-1.5">{voucherError}</p>}
+                  {voucherError && <p className="text-[0.6875rem] text-red-600 font-semibold mt-1.5">{voucherError}</p>}
                   {appliedVoucher && (
                     <div className="mt-2 flex items-center justify-between bg-emerald-50 border border-emerald-200/80 rounded-xl px-3 py-1.5 text-xs font-bold text-emerald-800">
                       <span>Code {appliedVoucher.code}: -{appliedVoucher.discount.toLocaleString("vi-VN")} ₫</span>
@@ -685,7 +685,7 @@ export default function CartPage() {
                   <div className="pt-3 border-t border-gray-200 flex justify-between items-baseline">
                     <div>
                       <span className="text-sm font-black text-dblue block font-display">TOTAL DUE</span>
-                      <span className="text-[10px] text-gray-400 font-normal">Includes VAT & buyer protection fee</span>
+                      <span className="text-[0.625rem] text-gray-400 font-normal">Includes VAT & buyer protection fee</span>
                     </div>
                     <span className="text-2xl font-black text-pgreen font-display">
                       {formatVND(finalTotal)}

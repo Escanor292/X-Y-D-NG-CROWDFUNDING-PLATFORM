@@ -227,10 +227,10 @@ export default function CampaignListView({ campaigns, projects = [] }: CampaignL
                                         <p className="mt-1 line-clamp-2 text-sm text-gray-500">
                                             {extractTextFromDescription(campaign.description)}
                                         </p>
-                                        <p className="mt-1 break-all font-mono text-[11px] text-gray-400">
+                                        <p className="mt-1 break-all font-mono text-[0.6875rem] text-gray-400">
                                             #{campaign.campaignCode}
                                         </p>
-                                        <p className="text-[11px] text-gray-400">{formatDate(campaign.createdAt)}</p>
+                                        <p className="text-[0.6875rem] text-gray-400">{formatDate(campaign.createdAt)}</p>
                                     </div>
                                 </div>
 
@@ -259,7 +259,7 @@ export default function CampaignListView({ campaigns, projects = [] }: CampaignL
                                         size="sm"
                                         showTree={false}
                                     />
-                                    <div className="mt-1 text-[10px] font-black uppercase tracking-widest text-gray-500">
+                                    <div className="mt-1 text-[0.625rem] font-black uppercase tracking-widest text-gray-500">
                                         Goal: {formatVND(campaign.goalAmount)}
                                     </div>
                                 </div>
@@ -344,7 +344,7 @@ export default function CampaignListView({ campaigns, projects = [] }: CampaignL
                                         size="sm"
                                         showTree={false}
                                     />
-                                    <div className="mt-1 text-[10px] font-black uppercase tracking-widest text-gray-500">
+                                    <div className="mt-1 text-[0.625rem] font-black uppercase tracking-widest text-gray-500">
                                         Goal: {formatVND(campaign.goalAmount)}
                                     </div>
                                 </div>

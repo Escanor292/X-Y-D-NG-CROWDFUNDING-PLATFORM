@@ -125,7 +125,7 @@ export function ColorLivePreview({
                                 TU TE FUND
                             </span>
                             <span
-                                className="ml-2 hidden rounded-full px-2 py-0.5 text-[10px] font-bold uppercase md:inline-block"
+                                className="ml-2 hidden rounded-full px-2 py-0.5 text-[0.625rem] font-bold uppercase md:inline-block"
                                 style={{
                                     backgroundColor: `${palette.secondary}20`,
                                     color: palette.primary,
@@ -381,7 +381,7 @@ export function ColorLivePreview({
                                     Button variants & labels
                                 </h5>
                                 {onSelectElement && (
-                                    <span className="text-[10px] font-medium" style={{ color: palette.muted }}>
+                                    <span className="text-[0.625rem] font-medium" style={{ color: palette.muted }}>
                                         Bấm vào từng nút để chỉnh màu ↓
                                     </span>
                                 )}
@@ -467,7 +467,7 @@ export function ColorLivePreview({
                                     type="button"
                                     onClick={() => handlePick("badges")}
                                     title="Bấm để chỉnh màu Nhãn"
-                                    className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold transition hover:opacity-85"
+                                    className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[0.6875rem] font-bold transition hover:opacity-85"
                                     style={{
                                         backgroundColor: palette.badgeInfoBg,
                                         color: palette.badgeInfoText,
@@ -480,7 +480,7 @@ export function ColorLivePreview({
                                     type="button"
                                     onClick={() => handlePick("badges")}
                                     title="Bấm để chỉnh màu Nhãn"
-                                    className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold transition hover:opacity-85"
+                                    className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[0.6875rem] font-bold transition hover:opacity-85"
                                     style={{
                                         backgroundColor: palette.badgeAccentBg,
                                         color: palette.badgeAccentText,
@@ -492,7 +492,7 @@ export function ColorLivePreview({
                                     type="button"
                                     onClick={() => handlePick("badges")}
                                     title="Bấm để chỉnh màu Nhãn"
-                                    className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold transition hover:opacity-85"
+                                    className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[0.6875rem] font-bold transition hover:opacity-85"
                                     style={{
                                         backgroundColor: palette.badgeBrandBg,
                                         color: palette.badgeBrandText,

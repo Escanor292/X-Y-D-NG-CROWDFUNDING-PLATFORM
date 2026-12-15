@@ -251,7 +251,7 @@ export function SalesApp({
                 Revenue, last 7 days
               </h3>
             </div>
-            <span className="text-[11px] text-gray-400">In real time</span>
+            <span className="text-[0.6875rem] text-gray-400">In real time</span>
           </div>
 
           <div className="pt-4 flex items-end justify-between gap-3 h-44">
@@ -259,14 +259,14 @@ export function SalesApp({
               const heightPercent = Math.max(8, Math.round((d.amount / dailyRevenueData.maxAmount) * 100));
               return (
                 <div key={idx} className="flex-1 flex flex-col items-center gap-1 group">
-                  <span className="text-[9px] font-bold text-gray-500 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="text-[0.5625rem] font-bold text-gray-500 opacity-0 group-hover:opacity-100 transition-opacity">
                     {vnd(d.amount)}
                   </span>
                   <div
                     style={{ height: `${heightPercent}%` }}
                     className="w-full max-w-[42px] rounded-t-lg bg-gradient-to-t from-pgreen to-fgreen group-hover:opacity-90 transition-all shadow-sm"
                   ></div>
-                  <span className="text-[10px] font-semibold text-gray-600 mt-1">{d.label}</span>
+                  <span className="text-[0.625rem] font-semibold text-gray-600 mt-1">{d.label}</span>
                 </div>
               );
             })}
@@ -282,7 +282,7 @@ export function SalesApp({
                 Best-selling items
               </h3>
             </div>
-            <span className="text-[11px] text-gray-400">High sales</span>
+            <span className="text-[0.6875rem] text-gray-400">High sales</span>
           </div>
 
           <div className="pt-2 space-y-3 flex-1 flex flex-col justify-center">
@@ -438,7 +438,7 @@ export function SalesApp({
                         <td className="py-3 px-4">
                           <div className="font-medium text-gray-900">{customerName}</div>
                           {order.users?.email && (
-                            <div className="text-[11px] text-gray-400">{order.users.email}</div>
+                            <div className="text-[0.6875rem] text-gray-400">{order.users.email}</div>
                           )}
                         </td>
                         <td className="py-3 px-4">
@@ -446,7 +446,7 @@ export function SalesApp({
                             {order.rewards?.title || order.campaigns?.title || "Support the project"}
                           </div>
                           {order.campaigns?.title && order.rewards?.title && (
-                            <div className="text-[11px] text-gray-400 truncate max-w-xs">
+                            <div className="text-[0.6875rem] text-gray-400 truncate max-w-xs">
                               {order.campaigns.title}
                             </div>
                           )}
@@ -456,34 +456,34 @@ export function SalesApp({
                         </td>
                         <td className="py-3 px-4 text-center">
                           {isSuccess ? (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 border border-emerald-200">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[0.6875rem] font-semibold text-emerald-700 border border-emerald-200">
                               <CheckCircle className="h-3 w-3" /> Paid
                             </span>
                           ) : isPending ? (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-semibold text-amber-700 border border-amber-200">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[0.6875rem] font-semibold text-amber-700 border border-amber-200">
                               <Clock className="h-3 w-3" /> Awaiting transfer
                             </span>
                           ) : (
-                            <span className="inline-flex items-center rounded-full bg-gray-100 px-2 py-0.5 text-[11px] font-medium text-gray-600">
+                            <span className="inline-flex items-center rounded-full bg-gray-100 px-2 py-0.5 text-[0.6875rem] font-medium text-gray-600">
                               {order.status}
                             </span>
                           )}
                         </td>
                         <td className="py-3 px-4 text-center">
                           {order.fulfillmentStatus === "DELIVERED" ? (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 border border-emerald-200">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[0.6875rem] font-semibold text-emerald-700 border border-emerald-200">
                               <PackageCheck className="h-3 w-3" /> Received
                             </span>
                           ) : order.fulfillmentStatus === "SHIPPED" ? (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-blue-700 border border-blue-200">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2 py-0.5 text-[0.6875rem] font-semibold text-blue-700 border border-blue-200">
                               <Truck className="h-3 w-3" /> In transit
                             </span>
                           ) : order.fulfillmentStatus === "PROCESSING" ? (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-purple-50 px-2 py-0.5 text-[11px] font-semibold text-purple-700 border border-purple-200">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-purple-50 px-2 py-0.5 text-[0.6875rem] font-semibold text-purple-700 border border-purple-200">
                               Packing
                             </span>
                           ) : (
-                            <span className="inline-flex items-center rounded-full bg-gray-100 px-2 py-0.5 text-[11px] text-gray-500">
+                            <span className="inline-flex items-center rounded-full bg-gray-100 px-2 py-0.5 text-[0.6875rem] text-gray-500">
                               Preparing
                             </span>
                           )}
@@ -492,7 +492,7 @@ export function SalesApp({
                         <td className="py-3 px-4 text-center" onClick={(e) => e.stopPropagation()}>
                           <button
                             onClick={() => setShippingLabelOrder(order)}
-                            className="inline-flex items-center gap-1 rounded-lg bg-gray-50 hover:bg-emerald-50 hover:text-pgreen border border-gray-200 px-2 py-1 text-[11px] font-semibold text-gray-700 transition"
+                            className="inline-flex items-center gap-1 rounded-lg bg-gray-50 hover:bg-emerald-50 hover:text-pgreen border border-gray-200 px-2 py-1 text-[0.6875rem] font-semibold text-gray-700 transition"
                             title="Print A6 waybill label for the package (Waybill)"
                           >
                             <Printer className="h-3 w-3" />
@@ -502,7 +502,7 @@ export function SalesApp({
                         <td className="py-3 px-4 text-center" onClick={(e) => e.stopPropagation()}>
                           <button
                             onClick={() => setSelectedOrder(order)}
-                            className="inline-flex items-center gap-1 rounded bg-gray-100 hover:bg-pgreen/10 hover:text-pgreen px-2 py-1 text-[11px] font-medium text-gray-700 transition"
+                            className="inline-flex items-center gap-1 rounded bg-gray-100 hover:bg-pgreen/10 hover:text-pgreen px-2 py-1 text-[0.6875rem] font-medium text-gray-700 transition"
                           >
                             <Eye className="h-3 w-3" /> View & message
                           </button>
@@ -560,10 +560,10 @@ export function SalesApp({
                         <div className="text-xs font-medium text-gray-800 mt-1.5 truncate">
                           {order.backerName || order.users?.name || "Retail customer"}
                         </div>
-                        <div className="text-[11px] text-gray-500 truncate mt-0.5">
+                        <div className="text-[0.6875rem] text-gray-500 truncate mt-0.5">
                           {order.rewards?.title || order.campaigns?.title || "Support the project"}
                         </div>
-                        <div className="mt-2 flex items-center justify-between text-[10px]">
+                        <div className="mt-2 flex items-center justify-between text-[0.625rem]">
                           <span className="rounded bg-gray-100 px-1.5 py-0.5 text-gray-600 font-medium">
                             {order.paymentMethod}
                           </span>
@@ -698,7 +698,7 @@ export function SalesApp({
 
                 {/* Chatter Input */}
                 <div className="bg-gray-50 rounded-xl p-3 border border-gray-200 space-y-2">
-                  <div className="flex items-center gap-2 text-[11px]">
+                  <div className="flex items-center gap-2 text-[0.6875rem]">
                     <button
                       type="button"
                       onClick={() => setChatterType("NOTE")}
@@ -750,7 +750,7 @@ export function SalesApp({
                 {/* Chatter History Feed */}
                 <div className="mt-3 space-y-2 max-h-48 overflow-y-auto pr-1">
                   {(!selectedOrder.chatter || selectedOrder.chatter.length === 0) ? (
-                    <div className="py-4 text-center text-[11px] text-gray-400">
+                    <div className="py-4 text-center text-[0.6875rem] text-gray-400">
                       No internal notes for this order yet
                     </div>
                   ) : (
@@ -759,7 +759,7 @@ export function SalesApp({
                         key={note.id}
                         className="p-2.5 rounded-lg border border-gray-100 bg-white text-xs space-y-1 shadow-2xs"
                       >
-                        <div className="flex items-center justify-between text-[11px] text-gray-400">
+                        <div className="flex items-center justify-between text-[0.6875rem] text-gray-400">
                           <span className="font-semibold text-gray-700 flex items-center gap-1">
                             <span className="h-1.5 w-1.5 rounded-full bg-pgreen"></span>
                             {note.authorName}

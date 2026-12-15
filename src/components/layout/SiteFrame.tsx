@@ -14,11 +14,13 @@ export function SiteFrame({
   children,
   logoUrl = null,
   hideWordmark = false,
+  contactEmail = "hello@fund.fitlhu.com",
   banner = null,
 }: {
   children: ReactNode;
   logoUrl?: string | null;
   hideWordmark?: boolean;
+  contactEmail?: string;
   banner?: { message: string; href?: string } | null;
 }) {
   const pathname = usePathname();
@@ -34,7 +36,7 @@ export function SiteFrame({
       <main className={isChat ? "flex-1 overflow-hidden" : "flex-grow"}>
         <ProfileThemeShell>{children}</ProfileThemeShell>
       </main>
-      {!isChat && <FooterNew logoUrl={logoUrl} hideWordmark={hideWordmark} />}
+      {!isChat && <FooterNew logoUrl={logoUrl} hideWordmark={hideWordmark} contactEmail={contactEmail} />}
       <MobileBottomNav />
       <PlatformAssistantGate />
       <BehaviorTracker />

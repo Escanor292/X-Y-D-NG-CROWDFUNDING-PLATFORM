@@ -68,7 +68,7 @@ function ColorInputRow({
   return (
     <div className="space-y-1">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[11px] font-semibold text-gray-700 dark:text-gray-300">
+        <span className="text-[0.6875rem] font-semibold text-gray-700 dark:text-gray-300">
           {label}
         </span>
         <div className="flex items-center gap-1.5">
@@ -76,7 +76,7 @@ function ColorInputRow({
             <button
               type="button"
               onClick={() => onChange("transparent")}
-              className="rounded-md border border-gray-200 px-1.5 py-0.5 text-[10px] font-semibold text-gray-600 transition hover:bg-gray-100 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
+              className="rounded-md border border-gray-200 px-1.5 py-0.5 text-[0.625rem] font-semibold text-gray-600 transition hover:bg-gray-100 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-gray-800"
             >
               Trong suốt
             </button>
@@ -85,7 +85,7 @@ function ColorInputRow({
             <button
               type="button"
               onClick={quickAction.onClick}
-              className="rounded-md border border-primary/30 bg-primary/5 px-1.5 py-0.5 text-[10px] font-semibold text-primary transition hover:bg-primary/10"
+              className="rounded-md border border-primary/30 bg-primary/5 px-1.5 py-0.5 text-[0.625rem] font-semibold text-primary transition hover:bg-primary/10"
             >
               {quickAction.label}
             </button>
@@ -118,7 +118,7 @@ function ColorInputRow({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder="#HEX hoặc rgba()"
-          className="h-8 min-w-0 flex-1 rounded-lg border border-gray-200 bg-white px-2.5 font-mono text-[11px] text-gray-900 outline-none transition focus:border-primary focus:ring-1 focus:ring-primary dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100"
+          className="h-8 min-w-0 flex-1 rounded-lg border border-gray-200 bg-white px-2.5 font-mono text-[0.6875rem] text-gray-900 outline-none transition focus:border-primary focus:ring-1 focus:ring-primary dark:border-gray-700 dark:bg-gray-900 dark:text-gray-100"
         />
       </div>
     </div>
@@ -141,7 +141,7 @@ function ContrastPill({
   return (
     <div className="flex items-center gap-1.5">
       <span
-        className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${
+        className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[0.625rem] font-bold ${
           ok
             ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300"
             : "bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300"
@@ -155,7 +155,7 @@ function ContrastPill({
         <button
           type="button"
           onClick={onAutoFix}
-          className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-800 transition hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-200"
+          className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[0.625rem] font-bold text-amber-800 transition hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/60 dark:text-amber-200"
           title="Tự động chọn màu chữ đen hoặc trắng dễ đọc nhất"
         >
           <Wand2 className="h-2.5 w-2.5" />
@@ -275,7 +275,7 @@ export function ButtonVariantColorEditor({
                 <h4 className="text-sm font-bold text-gray-900 dark:text-white">
                   1. Nút chuyển sắc
                 </h4>
-                <p className="text-[11px] text-gray-500">
+                <p className="text-[0.6875rem] text-gray-500">
                   Dùng cho CTA chính trên Navbar, Hero, Gây quỹ, Mua ngay
                 </p>
               </div>
@@ -312,14 +312,14 @@ export function ButtonVariantColorEditor({
                     gradientForeground: undefined,
                   })
                 }
-                className="text-[11px] font-semibold text-primary hover:underline"
+                className="text-[0.6875rem] font-semibold text-primary hover:underline"
               >
                 Theo pgreen → fgreen
               </button>
             </div>
 
             {isSolidMode && (
-              <div className="rounded-xl border border-blue-200 bg-blue-50/70 px-3 py-2 text-[11px] text-blue-800 dark:border-blue-900 dark:bg-blue-950/40 dark:text-blue-200">
+              <div className="rounded-xl border border-blue-200 bg-blue-50/70 px-3 py-2 text-[0.6875rem] text-blue-800 dark:border-blue-900 dark:bg-blue-950/40 dark:text-blue-200">
                 Đang bật <strong>Chế độ Nút 1 màu</strong> — nút chuyển sắc toàn sàn hiện đang đồng bộ theo màu <em>Nút đặc</em>.
               </div>
             )}
@@ -357,7 +357,7 @@ export function ButtonVariantColorEditor({
                 <h4 className="text-sm font-bold text-gray-900 dark:text-white">
                   2. Nút đặc (Flat)
                 </h4>
-                <p className="text-[11px] text-gray-500">
+                <p className="text-[0.6875rem] text-gray-500">
                   Nút đơn sắc cố định & màu dự phòng khi bật Chế độ 1 màu
                 </p>
               </div>
@@ -383,7 +383,7 @@ export function ButtonVariantColorEditor({
               >
                 Nút đặc
               </button>
-              <span className="text-[10px] text-gray-400">Rê chuột để thử Hover</span>
+              <span className="text-[0.625rem] text-gray-400">Rê chuột để thử Hover</span>
             </div>
 
             <div className="space-y-2.5">
@@ -417,7 +417,7 @@ export function ButtonVariantColorEditor({
                 <h4 className="text-sm font-bold text-gray-900 dark:text-white">
                   3. Nút chính & nút Chọn
                 </h4>
-                <p className="text-[11px] text-gray-500">
+                <p className="text-[0.6875rem] text-gray-500">
                   Dùng cho nút hành động chính, Lưu, Chọn, Xác nhận
                 </p>
               </div>
@@ -458,7 +458,7 @@ export function ButtonVariantColorEditor({
                   Chọn
                 </button>
               </div>
-              <span className="text-[10px] text-gray-400">Hover để thử</span>
+              <span className="text-[0.625rem] text-gray-400">Hover để thử</span>
             </div>
 
             <div className="space-y-2.5">
@@ -494,7 +494,7 @@ export function ButtonVariantColorEditor({
                 <h4 className="text-sm font-bold text-gray-900 dark:text-white">
                   4. Nút phụ (Secondary)
                 </h4>
-                <p className="text-[11px] text-gray-500">
+                <p className="text-[0.6875rem] text-gray-500">
                   Dùng cho hành động phụ, tag nhấn mạnh & thanh tiến độ phụ
                 </p>
               </div>
@@ -525,7 +525,7 @@ export function ButtonVariantColorEditor({
               >
                 Phụ
               </button>
-              <span className="text-[10px] text-gray-400">Hỗ trợ chữ tối/sáng riêng</span>
+              <span className="text-[0.625rem] text-gray-400">Hỗ trợ chữ tối/sáng riêng</span>
             </div>
 
             <div className="space-y-2.5">
@@ -561,7 +561,7 @@ export function ButtonVariantColorEditor({
                 <h4 className="text-sm font-bold text-gray-900 dark:text-white">
                   5. Nút viền (Outline)
                 </h4>
-                <p className="text-[11px] text-gray-500">
+                <p className="text-[0.6875rem] text-gray-500">
                   Dùng cho nút Khám phá, Hủy, Chia sẻ, Đóng hộp thoại & nút phụ có viền
                 </p>
               </div>
@@ -600,7 +600,7 @@ export function ButtonVariantColorEditor({
                 >
                   Viền
                 </button>
-                <span className="text-[11px] text-gray-500">
+                <span className="text-[0.6875rem] text-gray-500">
                   (Rê chuột để xem màu nền Hover)
                 </span>
               </div>
@@ -614,7 +614,7 @@ export function ButtonVariantColorEditor({
                     outlineHoverBg: undefined,
                   })
                 }
-                className="text-[11px] font-semibold text-primary hover:underline"
+                className="text-[0.6875rem] font-semibold text-primary hover:underline"
               >
                 Theo nền & viền bảng màu
               </button>
@@ -660,7 +660,7 @@ export function ButtonVariantColorEditor({
                 <Sparkles className="h-4 w-4 text-primary" />
                 3 Nhóm Nhãn / Huy hiệu (Badges)
               </h4>
-              <p className="text-[11px] text-gray-500">
+              <p className="text-[0.6875rem] text-gray-500">
                 Đồng bộ nhãn trạng thái, nhãn nổi bật và nhãn danh mục trên thẻ chiến dịch, sản phẩm & bảng quản trị
               </p>
             </div>
@@ -670,7 +670,7 @@ export function ButtonVariantColorEditor({
             {/* Badge 1: Info */}
             <div className="space-y-2.5 rounded-xl border border-gray-100 bg-gray-50/70 p-3 dark:border-gray-800 dark:bg-gray-950/50">
               <span
-                className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold"
+                className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[0.6875rem] font-bold"
                 style={{ backgroundColor: resolved.badgeInfoBg, color: resolved.badgeInfoText }}
               >
                 <CheckCircle2 className="h-3 w-3" />
@@ -696,7 +696,7 @@ export function ButtonVariantColorEditor({
             {/* Badge 2: Accent */}
             <div className="space-y-2.5 rounded-xl border border-gray-100 bg-gray-50/70 p-3 dark:border-gray-800 dark:bg-gray-950/50">
               <span
-                className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold"
+                className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[0.6875rem] font-bold"
                 style={{ backgroundColor: resolved.badgeAccentBg, color: resolved.badgeAccentText }}
               >
                 ★ Nổi bật tuần này
@@ -721,7 +721,7 @@ export function ButtonVariantColorEditor({
             {/* Badge 3: Brand */}
             <div className="space-y-2.5 rounded-xl border border-gray-100 bg-gray-50/70 p-3 dark:border-gray-800 dark:bg-gray-950/50">
               <span
-                className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold"
+                className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[0.6875rem] font-bold"
                 style={{ backgroundColor: resolved.badgeBrandBg, color: resolved.badgeBrandText }}
               >
                 🌱 Sinh thái
@@ -754,7 +754,7 @@ export function ButtonVariantColorEditor({
             <h4 className="text-sm font-bold text-gray-900 dark:text-white">
               Ô nhập liệu (Input & Ô số tiền)
             </h4>
-            <p className="text-[11px] text-gray-500">
+            <p className="text-[0.6875rem] text-gray-500">
               Áp dụng cho ô số tiền ủng hộ, ô tìm kiếm & biểu mẫu Input hệ thống
             </p>
           </div>

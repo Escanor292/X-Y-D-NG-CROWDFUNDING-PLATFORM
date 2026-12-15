@@ -43,14 +43,14 @@ export function ProfileBlogCard({ post, isOwner }: ProfileBlogCardProps) {
 
                 {membersOnly && (
                     <div className="absolute top-2 right-2">
-                        <span className="inline-flex items-center gap-1 rounded-lg bg-gray-900 px-2 py-1 text-[8px] font-black uppercase text-white">
+                        <span className="inline-flex items-center gap-1 rounded-lg bg-gray-900 px-2 py-1 text-[0.5rem] font-black uppercase text-white">
                             <Lock size={10} /> Members only
                         </span>
                     </div>
                 )}
                 {isOwner && (
                     <div className="absolute top-2 left-2">
-                        <span className={`px-2 py-1 rounded-lg text-[8px] font-black uppercase ${post.status === 'PUBLISHED'
+                        <span className={`px-2 py-1 rounded-lg text-[0.5rem] font-black uppercase ${post.status === 'PUBLISHED'
                             ? 'bg-green-500 text-white'
                             : post.status === 'DRAFT'
                                 ? 'bg-gray-500 text-white'
@@ -72,7 +72,7 @@ export function ProfileBlogCard({ post, isOwner }: ProfileBlogCardProps) {
                 </h3>
 
                 {/* Date */}
-                <div className="text-[10px] text-gray-400 font-bold uppercase">
+                <div className="text-[0.625rem] text-gray-400 font-bold uppercase">
                     {isOwner ? 'Update: ' : ''}{formatDate(displayDate)}
                 </div>
 

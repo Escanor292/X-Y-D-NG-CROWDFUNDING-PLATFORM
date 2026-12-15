@@ -61,7 +61,7 @@ export default function ShipmentActions({
           </div>
           <div>
             <h4 className="text-sm font-bold text-slate-900">Simulate post office & shipping</h4>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[0.6875rem] text-slate-500">
               Enabled from Admin simulation mode. Click to simulate courier and warehouse progress.
             </p>
           </div>
@@ -137,7 +137,7 @@ export default function ShipmentActions({
       </div>
 
       {currentTrackingNumber && (
-        <p className="text-[11px] text-slate-500 italic">
+        <p className="text-[0.6875rem] text-slate-500 italic">
           * This order already has a tracking number: <strong className="font-mono text-slate-700">{currentTrackingNumber}</strong>. Click "View movement map" above to see the parcel update in real time.
         </p>
       )}

@@ -177,7 +177,7 @@ export function OdooAppLauncher({
                     <Icon className="h-5 w-5" />
                   </div>
                   {app.badge && (
-                    <span className="inline-flex items-center rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-semibold text-emerald-800">
+                    <span className="inline-flex items-center rounded-full bg-emerald-100 px-2 py-0.5 text-[0.625rem] font-semibold text-emerald-800">
                       {app.badge}
                     </span>
                   )}
@@ -186,7 +186,7 @@ export function OdooAppLauncher({
                 <div className="text-sm font-bold text-gray-900 group-hover:text-pgreen transition-colors">
                   {app.name}
                 </div>
-                <div className="text-[11px] font-medium text-gray-400 mt-0.5">
+                <div className="text-[0.6875rem] font-medium text-gray-400 mt-0.5">
                   {app.category}
                 </div>
                 <p className="text-xs text-gray-500 mt-2 line-clamp-2">

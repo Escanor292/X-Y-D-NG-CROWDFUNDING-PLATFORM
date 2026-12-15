@@ -232,7 +232,7 @@ export default function ReportsPage() {
                                             <div className="flex-1">
                                                 <div className="mb-2 flex flex-wrap items-center gap-3">
                                                     <h3 className="font-semibold text-gray-900">{report.targetTitle || report.campaign?.title || "Content"}</h3>
-                                                    <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[10px] font-black uppercase tracking-widest text-gray-500">
+                                                    <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[0.625rem] font-black uppercase tracking-widest text-gray-500">
                                                         {TARGET_LABELS[report.targetType || "CAMPAIGN"] || report.targetType}
                                                     </span>
                                                     <span className={`flex items-center gap-1 text-sm font-semibold ${statusConfig.color}`}>

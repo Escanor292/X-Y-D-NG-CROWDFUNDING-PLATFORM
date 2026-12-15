@@ -98,7 +98,7 @@ export default function WarehouseClient({ items, highlightId }: { items: Warehou
                     {item.cover ? <img src={item.cover} alt="" className="h-full w-full object-cover" /> : <div className="flex h-full items-center justify-center text-pgreen"><TypeIcon category={category} /></div>}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-green-50 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-pgreen">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-green-50 px-2.5 py-1 text-[0.6875rem] font-bold uppercase tracking-wider text-pgreen">
                       <TypeIcon category={category} /> {warehouseCategoryLabel(category)}
                     </span>
                     {item.rewardId ? (

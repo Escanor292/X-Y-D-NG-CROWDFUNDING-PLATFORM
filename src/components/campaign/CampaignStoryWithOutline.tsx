@@ -172,7 +172,7 @@ export default function CampaignStoryWithOutline({ content }: CampaignStoryWithO
                 {hasOutline && (
                     <aside className="hidden md:block w-52 lg:w-56 shrink-0 sticky top-32 self-start">
                         <div className="rounded-2xl bg-white/50 backdrop-blur-xs p-1">
-                            <div className="flex items-center gap-1.5 pb-2 text-[11px] font-bold uppercase tracking-wider text-gray-400">
+                            <div className="flex items-center gap-1.5 pb-2 text-[0.6875rem] font-bold uppercase tracking-wider text-gray-400">
                                 <AlignLeft size={13} className="text-pgreen" />
                                 <span>Story contents</span>
                             </div>

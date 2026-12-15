@@ -99,7 +99,7 @@ export function BrokenLinksPanel({ isPro }: { isPro: boolean }) {
         <div className="space-y-3">
           {links.map((link) => (
             <div key={link.id} className="rounded-2xl border border-amber-100 bg-amber-50/50 px-4 py-3">
-              <div className="text-[10px] font-black uppercase tracking-wider text-amber-700">
+              <div className="text-[0.625rem] font-black uppercase tracking-wider text-amber-700">
                 {TYPE_LABEL[link.type] || link.type}
                 {link.httpStatus ? ` · ${link.httpStatus}` : ""}
               </div>

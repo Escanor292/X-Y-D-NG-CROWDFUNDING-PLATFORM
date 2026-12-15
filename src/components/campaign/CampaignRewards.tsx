@@ -167,7 +167,7 @@ export default function CampaignRewards({
                                             {reward.title}
                                         </h4>
                                         {reward.isPreorder && (
-                                            <span className="mt-2 inline-flex items-center gap-1 rounded-full border border-transparent badge-accent px-2 py-1 text-[11px] font-semibold">
+                                            <span className="mt-2 inline-flex items-center gap-1 rounded-full border border-transparent badge-accent px-2 py-1 text-[0.6875rem] font-semibold">
                                                 Preorder{expectedDelivery ? ` · est. delivery ${new Date(expectedDelivery).toLocaleDateString('vi-VN')}` : ''}
                                             </span>
                                         )}

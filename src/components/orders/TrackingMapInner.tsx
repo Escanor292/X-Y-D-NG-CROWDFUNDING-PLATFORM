@@ -269,7 +269,7 @@ export default function TrackingMapInner({
   return (
     <div className="relative w-full h-full min-h-[360px] rounded-2xl overflow-hidden shadow-inner border border-slate-100">
       <div ref={mapContainerRef} className="w-full h-full" style={{ minHeight: '360px' }} />
-      <div className="absolute top-3 left-3 z-[400] bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-full shadow-sm border border-slate-200/60 text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
+      <div className="absolute top-3 left-3 z-[400] bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-full shadow-sm border border-slate-200/60 text-[0.6875rem] font-bold text-slate-700 flex items-center gap-1.5">
         <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
         {routeSource === 'directions' ? 'Lộ trình theo Goong Directions' : 'Lộ trình dự kiến'}
         {routeSource === 'directions' && routeMeta ? ` · ${routeMeta.km} km · ${routeMeta.minutes} phút` : ''}

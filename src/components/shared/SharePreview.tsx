@@ -63,14 +63,14 @@ export function SharePreview({
     <section className="rounded-2xl border border-emerald-100 bg-emerald-50/40 p-4 sm:p-5">
       <div className="mb-4 flex items-center justify-between gap-3">
         <h3 className="text-sm font-bold text-dblue">Preview on Google and social</h3>
-        <span className="rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-gray-500">Auto-generated</span>
+        <span className="rounded-full bg-white px-2.5 py-1 text-[0.6875rem] font-semibold text-gray-500">Auto-generated</span>
       </div>
 
       <div className="space-y-4">
         <div className="rounded-xl border border-gray-200 bg-white p-4">
           <div className="mb-2 flex items-center justify-between gap-2">
             <p className="text-xs font-semibold text-gray-700">Google</p>
-            <span className="text-[11px] text-gray-400">Search results</span>
+            <span className="text-[0.6875rem] text-gray-400">Search results</span>
           </div>
           <p className="truncate text-xs text-emerald-700">
             {host}
@@ -85,7 +85,7 @@ export function SharePreview({
         <div className="rounded-xl border border-gray-200 bg-white p-4">
           <div className="mb-2 flex items-center justify-between gap-2">
             <p className="text-xs font-semibold text-gray-700">Facebook / Zalo</p>
-            <span className="rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-blue-700">Open Graph</span>
+            <span className="rounded-full bg-blue-50 px-2 py-0.5 text-[0.6875rem] font-semibold text-blue-700">Open Graph</span>
           </div>
           <div className="overflow-hidden rounded-lg border border-gray-200">
             <div className="flex aspect-[1.91/1] items-center justify-center bg-slate-100">
@@ -96,7 +96,7 @@ export function SharePreview({
               )}
             </div>
             <div className="bg-gray-50 px-3 py-2.5">
-              <p className="text-[11px] uppercase tracking-wide text-gray-500">{host}</p>
+              <p className="text-[0.6875rem] uppercase tracking-wide text-gray-500">{host}</p>
               <p className="truncate text-sm font-semibold text-gray-900">{safeTitle}</p>
               <p className="line-clamp-2 text-xs text-gray-500">{safeDescription}</p>
             </div>

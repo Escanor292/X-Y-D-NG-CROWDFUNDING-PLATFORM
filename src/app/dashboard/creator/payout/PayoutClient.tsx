@@ -154,7 +154,7 @@ export default function PayoutClient({
               <Wallet size={16} /> Withdrawable now
             </p>
             <p className="mt-2 text-3xl font-black">{formatVND(balance.withdrawable)}</p>
-            <p className="mt-2 text-[11px] text-emerald-100/80">
+            <p className="mt-2 text-[0.6875rem] text-emerald-100/80">
               {t(
                 `Đã giải ngân ${formatVND(balance.netEarned)}, đã trừ phí nền tảng ${formatVND(balance.platformFee)}.`,
                 `Released ${formatVND(balance.netEarned)} after the ${formatVND(balance.platformFee)} platform fee.`,
@@ -167,7 +167,7 @@ export default function PayoutClient({
               <Clock size={16} /> Held in escrow
             </p>
             <p className="mt-2 text-3xl font-black text-gray-900">{formatVND(balance.heldInEscrow)}</p>
-            <p className="mt-2 text-[11px] text-gray-400">Orders that are packing or inside the 7-day protection window.</p>
+            <p className="mt-2 text-[0.6875rem] text-gray-400">Orders that are packing or inside the 7-day protection window.</p>
           </div>
 
           <div className="rounded-3xl border border-gray-100 bg-white p-7 shadow-soft">
@@ -175,7 +175,7 @@ export default function PayoutClient({
               <Landmark size={16} /> Already transferred
             </p>
             <p className="mt-2 text-3xl font-black text-gray-900">{formatVND(balance.totalPaid)}</p>
-            <p className="mt-2 text-[11px] text-gray-400">
+            <p className="mt-2 text-[0.6875rem] text-gray-400">
               {balance.totalPending > 0
                 ? t(
                     `${formatVND(balance.totalPending)} đang chờ duyệt.`,
@@ -193,7 +193,7 @@ export default function PayoutClient({
             </h2>
 
             <label className="block space-y-1">
-              <span className="text-[11px] font-bold uppercase tracking-wide text-gray-500">Amount (VND)</span>
+              <span className="text-[0.6875rem] font-bold uppercase tracking-wide text-gray-500">Amount (VND)</span>
               <input
                 type="number"
                 min={MIN_PAYOUT}
@@ -209,7 +209,7 @@ export default function PayoutClient({
                     type="button"
                     disabled={preset > balance.withdrawable || preset <= 0}
                     onClick={() => setAmount(preset)}
-                    className="rounded-lg bg-slate-100 px-3 py-1 text-[11px] font-bold text-slate-700 hover:bg-slate-200 disabled:opacity-40"
+                    className="rounded-lg bg-slate-100 px-3 py-1 text-[0.6875rem] font-bold text-slate-700 hover:bg-slate-200 disabled:opacity-40"
                   >
                     {preset === balance.withdrawable ? t("Tất cả", "Everything") : formatVND(preset)}
                   </button>
@@ -221,7 +221,7 @@ export default function PayoutClient({
 
             <div className="grid gap-4 sm:grid-cols-2">
               <label className="block space-y-1">
-                <span className="text-[11px] font-bold uppercase tracking-wide text-gray-500">Bank</span>
+                <span className="text-[0.6875rem] font-bold uppercase tracking-wide text-gray-500">Bank</span>
                 <input
                   value={bankName}
                   onChange={(event) => setBankName(event.target.value)}
@@ -234,12 +234,12 @@ export default function PayoutClient({
                     <option key={bank.bin} value={bank.name} />
                   ))}
                 </datalist>
-                <span className="block text-[10px] text-gray-400">
+                <span className="block text-[0.625rem] text-gray-400">
                   Pick a bank from the list so the admin can scan a pre-filled VietQR for this payout.
                 </span>
               </label>
               <label className="block space-y-1">
-                <span className="text-[11px] font-bold uppercase tracking-wide text-gray-500">Account number</span>
+                <span className="text-[0.6875rem] font-bold uppercase tracking-wide text-gray-500">Account number</span>
                 <input
                   value={bankAccount}
                   onChange={(event) => setBankAccount(event.target.value)}
@@ -251,7 +251,7 @@ export default function PayoutClient({
             </div>
 
             <label className="block space-y-1">
-              <span className="text-[11px] font-bold uppercase tracking-wide text-gray-500">Account holder</span>
+              <span className="text-[0.6875rem] font-bold uppercase tracking-wide text-gray-500">Account holder</span>
               <input
                 value={bankHolder}
                 onChange={(event) => setBankHolder(event.target.value.toUpperCase())}
@@ -261,20 +261,20 @@ export default function PayoutClient({
                 }`}
               />
               {holderMismatch ? (
-                <span className="block rounded-lg bg-amber-50 px-2 py-1.5 text-[10px] font-bold text-amber-900">
+                <span className="block rounded-lg bg-amber-50 px-2 py-1.5 text-[0.625rem] font-bold text-amber-900">
                   {t(
                     `Khác với tên KYC của bạn (${kycName}). Ngân hàng có thể từ chối lệnh chuyển — hãy dùng đúng tên chủ tài khoản.`,
                     `This differs from your KYC name (${kycName}). The bank may reject the transfer — use the exact account holder name.`,
                   )}
                 </span>
               ) : kycName ? (
-                <span className="block text-[10px] text-gray-400">
+                <span className="block text-[0.625rem] text-gray-400">
                   {t("Tên KYC của bạn:", "Your KYC name:")} {kycName}
                 </span>
               ) : null}
             </label>
 
-            <label className="flex items-center gap-2 text-[11px] font-semibold text-gray-600">
+            <label className="flex items-center gap-2 text-[0.6875rem] font-semibold text-gray-600">
               <input
                 type="checkbox"
                 checked={keepAccount}
@@ -285,7 +285,7 @@ export default function PayoutClient({
             </label>
 
             <label className="block space-y-1">
-              <span className="text-[11px] font-bold uppercase tracking-wide text-gray-500">Note (optional)</span>
+              <span className="text-[0.6875rem] font-bold uppercase tracking-wide text-gray-500">Note (optional)</span>
               <input
                 value={note}
                 onChange={(event) => setNote(event.target.value)}
@@ -355,7 +355,7 @@ export default function PayoutClient({
                       </td>
                       <td className="p-3 text-gray-500">{new Date(request.createdAt).toLocaleDateString("vi-VN")}</td>
                       <td className="p-3">
-                        <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${PAYOUT_STATUS_TONE[request.status] || "bg-slate-100 text-slate-700"}`}>
+                        <span className={`rounded-full px-2 py-0.5 text-[0.625rem] font-bold ${PAYOUT_STATUS_TONE[request.status] || "bg-slate-100 text-slate-700"}`}>
                           {PAYOUT_STATUS_LABEL[request.status] || request.status}
                         </span>
                         {request.status === "PENDING" ? (
@@ -363,7 +363,7 @@ export default function PayoutClient({
                             type="button"
                             disabled={busy}
                             onClick={() => void cancelRequest(request)}
-                            className="ml-2 text-[10px] font-bold text-rose-600 underline-offset-2 hover:underline disabled:opacity-50"
+                            className="ml-2 text-[0.625rem] font-bold text-rose-600 underline-offset-2 hover:underline disabled:opacity-50"
                           >
                             Cancel
                           </button>

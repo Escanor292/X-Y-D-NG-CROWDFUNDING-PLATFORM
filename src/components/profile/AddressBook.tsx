@@ -178,7 +178,7 @@ const AddressBook = forwardRef<AddressBookHandle, AddressBookProps>(function Add
                 <input type="checkbox" checked={isPublic} onChange={(event) => setIsPublic(event.target.checked)} />
                 Hiển thị công khai địa chỉ này trên hồ sơ cá nhân
               </label>
-              <p className="text-[11px] text-amber-700 pl-5">
+              <p className="text-[0.6875rem] text-amber-700 pl-5">
                 Cảnh báo quyền riêng tư: chỉ bật nếu đây là địa chỉ cửa hàng/trụ sở công khai, không bật với địa chỉ nhà riêng.
               </p>
             </div>

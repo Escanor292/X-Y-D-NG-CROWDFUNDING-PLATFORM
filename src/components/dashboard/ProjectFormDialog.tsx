@@ -359,7 +359,7 @@ export function ProjectFormDialog({
             <TabsTrigger value="links">
               Links
               {(selectedBlogIds.length > 0 || selectedRewardIds.length > 0) && (
-                <Badge className="ml-2 px-1.5 h-5 min-w-5 text-[10px]">
+                <Badge className="ml-2 px-1.5 h-5 min-w-5 text-[0.625rem]">
                   {selectedBlogIds.length + selectedRewardIds.length}
                 </Badge>
               )}
@@ -566,7 +566,7 @@ export function ProjectFormDialog({
                               background: `linear-gradient(${p.angle}deg, ${p.colors.join(", ")})`,
                             }}
                           />
-                          <span className="absolute inset-x-0 bottom-0 text-center text-[10px] font-bold text-white bg-black/30 py-1 backdrop-blur-sm">
+                          <span className="absolute inset-x-0 bottom-0 text-center text-[0.625rem] font-bold text-white bg-black/30 py-1 backdrop-blur-sm">
                             {p.name}
                           </span>
                         </button>

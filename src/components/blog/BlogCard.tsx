@@ -60,7 +60,7 @@ export function BlogCard({ post }: BlogCardProps) {
               <UgcText className="truncate text-xs text-gray-500" text={post.campaign.title} />
             )}
             {post.lockedForViewer && (
-              <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 text-[11px] font-bold text-amber-800">
+              <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 text-[0.6875rem] font-bold text-amber-800">
                 <Lock className="h-3 w-3" />
                 {locale === 'en' ? 'Members' : 'Hội viên'}
               </span>

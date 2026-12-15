@@ -156,7 +156,7 @@ export default function CampaignQueueClient({ campaigns }: { campaigns: QueueCam
                           <div className="max-w-xs truncate font-bold text-gray-900 hover:text-green-700">{campaign.title}</div>
                           <div className="font-mono text-xs text-gray-400">{campaign.campaignCode}</div>
                           {campaign.fundingModel && (
-                            <div className="mt-1 text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                            <div className="mt-1 text-[0.625rem] font-bold uppercase tracking-wider text-gray-400">
                               {campaign.fundingModel === 'KEEP_IT_ALL' ? 'Keep-It-All' : 'All-or-Nothing'}
                             </div>
                           )}

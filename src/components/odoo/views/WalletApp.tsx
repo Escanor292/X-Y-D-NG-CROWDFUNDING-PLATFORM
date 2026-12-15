@@ -315,7 +315,7 @@ export function WalletApp({ activeSubTab, setActiveSubTab, user }: Props) {
                       <td className="py-3.5 px-4 font-mono font-bold text-gray-900">
                         {pr.requestCode}
                         {pr.isSimulated && (
-                          <span className="ml-2 text-[10px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded font-sans font-bold">
+                          <span className="ml-2 text-[0.625rem] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded font-sans font-bold">
                             Simulation
                           </span>
                         )}
@@ -329,7 +329,7 @@ export function WalletApp({ activeSubTab, setActiveSubTab, user }: Props) {
                       </td>
                       <td className="py-3.5 px-4 font-semibold text-gray-800">{pr.accountName}</td>
                       <td className="py-3.5 px-4">
-                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
+                        <span className="inline-flex items-center gap-1 text-[0.6875rem] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
                           <CheckCircle2 size={12} />
                           Paid out
                         </span>

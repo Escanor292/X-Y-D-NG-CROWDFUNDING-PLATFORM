@@ -1,7 +1,12 @@
 import Link from "next/link";
 import { PolicyCard, PolicyShell } from "@/components/policy/PolicyShell";
+import { readIntegrationSettings } from "@/lib/integration-settings";
 
-export default function CommunityPolicyPage() {
+export const dynamic = "force-dynamic";
+
+export default async function CommunityPolicyPage() {
+  const settings = await readIntegrationSettings();
+  const contact = settings.platformPhone || "hello@fund.fitlhu.com";
   return (
     <PolicyShell
       title="Community rules and moderation"
@@ -93,8 +98,8 @@ export default function CommunityPolicyPage() {
       <PolicyCard title="5. Appeals">
         <p>
           Appeals are open for 30 days. Write to{" "}
-          <a href="mailto:hello@fund.fitlhu.com" className="text-pgreen font-bold hover:underline">
-            hello@fund.fitlhu.com
+          <a href={`mailto:${contact}`} className="text-pgreen font-bold hover:underline">
+            {contact}
           </a>{" "}
           with the campaign or account code and any new evidence. A different moderator takes the case. An appeal does not bring back money already refunded to backers; it only affects the account and the campaign.
         </p>

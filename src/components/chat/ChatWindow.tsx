@@ -890,7 +890,7 @@ export function ChatWindow({
                                                         {renderMessageText(message.text)}
                                                         
                                                         {message.sensitive && isCurrentUser && (
-                                                            <span className="inline-flex ml-2 text-[10px] text-amber-600 bg-amber-50 border border-amber-200 rounded-full px-2 py-0.5 align-middle">🔒 Sensitive</span>
+                                                            <span className="inline-flex ml-2 text-[0.625rem] text-amber-600 bg-amber-50 border border-amber-200 rounded-full px-2 py-0.5 align-middle">🔒 Sensitive</span>
                                                         )}
                                                     </div>
                                                 ) : (
@@ -912,11 +912,11 @@ export function ChatWindow({
 
                                             {/* Timestamp and seen status — outside the chat bubble */}
                                             <div className={cn("flex items-center gap-1 mt-1", isCurrentUser ? "justify-end" : "justify-start")}>
-                                                <p className="text-[10px] text-gray-400">
+                                                <p className="text-[0.625rem] text-gray-400">
                                                     {formatMessageTime(message.createdAt)}
                                                 </p>
                                                 {isCurrentUser && message.readBy?.some(id => id !== currentUserId) && (
-                                                    <span className="text-[10px] text-blue-500 font-medium">Viewed</span>
+                                                    <span className="text-[0.625rem] text-blue-500 font-medium">Viewed</span>
                                                 )}
                                             </div>
 

@@ -150,12 +150,12 @@ export default function SavedAccountsManager() {
                 <p className="text-sm font-bold text-slate-800">
                   {account.bankName} · {account.accountNumber}
                   {account.kind === "WALLET" && (
-                    <span className="ml-2 rounded-full bg-sky-50 px-2 py-0.5 text-[11px] font-bold text-sky-700">
+                    <span className="ml-2 rounded-full bg-sky-50 px-2 py-0.5 text-[0.6875rem] font-bold text-sky-700">
                       Wallet
                     </span>
                   )}
                   {account.isDefault && (
-                    <span className="ml-2 rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-700">
+                    <span className="ml-2 rounded-full bg-emerald-50 px-2 py-0.5 text-[0.6875rem] font-bold text-emerald-700">
                       Default
                     </span>
                   )}
@@ -214,7 +214,7 @@ export default function SavedAccountsManager() {
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
           <label className="block">
-            <span className="mb-1 block text-[11px] font-bold uppercase tracking-wide text-slate-500">
+            <span className="mb-1 block text-[0.6875rem] font-bold uppercase tracking-wide text-slate-500">
               {kind === "WALLET" ? "Wallet" : "Bank"}
             </span>
             <select
@@ -232,7 +232,7 @@ export default function SavedAccountsManager() {
             </select>
           </label>
           <label className="block">
-            <span className="mb-1 block text-[11px] font-bold uppercase tracking-wide text-slate-500">
+            <span className="mb-1 block text-[0.6875rem] font-bold uppercase tracking-wide text-slate-500">
               {kind === "WALLET" ? "Wallet phone or ID" : "Account number"}
             </span>
             <input
@@ -245,7 +245,7 @@ export default function SavedAccountsManager() {
           </label>
           {bankPick === "other" && (
             <label className="block">
-              <span className="mb-1 block text-[11px] font-bold uppercase tracking-wide text-slate-500">
+              <span className="mb-1 block text-[0.6875rem] font-bold uppercase tracking-wide text-slate-500">
                 {kind === "WALLET" ? "Wallet name" : "Bank name"}
               </span>
               <input
@@ -257,7 +257,7 @@ export default function SavedAccountsManager() {
             </label>
           )}
           <label className="block">
-            <span className="mb-1 block text-[11px] font-bold uppercase tracking-wide text-slate-500">
+            <span className="mb-1 block text-[0.6875rem] font-bold uppercase tracking-wide text-slate-500">
               Account holder
             </span>
             <input
@@ -300,7 +300,7 @@ export default function SavedAccountsManager() {
             account
           </button>
         </div>
-        <p className="mt-2 text-[11px] text-slate-500">
+        <p className="mt-2 text-[0.6875rem] text-slate-500">
           Use at least 6 digits for the number, and a holder name with letters only. A wallet has
           no automatic payment rail: the finance team transfers to it by hand.
         </p>

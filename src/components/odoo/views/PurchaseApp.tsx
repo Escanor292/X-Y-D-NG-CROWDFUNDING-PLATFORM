@@ -217,7 +217,7 @@ export function PurchaseApp({
                         <td className="py-3 px-4">
                           <div className="font-semibold text-gray-900">{po.vendorName}</div>
                           {po.vendorPhone && (
-                            <div className="text-[11px] text-gray-400">{po.vendorPhone}</div>
+                            <div className="text-[0.6875rem] text-gray-400">{po.vendorPhone}</div>
                           )}
                         </td>
                         <td className="py-3 px-4">
@@ -230,22 +230,22 @@ export function PurchaseApp({
                         </td>
                         <td className="py-3 px-4 text-center">
                           {isReceived ? (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 border border-emerald-200">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[0.6875rem] font-semibold text-emerald-700 border border-emerald-200">
                               <CheckCircle className="h-3 w-3" /> Received into stock
                             </span>
                           ) : isConfirmed ? (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-blue-700 border border-blue-200">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2.5 py-0.5 text-[0.6875rem] font-semibold text-blue-700 border border-blue-200">
                               <Clock className="h-3 w-3" /> In transit
                             </span>
                           ) : (
-                            <span className="inline-flex items-center rounded-full bg-gray-100 px-2 py-0.5 text-[11px] text-gray-600">
+                            <span className="inline-flex items-center rounded-full bg-gray-100 px-2 py-0.5 text-[0.6875rem] text-gray-600">
                               {po.status}
                             </span>
                           )}
                         </td>
                         <td className="py-3 px-4 text-center">
                           {isReceived ? (
-                            <span className="text-[11px] text-gray-400 font-medium">Finish</span>
+                            <span className="text-[0.6875rem] text-gray-400 font-medium">Finish</span>
                           ) : (
                             <button
                               disabled={receivingPoId === po.id}
@@ -279,7 +279,7 @@ export function PurchaseApp({
                 </div>
                 <div>
                   <h3 className="font-bold text-sm text-gray-900">{vendor.name}</h3>
-                  <span className="inline-block mt-0.5 text-[10px] font-semibold uppercase text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">
+                  <span className="inline-block mt-0.5 text-[0.625rem] font-semibold uppercase text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded">
                     {vendor.category}
                   </span>
                 </div>
@@ -355,7 +355,7 @@ export function PurchaseApp({
                   <button
                     type="button"
                     onClick={handleAddLine}
-                    className="text-pgreen hover:underline font-semibold text-[11px]"
+                    className="text-pgreen hover:underline font-semibold text-[0.6875rem]"
                   >
                     + Add line
                   </button>

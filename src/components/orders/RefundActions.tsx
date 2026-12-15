@@ -61,7 +61,7 @@ function Field({
 }) {
   return (
     <label className="block">
-      <span className="mb-1 block text-[11px] font-bold uppercase tracking-wide text-slate-500">{label}</span>
+      <span className="mb-1 block text-[0.6875rem] font-bold uppercase tracking-wide text-slate-500">{label}</span>
       <input
         value={value}
         onChange={(event) => onChange(event.target.value)}
@@ -206,7 +206,7 @@ export default function RefundActions({
     <section className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500">Refund</h3>
-        <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${
+        <span className={`rounded-full px-2.5 py-1 text-[0.6875rem] font-bold ${
           done ? "bg-emerald-100 text-emerald-800" : inProgress ? "bg-amber-100 text-amber-800" : "bg-white text-slate-600"
         }`}>
           {refundStatusLabel(refundStatus)}
@@ -217,7 +217,7 @@ export default function RefundActions({
 
       {isAdmin && inProgress ? (
         <div className="mt-3 rounded-xl border border-slate-200 bg-white p-3">
-          <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-slate-500">
+          <div className="flex items-center gap-1.5 text-[0.6875rem] font-bold uppercase tracking-wide text-slate-500">
             <Landmark className="h-3.5 w-3.5" /> Transfer the refund to
           </div>
           {payoutAccount ? (
@@ -237,7 +237,7 @@ export default function RefundActions({
             </dl>
           ) : null}
           {payoutAccount && !qrUrl ? (
-            <p className="mt-2 text-[11px] text-slate-500">
+            <p className="mt-2 text-[0.6875rem] text-slate-500">
               No VietQR is available for {payoutAccount.bankName}. Transfer to the account above by hand, then paste the
               bank reference.
             </p>
@@ -247,7 +247,7 @@ export default function RefundActions({
               <a href={qrUrl} target="_blank" rel="noreferrer" className="inline-block">
                 <img src={qrUrl} alt="Refund VietQR" className="h-48 w-48 rounded-lg border border-slate-100" />
               </a>
-              <p className="mt-1 text-[11px] text-slate-500">
+              <p className="mt-1 text-[0.6875rem] text-slate-500">
                 Scan with a banking app. Amount, account and content {refundContent} are already filled in; every
                 Vietnamese bank app reads VietQR, and no fee is charged.
               </p>
@@ -324,7 +324,7 @@ export default function RefundActions({
               {busy === "upload" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <ImagePlus className="h-3.5 w-3.5" />}
               Photos or videos of the item
             </button>
-            <span className="text-[11px] text-slate-400">Up to 6 files. Images 5MB, videos 30MB.</span>
+            <span className="text-[0.6875rem] text-slate-400">Up to 6 files. Images 5MB, videos 30MB.</span>
           </div>
           {files.length > 0 && !requested && (
             <div className="mt-2 flex flex-wrap gap-1">
@@ -333,7 +333,7 @@ export default function RefundActions({
                   key={item.url}
                   type="button"
                   onClick={() => setFiles(files.filter((file) => file.url !== item.url))}
-                  className="inline-flex items-center gap-1 rounded-full bg-white px-2 py-1 text-[11px] text-slate-600"
+                  className="inline-flex items-center gap-1 rounded-full bg-white px-2 py-1 text-[0.6875rem] text-slate-600"
                 >
                   {item.kind === "video" ? "Video" : "Image"} <X className="h-3 w-3" />
                 </button>
@@ -345,7 +345,7 @@ export default function RefundActions({
           </div>
           <div className="mt-3 grid gap-2 sm:grid-cols-2">
             <label className="block">
-              <span className="mb-1 block text-[11px] font-bold uppercase tracking-wide text-slate-500">Bank</span>
+              <span className="mb-1 block text-[0.6875rem] font-bold uppercase tracking-wide text-slate-500">Bank</span>
               <select
                 value={bankPick}
                 onChange={(event) => setBankPick(event.target.value)}
@@ -368,7 +368,7 @@ export default function RefundActions({
               <Field label="Account holder" value={accountHolder} onChange={setAccountHolder} placeholder="NGUYEN VAN A" />
             </div>
           </div>
-          <label className="mt-2 flex items-center gap-2 text-[11px] text-slate-600">
+          <label className="mt-2 flex items-center gap-2 text-[0.6875rem] text-slate-600">
             <input
               type="checkbox"
               checked={keepAccount}

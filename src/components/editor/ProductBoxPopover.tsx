@@ -274,7 +274,7 @@ export function ProductBoxPopover({
                 <div className="flex-1 min-w-0">
                   <div className="text-sm font-semibold text-gray-900 truncate">{product.title}</div>
                   <div className="text-xs text-gray-500 truncate">{formatVND(product.minAmount)}{product.maxAmount ? ` (was ${formatVND(product.maxAmount)})` : ''}{product.campaignTitle ? ` • ${product.campaignTitle}` : ''}</div>
-                  {product.isPreorder && <div className="text-[11px] font-semibold text-amber-700">Preorder{product.deliveryDate ? ` · ships ${new Date(product.deliveryDate).toLocaleDateString('vi-VN')}` : ''}</div>}
+                  {product.isPreorder && <div className="text-[0.6875rem] font-semibold text-amber-700">Preorder{product.deliveryDate ? ` · ships ${new Date(product.deliveryDate).toLocaleDateString('vi-VN')}` : ''}</div>}
                 </div>
                 {selectedId === product.id && <span className="text-pgreen text-xs font-bold">✓ Selected</span>}
               </button>

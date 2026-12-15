@@ -151,7 +151,7 @@ export function FontSelector({
                             }`}
                         >
                             <span>🔤 Phông Tiêu đề</span>
-                            <span className="rounded-md bg-teal-50 px-2 py-0.5 text-[11px] font-semibold text-teal-700 border border-teal-200">
+                            <span className="rounded-md bg-teal-50 px-2 py-0.5 text-[0.6875rem] font-semibold text-teal-700 border border-teal-200">
                                 {currentHeadingFont.label}
                             </span>
                         </button>
@@ -168,7 +168,7 @@ export function FontSelector({
                             }`}
                         >
                             <span>📝 Phông Nội dung</span>
-                            <span className="rounded-md bg-teal-50 px-2 py-0.5 text-[11px] font-semibold text-teal-700 border border-teal-200">
+                            <span className="rounded-md bg-teal-50 px-2 py-0.5 text-[0.6875rem] font-semibold text-teal-700 border border-teal-200">
                                 {currentBodyFont.label}
                             </span>
                         </button>
@@ -240,7 +240,7 @@ export function FontSelector({
 
                 {/* Popular suggestions list */}
                 <div className="space-y-1.5 pt-1">
-                    <div className="text-[11px] font-semibold uppercase tracking-wider text-teal-800">
+                    <div className="text-[0.6875rem] font-semibold uppercase tracking-wider text-teal-800">
                         Phổ biến cho trang cá nhân:
                     </div>
                     <div className="flex flex-wrap gap-1.5">

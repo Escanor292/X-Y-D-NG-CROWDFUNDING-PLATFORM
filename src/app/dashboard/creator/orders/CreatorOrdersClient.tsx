@@ -158,7 +158,7 @@ export default function CreatorOrdersClient({ orders }: { orders: CreatorOrderRo
             { label: "Delivered", value: stats.delivered, icon: CheckCircle2, tone: "text-emerald-800 bg-emerald-50" },
           ].map((card) => (
             <div key={card.label} className={`rounded-2xl border border-gray-100 p-5 shadow-soft ${card.tone}`}>
-              <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide opacity-80">
+              <p className="flex items-center gap-1.5 text-[0.6875rem] font-bold uppercase tracking-wide opacity-80">
                 <card.icon size={14} /> {card.label}
               </p>
               <p className="mt-1 text-2xl font-black">{card.value}</p>
@@ -214,32 +214,32 @@ export default function CreatorOrdersClient({ orders }: { orders: CreatorOrderRo
                     <tr key={order.id} className="transition hover:bg-slate-50/50">
                       <td className="px-5 py-4">
                         <span className="font-mono font-bold text-slate-800">{order.id.slice(0, 10)}…</span>
-                        <p className="mt-0.5 text-[10px] text-gray-400">
+                        <p className="mt-0.5 text-[0.625rem] text-gray-400">
                           {new Date(order.createdAt).toLocaleDateString("vi-VN")}
                         </p>
-                        <p className="max-w-[160px] truncate text-[10px] font-medium text-emerald-700">{order.campaignTitle}</p>
+                        <p className="max-w-[160px] truncate text-[0.625rem] font-medium text-emerald-700">{order.campaignTitle}</p>
                       </td>
                       <td className="min-w-[190px] px-5 py-4">
                         <span className="block font-bold text-gray-900">{order.rewardTitle}</span>
-                        <span className="text-[11px] text-gray-500">x{order.quantity}</span>
+                        <span className="text-[0.6875rem] text-gray-500">x{order.quantity}</span>
                       </td>
                       <td className="max-w-[240px] px-5 py-4">
                         <p className="font-semibold text-slate-900">
                           {order.recipientName} • <span className="font-mono text-gray-500">{order.phone}</span>
                         </p>
-                        <p className="mt-0.5 truncate text-[11px] text-gray-500" title={order.address}>
+                        <p className="mt-0.5 truncate text-[0.6875rem] text-gray-500" title={order.address}>
                           {order.address}
                         </p>
                       </td>
                       <td className="whitespace-nowrap px-5 py-4 font-black text-slate-900">
                         {formatVND(order.amount)}
-                        <span className="block text-[10px] font-normal text-gray-400">
+                        <span className="block text-[0.625rem] font-normal text-gray-400">
                           {order.isCod ? "Collect on delivery" : "Paid into escrow"}
                         </span>
                       </td>
                       <td className="px-5 py-4">
                         <span
-                          className={`inline-flex rounded-full px-2.5 py-1 text-[10px] font-bold ${
+                          className={`inline-flex rounded-full px-2.5 py-1 text-[0.625rem] font-bold ${
                             order.fulfillmentStatus === "DELIVERED"
                               ? "bg-emerald-50 text-emerald-700"
                               : order.fulfillmentStatus === "SHIPPED"
@@ -250,7 +250,7 @@ export default function CreatorOrdersClient({ orders }: { orders: CreatorOrderRo
                           {fulfillmentLabel(order.fulfillmentStatus)}
                         </span>
                         {order.trackingNumber ? (
-                          <p className="mt-1 font-mono text-[10px] font-semibold text-gray-600">
+                          <p className="mt-1 font-mono text-[0.625rem] font-semibold text-gray-600">
                             {order.carrier}: {order.trackingNumber}
                           </p>
                         ) : null}
@@ -294,7 +294,7 @@ export default function CreatorOrdersClient({ orders }: { orders: CreatorOrderRo
             </div>
 
             <label className="block space-y-1">
-              <span className="text-[11px] font-bold uppercase tracking-wide text-gray-500">Carrier</span>
+              <span className="text-[0.6875rem] font-bold uppercase tracking-wide text-gray-500">Carrier</span>
               <select
                 value={carrier}
                 onChange={(event) => setCarrier(event.target.value)}
@@ -309,7 +309,7 @@ export default function CreatorOrdersClient({ orders }: { orders: CreatorOrderRo
             </label>
 
             <label className="block space-y-1">
-              <span className="text-[11px] font-bold uppercase tracking-wide text-gray-500">Tracking number</span>
+              <span className="text-[0.6875rem] font-bold uppercase tracking-wide text-gray-500">Tracking number</span>
               <input
                 value={tracking}
                 onChange={(event) => setTracking(event.target.value)}
@@ -318,7 +318,7 @@ export default function CreatorOrdersClient({ orders }: { orders: CreatorOrderRo
               />
             </label>
 
-            <p className="rounded-xl bg-slate-50 p-3 text-[11px] text-slate-600">
+            <p className="rounded-xl bg-slate-50 p-3 text-[0.6875rem] text-slate-600">
               Only the carrier hand-off is recorded here. The order is marked delivered by the backer or by the escrow timer,
               and the money is released by the platform at that point.
             </p>

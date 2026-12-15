@@ -58,7 +58,7 @@ export default function TrackingMapModal({ isOpen, onClose, data, goongMaptilesK
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="text-xl font-bold text-slate-900">Delivery route</h2>
-                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">
+                <span className="px-2.5 py-0.5 rounded-full text-[0.6875rem] font-bold bg-emerald-100 text-emerald-800">
                   {data.shippingProvider}
                 </span>
               </div>
@@ -95,7 +95,7 @@ export default function TrackingMapModal({ isOpen, onClose, data, goongMaptilesK
             ) : (
               <span className="italic text-slate-400">Creating postal tracking number</span>
             )}
-            {copied && <span className="text-[11px] text-emerald-600 font-semibold">Copied!</span>}
+            {copied && <span className="text-[0.6875rem] text-emerald-600 font-semibold">Copied!</span>}
           </div>
 
           <div className="flex items-center gap-1.5 text-slate-600 max-w-sm truncate" title={data.shippingAddress || undefined}>
@@ -116,7 +116,7 @@ export default function TrackingMapModal({ isOpen, onClose, data, goongMaptilesK
                 goongMaptilesKey={goongMaptilesKey}
               />
             </div>
-            <p className="text-[11px] text-slate-400 mt-2 text-center flex items-center justify-center gap-1">
+            <p className="text-[0.6875rem] text-slate-400 mt-2 text-center flex items-center justify-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
               Live map of sorting and transit hubs from the carrier
             </p>
@@ -171,7 +171,7 @@ export default function TrackingMapModal({ isOpen, onClose, data, goongMaptilesK
                         <span className={`text-sm font-bold ${isActive || isSelected ? (isReturn ? 'text-amber-800' : 'text-emerald-800') : isCompleted ? 'text-slate-800' : 'text-slate-400'}`}>
                           {cp.title}
                         </span>
-                        <span className="text-[11px] text-slate-400 whitespace-nowrap">{cp.time}</span>
+                        <span className="text-[0.6875rem] text-slate-400 whitespace-nowrap">{cp.time}</span>
                       </div>
 
                       <div className="text-xs text-slate-600 flex items-center gap-1 font-medium">

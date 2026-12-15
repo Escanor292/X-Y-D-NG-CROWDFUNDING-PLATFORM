@@ -575,7 +575,7 @@ export function ProfileTabs({
                                                                         {campaign.title}
                                                                     </div>
                                                                     {reward.isPreorder && (
-                                                                        <div className="mt-1 text-[11px] font-semibold text-amber-700">
+                                                                        <div className="mt-1 text-[0.6875rem] font-semibold text-amber-700">
                                                                             Pre-order{reward.deliveryDate ? ` · expected delivery ${new Date(reward.deliveryDate).toLocaleDateString('vi-VN')}` : ''}
                                                                         </div>
                                                                     )}

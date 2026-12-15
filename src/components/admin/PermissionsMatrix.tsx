@@ -90,7 +90,7 @@ export function PermissionsMatrix({
     <div className="space-y-6 pb-28">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-gray-900 px-3 py-1 text-[10px] font-black uppercase tracking-[0.2em] text-white">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-gray-900 px-3 py-1 text-[0.625rem] font-black uppercase tracking-[0.2em] text-white">
             <KeyRound size={12} /> Bitfield
           </div>
           <h1 className="text-2xl font-black tracking-tight text-gray-900 md:text-4xl">Account permissions</h1>
@@ -126,7 +126,7 @@ export function PermissionsMatrix({
           const tone = COLOR[type.color] || COLOR.slate;
           return (
             <div key={type.key} className="rounded-3xl border border-gray-100 bg-white p-4 shadow-sm">
-              <div className={cn("inline-flex rounded-full px-2.5 py-1 text-[10px] font-black uppercase tracking-wider", tone.chip)}>
+              <div className={cn("inline-flex rounded-full px-2.5 py-1 text-[0.625rem] font-black uppercase tracking-wider", tone.chip)}>
                 {type.label}
               </div>
               <div className="mt-3 text-3xl font-black text-gray-900">
@@ -134,7 +134,7 @@ export function PermissionsMatrix({
                 <span className="text-base font-bold text-gray-300">/{permissions.length}</span>
               </div>
               <div className="mt-1 text-xs text-gray-400">{type.hint}</div>
-              <div className="mt-2 font-mono text-[10px] text-gray-400">bitfield {draft[type.key].toString(2).padStart(8, "0")} · 0x{draft[type.key].toString(16).toUpperCase()}</div>
+              <div className="mt-2 font-mono text-[0.625rem] text-gray-400">bitfield {draft[type.key].toString(2).padStart(8, "0")} · 0x{draft[type.key].toString(16).toUpperCase()}</div>
             </div>
           );
         })}
@@ -145,13 +145,13 @@ export function PermissionsMatrix({
           <table className="min-w-[920px] w-full border-separate border-spacing-0">
             <thead>
               <tr>
-                <th className="sticky left-0 z-20 bg-white px-6 py-4 text-left text-[11px] font-black uppercase tracking-widest text-gray-400">
+                <th className="sticky left-0 z-20 bg-white px-6 py-4 text-left text-[0.6875rem] font-black uppercase tracking-widest text-gray-400">
                   Permission
                 </th>
                 {accountTypes.map((type) => {
                   const tone = COLOR[type.color] || COLOR.slate;
                   return (
-                    <th key={type.key} className={cn("px-3 py-4 text-center text-[11px] font-black uppercase tracking-widest", tone.head)}>
+                    <th key={type.key} className={cn("px-3 py-4 text-center text-[0.6875rem] font-black uppercase tracking-widest", tone.head)}>
                       {type.label}
                     </th>
                   );
@@ -165,7 +165,7 @@ export function PermissionsMatrix({
                 return (
                   <Fragment key={group.key}>
                     <tr>
-                      <td colSpan={accountTypes.length + 1} className="bg-slate-50 px-6 py-2 text-[11px] font-black uppercase tracking-[0.18em] text-slate-500">
+                      <td colSpan={accountTypes.length + 1} className="bg-slate-50 px-6 py-2 text-[0.6875rem] font-black uppercase tracking-[0.18em] text-slate-500">
                         {group.label}
                       </td>
                     </tr>
@@ -174,7 +174,7 @@ export function PermissionsMatrix({
                         <td className="sticky left-0 z-10 border-t border-gray-100 bg-white px-6 py-4 group-hover:bg-slate-50/80">
                           <div className="font-bold text-gray-900">{perm.label}</div>
                           <div className="mt-0.5 text-xs text-gray-400">{perm.description}</div>
-                          <div className="mt-1 font-mono text-[10px] text-gray-300">bit {perm.bit} · {perm.key}</div>
+                          <div className="mt-1 font-mono text-[0.625rem] text-gray-300">bit {perm.bit} · {perm.key}</div>
                         </td>
                         {accountTypes.map((type) => {
                           const on = hasBit(draft[type.key], perm.key);
@@ -203,7 +203,7 @@ export function PermissionsMatrix({
                                   {locked ? <Lock size={11} className="text-gray-400" /> : null}
                                 </span>
                               </button>
-                              {changed && <div className="mt-1 text-[9px] font-bold uppercase tracking-wider text-amber-500">differs from default</div>}
+                              {changed && <div className="mt-1 text-[0.5625rem] font-bold uppercase tracking-wider text-amber-500">differs from default</div>}
                             </td>
                           );
                         })}

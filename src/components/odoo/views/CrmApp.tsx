@@ -170,7 +170,7 @@ export function CrmApp({
                       <h3 className="text-xs font-bold text-gray-800 uppercase tracking-wider">
                         {col.label}
                       </h3>
-                      <div className="text-[11px] font-bold text-pgreen mt-0.5">
+                      <div className="text-[0.6875rem] font-bold text-pgreen mt-0.5">
                         {vnd(colAmount)}
                       </div>
                     </div>
@@ -192,7 +192,7 @@ export function CrmApp({
                           {vnd(opp.expectedRevenue)}
                         </div>
 
-                        <div className="pt-2 border-t border-gray-100 text-[11px] text-gray-600 space-y-1">
+                        <div className="pt-2 border-t border-gray-100 text-[0.6875rem] text-gray-600 space-y-1">
                           <div className="font-medium text-gray-900">{opp.customerName}</div>
                           {opp.phone && <div className="text-gray-400">{opp.phone}</div>}
                         </div>
@@ -202,7 +202,7 @@ export function CrmApp({
                             <button
                               disabled={updatingOppId === opp.id}
                               onClick={() => handleAdvanceStage(opp.id, opp.stage)}
-                              className="inline-flex items-center gap-1 rounded bg-pgreen/10 hover:bg-pgreen hover:text-white px-2 py-1 text-[10px] font-bold text-pgreen transition disabled:opacity-50"
+                              className="inline-flex items-center gap-1 rounded bg-pgreen/10 hover:bg-pgreen hover:text-white px-2 py-1 text-[0.625rem] font-bold text-pgreen transition disabled:opacity-50"
                             >
                               <span>Next stage</span>
                               <ChevronRight className="h-3 w-3" />
@@ -248,7 +248,7 @@ export function CrmApp({
                         <div className="font-bold text-sm text-gray-900">
                           {customer.name || "Anonymous user"}
                         </div>
-                        <span className="inline-block mt-0.5 rounded bg-gray-100 px-1.5 py-0.5 text-[10px] font-semibold text-gray-600 uppercase">
+                        <span className="inline-block mt-0.5 rounded bg-gray-100 px-1.5 py-0.5 text-[0.625rem] font-semibold text-gray-600 uppercase">
                           {customer.role || "BACKER"}
                         </span>
                       </div>
@@ -266,7 +266,7 @@ export function CrmApp({
                         <span>{customer.phone}</span>
                       </div>
                     )}
-                    <div className="flex items-center gap-2 text-gray-400 text-[11px]">
+                    <div className="flex items-center gap-2 text-gray-400 text-[0.6875rem]">
                       <Calendar className="h-3.5 w-3.5 shrink-0" />
                       <span>Joined: {new Date(customer.createdAt).toLocaleDateString("en-GB")}</span>
                     </div>

@@ -114,7 +114,7 @@ export default function AdminIntegrationPage() {
       <div className="mx-auto max-w-3xl space-y-8">
         <div className="flex items-center justify-between">
           <div>
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-3 py-1 text-[10px] font-black uppercase tracking-widest text-gray-500">
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-3 py-1 text-[0.625rem] font-black uppercase tracking-widest text-gray-500">
               <Settings size={12} /> Integration settings
             </div>
             <h1 className="text-4xl font-black tracking-tight text-gray-900">Tích hợp & thông tin pháp nhân</h1>

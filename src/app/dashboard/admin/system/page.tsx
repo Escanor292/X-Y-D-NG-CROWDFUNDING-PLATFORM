@@ -25,7 +25,7 @@ type SettingsPayload = {
 
 function StatusPill({ ok, okLabel, offLabel }: { ok: boolean; okLabel: string; offLabel: string }) {
   return (
-    <span className={`rounded-full px-2.5 py-1 text-[10px] font-black uppercase tracking-wider ${ok ? "bg-emerald-100 text-emerald-800" : "bg-gray-100 text-gray-500"
+    <span className={`rounded-full px-2.5 py-1 text-[0.625rem] font-black uppercase tracking-wider ${ok ? "bg-emerald-100 text-emerald-800" : "bg-gray-100 text-gray-500"
       }`}>
       {ok ? okLabel : offLabel}
     </span>
@@ -155,7 +155,7 @@ export default function AdminSystemPage() {
     <div className="min-h-screen bg-slate-50/50 px-6 py-12">
       <div className="mx-auto max-w-3xl space-y-8">
         <div>
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-3 py-1 text-[10px] font-black uppercase tracking-widest text-gray-500">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-3 py-1 text-[0.625rem] font-black uppercase tracking-widest text-gray-500">
             <Settings size={12} /> System admin
           </div>
           <h1 className="text-4xl font-black tracking-tight text-gray-900">Platform settings</h1>

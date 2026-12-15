@@ -124,7 +124,7 @@ export default function LiveCommerceSection({
               <div className="text-xs font-semibold leading-tight">
                 <span className="text-white">{activeAlert.name}</span> vừa ủng hộ{" "}
                 <span className="font-black text-emerald-300">{formatVND(activeAlert.amount)}</span>
-                <span className="mt-0.5 block text-[11px] font-medium text-emerald-200/80">
+                <span className="mt-0.5 block text-[0.6875rem] font-medium text-emerald-200/80">
                   {activeAlert.rewardTitle ? `kèm quà: ${activeAlert.rewardTitle}` : "ủng hộ không kèm quà"}
                 </span>
               </div>
@@ -142,14 +142,14 @@ export default function LiveCommerceSection({
             </span>
             <div>
               <h3 className="text-sm font-bold text-gray-900">Bình luận trực tiếp</h3>
-              <p className="text-[11px] text-gray-500">
+              <p className="text-[0.6875rem] text-gray-500">
                 {donations.length > 0
                   ? `${donations.length} khoản ủng hộ gần nhất đang chạy trên màn hình live`
                   : "Chưa có khoản ủng hộ nào được ghi nhận"}
               </p>
             </div>
           </div>
-          <span className="rounded-full bg-gray-100 px-2.5 py-1 text-[10px] font-bold uppercase text-gray-500">
+          <span className="rounded-full bg-gray-100 px-2.5 py-1 text-[0.625rem] font-bold uppercase text-gray-500">
             {comments.length} bình luận
           </span>
         </div>
@@ -160,7 +160,7 @@ export default function LiveCommerceSection({
           ) : (
             comments.map((comment) => (
               <div key={comment.id} className="flex items-start gap-2 rounded-xl bg-gray-50/70 px-3 py-2">
-                <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center overflow-hidden rounded-full bg-emerald-100 text-[10px] font-black text-emerald-700">
+                <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center overflow-hidden rounded-full bg-emerald-100 text-[0.625rem] font-black text-emerald-700">
                   {comment.avatar ? (
                     <img src={comment.avatar} alt="" className="h-full w-full object-cover" />
                   ) : (
@@ -168,7 +168,7 @@ export default function LiveCommerceSection({
                   )}
                 </span>
                 <div className="min-w-0">
-                  <div className="flex items-center gap-2 text-[11px] text-gray-500">
+                  <div className="flex items-center gap-2 text-[0.6875rem] text-gray-500">
                     <span className="font-bold text-gray-700">{comment.name}</span>
                     <span>{clockLabel(comment.createdAt)}</span>
                   </div>
@@ -229,7 +229,7 @@ export default function LiveCommerceSection({
             <div className="rounded-xl border-2 border-emerald-500/60 bg-gradient-to-r from-emerald-50/50 to-white p-4 mb-4">
               <div className="flex items-start justify-between gap-4">
                 <div className="space-y-1">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-black uppercase tracking-wider">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[0.625rem] font-black uppercase tracking-wider">
                     <Sparkles className="w-3 h-3" />
                     Pinned for sale on Live
                   </div>
@@ -239,7 +239,7 @@ export default function LiveCommerceSection({
                 <div className="text-right shrink-0">
                   <div className="text-lg font-black text-emerald-600">{formatVND(pinnedReward.minAmount)}</div>
                   {typeof pinnedReward.currentStock === "number" && (
-                    <div className="text-[10px] font-medium text-gray-500">
+                    <div className="text-[0.625rem] font-medium text-gray-500">
                       Left: {pinnedReward.currentStock} spots
                     </div>
                   )}
@@ -251,7 +251,7 @@ export default function LiveCommerceSection({
           {/* Other Rewards Selector */}
           {rewards.length > 1 && (
             <div className="space-y-2">
-              <div className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
+              <div className="text-[0.6875rem] font-bold uppercase tracking-wider text-gray-400">
                 Other reward tiers in this campaign:
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2">

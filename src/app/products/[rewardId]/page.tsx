@@ -402,7 +402,7 @@ export default async function ProductDetailPage({
                       </div>
                       <div>
                         <div className="text-xs font-bold text-gray-900">{title}</div>
-                        <div className="text-[11px] text-gray-500">{sub}</div>
+                        <div className="text-[0.6875rem] text-gray-500">{sub}</div>
                       </div>
                     </div>
                   ))}
@@ -615,7 +615,7 @@ export default async function ProductDetailPage({
                     </div>
                     <div>
                       <div className="text-xs font-bold text-gray-900">{title}</div>
-                      <div className="text-[11px] text-gray-500">{sub}</div>
+                      <div className="text-[0.6875rem] text-gray-500">{sub}</div>
                     </div>
                   </div>
                 ))}

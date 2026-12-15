@@ -259,7 +259,7 @@ export default function ProductsMarketplaceClient({
               <button
                 type="button"
                 onClick={() => setSelectedTag("")}
-                className={`px-3 py-1 rounded-full text-[11px] font-bold whitespace-nowrap ${
+                className={`px-3 py-1 rounded-full text-[0.6875rem] font-bold whitespace-nowrap ${
                   !selectedTag ? "bg-dblue text-white" : "bg-white text-gray-500 border border-gray-200"
                 }`}
               >
@@ -270,7 +270,7 @@ export default function ProductsMarketplaceClient({
                   key={tag}
                   type="button"
                   onClick={() => setSelectedTag(selectedTag === tag ? "" : tag)}
-                  className={`px-3 py-1 rounded-full text-[11px] font-bold whitespace-nowrap ${
+                  className={`px-3 py-1 rounded-full text-[0.6875rem] font-bold whitespace-nowrap ${
                     selectedTag === tag ? "bg-pgreen text-white" : "bg-white text-gray-600 border border-gray-200 hover:border-pgreen hover:text-pgreen"
                   }`}
                 >

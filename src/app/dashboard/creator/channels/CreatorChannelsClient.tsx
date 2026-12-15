@@ -146,7 +146,7 @@ export default function CreatorChannelsClient({ user, campaigns }: Props) {
 
         {/* Header Title */}
         <div className="space-y-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-pgreen/10 text-pgreen rounded-full text-[10px] font-black uppercase tracking-widest border border-pgreen/20">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-pgreen/10 text-pgreen rounded-full text-[0.625rem] font-black uppercase tracking-widest border border-pgreen/20">
             <Globe size={12} /> Multi-channel selling for every Creator and Creator Pro
           </div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-gray-900 tracking-tight font-display">
@@ -171,7 +171,7 @@ export default function CreatorChannelsClient({ user, campaigns }: Props) {
                   <span className="text-xs font-black uppercase text-amber-900 tracking-wider">
                     Simulation mode is on (Creator Sandbox)
                   </span>
-                  <span className="text-[10px] font-bold bg-amber-200 text-amber-950 px-2 py-0.5 rounded-full">
+                  <span className="text-[0.625rem] font-bold bg-amber-200 text-amber-950 px-2 py-0.5 rounded-full">
                     Ready to test
                   </span>
                 </div>
@@ -214,7 +214,7 @@ export default function CreatorChannelsClient({ user, campaigns }: Props) {
                 <div className="w-10 h-10 rounded-2xl bg-emerald-50 text-pgreen flex items-center justify-center font-bold text-lg">
                   T
                 </div>
-                <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 flex items-center gap-1 border border-emerald-100">
+                <span className="text-[0.6875rem] font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 flex items-center gap-1 border border-emerald-100">
                   <CheckCircle2 size={12} /> Active
                 </span>
               </div>
@@ -251,7 +251,7 @@ export default function CreatorChannelsClient({ user, campaigns }: Props) {
                 <div className="w-10 h-10 rounded-2xl bg-violet-50 text-violet-600 flex items-center justify-center">
                   <Globe size={20} />
                 </div>
-                <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-violet-50 text-violet-700 flex items-center gap-1 border border-violet-100">
+                <span className="text-[0.6875rem] font-bold px-2.5 py-1 rounded-full bg-violet-50 text-violet-700 flex items-center gap-1 border border-violet-100">
                   <CheckCircle2 size={12} /> SSL active
                 </span>
               </div>
@@ -268,7 +268,7 @@ export default function CreatorChannelsClient({ user, campaigns }: Props) {
                 </div>
                 <div className="flex justify-between">
                   <span>Subdomain:</span>
-                  <span className="text-gray-900 font-mono text-[11px] truncate max-w-[140px]">
+                  <span className="text-gray-900 font-mono text-[0.6875rem] truncate max-w-[140px]">
                     {subdomain}.{ROOT_DOMAIN}
                   </span>
                 </div>
@@ -292,7 +292,7 @@ export default function CreatorChannelsClient({ user, campaigns }: Props) {
                 <div className="w-10 h-10 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center font-bold text-lg">
                   S
                 </div>
-                <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-orange-50 text-orange-700 flex items-center gap-1 border border-orange-100">
+                <span className="text-[0.6875rem] font-bold px-2.5 py-1 rounded-full bg-orange-50 text-orange-700 flex items-center gap-1 border border-orange-100">
                   <CheckCircle2 size={12} /> Sandbox sync
                 </span>
               </div>
@@ -320,7 +320,7 @@ export default function CreatorChannelsClient({ user, campaigns }: Props) {
                 <div className="w-10 h-10 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center">
                   <Store size={20} />
                 </div>
-                <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 flex items-center gap-1 border border-teal-100">
+                <span className="text-[0.6875rem] font-bold px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 flex items-center gap-1 border border-teal-100">
                   <CheckCircle2 size={12} /> Ready to sell
                 </span>
               </div>
@@ -410,7 +410,7 @@ export default function CreatorChannelsClient({ user, campaigns }: Props) {
                 SSL certificate within 60 seconds. Visitors to your site will see the green security lock.
               </p>
               <div className="pt-2 flex items-center gap-2">
-                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-100/80 px-3 py-1 rounded-full">
+                <span className="inline-flex items-center gap-1 text-[0.6875rem] font-bold text-emerald-700 bg-emerald-100/80 px-3 py-1 rounded-full">
                   <CheckCircle2 size={12} /> DNS status: Verified
                 </span>
               </div>
@@ -446,7 +446,7 @@ export default function CreatorChannelsClient({ user, campaigns }: Props) {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="border-b border-gray-100 text-gray-400 font-bold uppercase tracking-wider text-[10px]">
+                  <tr className="border-b border-gray-100 text-gray-400 font-bold uppercase tracking-wider text-[0.625rem]">
                     <th className="pb-3 px-3">Product & Campaign Name</th>
                     <th className="pb-3 px-3">List price</th>
                     <th className="pb-3 px-3">Stock</th>
@@ -459,7 +459,7 @@ export default function CreatorChannelsClient({ user, campaigns }: Props) {
                     <tr key={p.id} className="hover:bg-slate-50/70 transition">
                       <td className="py-3 px-3">
                         <div className="font-bold text-gray-900 text-sm">{p.title}</div>
-                        <div className="text-[11px] text-gray-400 mt-0.5">
+                        <div className="text-[0.6875rem] text-gray-400 mt-0.5">
                           Campaign: {p.campaignTitle}
                         </div>
                       </td>
@@ -468,7 +468,7 @@ export default function CreatorChannelsClient({ user, campaigns }: Props) {
                           {formatVND(p.price)}
                         </div>
                         {p.isPreorder && (
-                          <span className="text-[10px] text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded font-semibold">
+                          <span className="text-[0.625rem] text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded font-semibold">
                             Pre-order
                           </span>
                         )}
@@ -477,17 +477,17 @@ export default function CreatorChannelsClient({ user, campaigns }: Props) {
                         <span className="font-bold text-gray-800">
                           {p.stock !== null && p.stock !== undefined ? `${p.stock} pcs` : "Unlimited"}
                         </span>
-                        <div className="text-[11px] text-gray-400">Sold {p.soldCount}</div>
+                        <div className="text-[0.6875rem] text-gray-400">Sold {p.soldCount}</div>
                       </td>
                       <td className="py-3 px-3">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-100">
+                          <span className="inline-flex items-center gap-1 text-[0.625rem] font-bold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-100">
                             Tu Te marketplace
                           </span>
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-md bg-violet-50 text-violet-700 border border-violet-100">
+                          <span className="inline-flex items-center gap-1 text-[0.625rem] font-bold px-2 py-0.5 rounded-md bg-violet-50 text-violet-700 border border-violet-100">
                             Own site
                           </span>
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-md bg-orange-50 text-orange-700 border border-orange-100">
+                          <span className="inline-flex items-center gap-1 text-[0.625rem] font-bold px-2 py-0.5 rounded-md bg-orange-50 text-orange-700 border border-orange-100">
                             Shopee Sync
                           </span>
                         </div>

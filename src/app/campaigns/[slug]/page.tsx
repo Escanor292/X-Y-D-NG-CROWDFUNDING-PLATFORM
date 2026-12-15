@@ -276,7 +276,7 @@ export default async function CampaignDetailPage({ params }: Params) {
                                        <Link
                                           href={getCategoryFilterUrl(campaign.category)}
                                           aria-label={`Filter campaigns by category: ${categoryLabel(campaign.category)}`}
-                                          className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap px-3 py-1 bg-sky-50 text-sky-800 rounded-full text-[10px] font-black uppercase tracking-wide border border-sky-200 shadow-sm hover:bg-sky-100 transition-all cursor-pointer"
+                                          className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap px-3 py-1 bg-sky-50 text-sky-800 rounded-full text-[0.625rem] font-black uppercase tracking-wide border border-sky-200 shadow-sm hover:bg-sky-100 transition-all cursor-pointer"
                                        >
                                           <Tag size={12} />
                                           {categoryLabel(campaign.category)}
@@ -284,7 +284,7 @@ export default async function CampaignDetailPage({ params }: Params) {
                                        <Link
                                           href={getCampaignTypeFilterUrl(campaign.type)}
                                           aria-label={`Filter campaigns by type: ${campaign.type}`}
-                                          className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border shadow-sm transition-all cursor-pointer ${campaign.type === 'REWARD'
+                                          className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap px-3 py-1 rounded-full text-[0.625rem] font-black uppercase tracking-widest border shadow-sm transition-all cursor-pointer ${campaign.type === 'REWARD'
                                           ? 'bg-teal-50 text-teal-800 border-teal-200 hover:bg-teal-100'
                                           : 'bg-orange-50 text-orange-600 border-orange-100 hover:bg-orange-100'
                                           }`}
@@ -295,7 +295,7 @@ export default async function CampaignDetailPage({ params }: Params) {
                                        <Link
                                           href={getFundingModelFilterUrl(campaign.fundingModel)}
                                           aria-label={`Filter campaigns by funding model: ${campaign.fundingModel}`}
-                                          className="inline-flex shrink-0 items-center whitespace-nowrap px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border shadow-sm bg-gray-50 text-gray-600 border-gray-200 hover:bg-gray-100 transition-all cursor-pointer"
+                                          className="inline-flex shrink-0 items-center whitespace-nowrap px-3 py-1 rounded-full text-[0.625rem] font-black uppercase tracking-widest border shadow-sm bg-gray-50 text-gray-600 border-gray-200 hover:bg-gray-100 transition-all cursor-pointer"
                                        >
                                           <CatalogLabel kind="funding" value={campaign.fundingModel} />
                                        </Link>
@@ -303,7 +303,7 @@ export default async function CampaignDetailPage({ params }: Params) {
                                           <Link
                                              href="/projects?isFeatured=true"
                                              aria-label="Filter featured campaigns"
-                                             className="inline-flex shrink-0 items-center whitespace-nowrap px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wide border shadow-sm bg-amber-600 text-white border-amber-700 hover:bg-amber-700 transition-all cursor-pointer"
+                                             className="inline-flex shrink-0 items-center whitespace-nowrap px-3 py-1 rounded-full text-[0.625rem] font-black uppercase tracking-wide border shadow-sm bg-amber-600 text-white border-amber-700 hover:bg-amber-700 transition-all cursor-pointer"
                                           >
                                              <T k="catalog.featured" />
                                           </Link>
@@ -317,7 +317,7 @@ export default async function CampaignDetailPage({ params }: Params) {
                                                 key={index}
                                                 href={getTagFilterUrl(tag)}
                                                 aria-label={`Filter campaigns by tag: ${getTagLabel(tag)}`}
-                                                className="inline-flex items-center gap-1 px-2.5 py-1 bg-gray-50 text-gray-500 rounded-md border border-gray-100 text-[11px] font-semibold hover:bg-gray-100 hover:text-gray-900 hover:scale-105 transition-all cursor-pointer"
+                                                className="inline-flex items-center gap-1 px-2.5 py-1 bg-gray-50 text-gray-500 rounded-md border border-gray-100 text-[0.6875rem] font-semibold hover:bg-gray-100 hover:text-gray-900 hover:scale-105 transition-all cursor-pointer"
                                              >
                                                 <span className="text-gray-400 font-bold">#</span>
                                                 {getTagLabel(tag)}
@@ -340,7 +340,7 @@ export default async function CampaignDetailPage({ params }: Params) {
                                     {campaign.users?.status === "PRO" && (
                                        <div className="flex items-center gap-1 px-2.5 py-1 bg-emerald-50 text-emerald-700 rounded-lg border border-emerald-100">
                                           <Zap size={12} className="fill-emerald-500 text-emerald-500" />
-                                          <span className="text-[10px] font-black uppercase tracking-wider">Pro Creator</span>
+                                          <span className="text-[0.625rem] font-black uppercase tracking-wider">Pro Creator</span>
                                        </div>
                                     )}
                                  </div>

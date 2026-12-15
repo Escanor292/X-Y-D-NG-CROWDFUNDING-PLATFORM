@@ -5,10 +5,10 @@ import { useOwnerView } from "./OwnerViewContext";
 import type { DonutSlice, OrderSuccessStats } from "@/lib/owner-revenue";
 
 const SLICE_COLORS: Record<string, string> = {
-  noGift: "#1F4E79",
+  noGift: "var(--app-dblue, #1F4E79)",
   gift: "var(--app-pgreen, #2E8B57)",
-  product: "#2F80ED",
-  success: "#6BCB77",
+  product: "var(--app-tblue, #2F80ED)",
+  success: "var(--app-fgreen, #6BCB77)",
   other: "#E8E4D8",
 };
 
@@ -36,7 +36,7 @@ function SvgDonut({
     <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-center">
       <div className="relative shrink-0" style={{ width: size, height: size }}>
         <svg viewBox="0 0 120 120" className="h-full w-full" role="img" aria-label={centerLabel}>
-          <circle cx="60" cy="60" r={radius} fill="none" stroke="#F8F7F2" strokeWidth="16" />
+          <circle cx="60" cy="60" r={radius} fill="none" stroke="var(--app-cream, #F8F7F2)" strokeWidth="16" />
           {total > 0 &&
             slices.map((slice) => {
               const length = (Math.max(0, slice.amount) / total) * circumference;
@@ -60,7 +60,7 @@ function SvgDonut({
             })}
         </svg>
         <div className="pointer-events-none absolute inset-[22%] flex flex-col items-center justify-center rounded-full bg-white text-center shadow-inner">
-          <div className="text-[10px] font-semibold uppercase tracking-wide text-gray-400">{centerLabel}</div>
+          <div className="text-[0.625rem] font-semibold uppercase tracking-wide text-gray-400">{centerLabel}</div>
           <div className="mt-0.5 px-1 text-xs font-black leading-tight text-dblue">{centerValue}</div>
         </div>
       </div>
@@ -100,7 +100,7 @@ function SuccessRing({ orders }: { orders: OrderSuccessStats }) {
             cy="60"
             r={radius}
             fill="none"
-            stroke="#6BCB77"
+            stroke="var(--app-fgreen, #6BCB77)"
             strokeWidth="14"
             strokeDasharray={`${filled} ${circumference - filled}`}
             strokeDashoffset={0}

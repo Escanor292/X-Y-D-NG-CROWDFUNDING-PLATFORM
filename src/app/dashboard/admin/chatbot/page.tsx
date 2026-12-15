@@ -96,7 +96,7 @@ function ModelPicker({
           <option key={id} value={id}>{id}</option>
         ))}
       </select>
-      <p className="mt-1 text-[11px] text-gray-500">{hint}</p>
+      <p className="mt-1 text-[0.6875rem] text-gray-500">{hint}</p>
     </div>
   );
 }
@@ -105,10 +105,10 @@ function QuotaLine({ modelId, quota }: { modelId: string; quota: AssistantQuotaR
   if (!modelId) return null;
   const item = quota?.models.find((entry) => entry.id === modelId);
   if (!item) {
-    return <p className="mt-2 text-[11px] text-gray-400">Chưa có số liệu hạn mức cho model này.</p>;
+    return <p className="mt-2 text-[0.6875rem] text-gray-400">Chưa có số liệu hạn mức cho model này.</p>;
   }
   return (
-    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl bg-slate-50 px-2.5 py-1.5 text-[11px] leading-relaxed text-gray-600">
+    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl bg-slate-50 px-2.5 py-1.5 text-[0.6875rem] leading-relaxed text-gray-600">
       <span>
         Còn <strong className="text-emerald-700">{item.remainingTodayTokens.toLocaleString()}</strong> token hôm nay
       </span>
@@ -158,7 +158,7 @@ function AvatarPicker({ label, value, onChange }: { label: string; value: string
           {value ? (
             <img src={value} alt="" className="h-full w-full object-cover" />
           ) : (
-            <span className="text-[10px] font-bold uppercase text-gray-400">Logo</span>
+            <span className="text-[0.625rem] font-bold uppercase text-gray-400">Logo</span>
           )}
         </span>
         <div className="flex-1 space-y-2">
@@ -386,7 +386,7 @@ export default function AdminChatbotPage() {
     <div className="min-h-screen bg-slate-50/50 px-6 py-12">
       <div className="mx-auto max-w-3xl space-y-8">
         <div>
-          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-3 py-1 text-[10px] font-black uppercase tracking-widest text-gray-500">
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-3 py-1 text-[0.625rem] font-black uppercase tracking-widest text-gray-500">
             <Leaf size={12} /> Chatbot
           </div>
           <h1 className="text-4xl font-black tracking-tight text-gray-900">Manage assistant</h1>
@@ -522,7 +522,7 @@ export default function AdminChatbotPage() {
                   />
                   <QuotaLine modelId={view.quickModel || view.model} quota={quotaReport} />
                 </div>
-                <p className="text-[11px] text-gray-500">Để "Same as default" ở cả hai nếu muốn một model dùng chung cho mọi icon.</p>
+                <p className="text-[0.6875rem] text-gray-500">Để "Same as default" ở cả hai nếu muốn một model dùng chung cho mọi icon.</p>
               </div>
 
               <div className="space-y-3">
@@ -531,7 +531,7 @@ export default function AdminChatbotPage() {
                     <label className="text-xs font-bold uppercase tracking-wider text-gray-500">
                       Mẫu tính cách AI (Prompt Presets)
                     </label>
-                    <p className="text-[11px] text-gray-400">
+                    <p className="text-[0.6875rem] text-gray-400">
                       Bấm chọn một mẫu bên dưới để nạp nhanh, sau đó bạn có thể tự do gõ sửa thêm/bớt câu từ tùy ý.
                     </p>
                   </div>
@@ -561,7 +561,7 @@ export default function AdminChatbotPage() {
                       <span className="text-xs font-bold text-gray-900 group-hover:text-emerald-700">
                         {preset.title}
                       </span>
-                      <span className="mt-1 line-clamp-2 text-[11px] leading-snug text-gray-500">
+                      <span className="mt-1 line-clamp-2 text-[0.6875rem] leading-snug text-gray-500">
                         {preset.desc}
                       </span>
                     </button>
@@ -631,7 +631,7 @@ export default function AdminChatbotPage() {
                   <p className="mt-1 text-xs text-emerald-700">
                     Reset lúc <span className="font-semibold">{quotaReport?.reset.daily.resetTimeFormatted || "07:00 sáng mai (giờ VN)"}</span> (00:00 UTC)
                   </p>
-                  <p className="mt-2 text-[11px] text-gray-500">
+                  <p className="mt-2 text-[0.6875rem] text-gray-500">
                     Làm mới toàn bộ số lượt gọi tối đa trong ngày (RPD) và hạn mức token hàng ngày.
                   </p>
                 </div>
@@ -647,7 +647,7 @@ export default function AdminChatbotPage() {
                   <p className="mt-1 text-xs text-blue-700">
                     Reset vào ngày <span className="font-semibold">{quotaReport?.reset.monthly.resetDateFormatted || "01 tháng sau"}</span>
                   </p>
-                  <p className="mt-2 text-[11px] text-gray-500">
+                  <p className="mt-2 text-[0.6875rem] text-gray-500">
                     Làm mới hạn mức tín dụng tài khoản hoặc chu kỳ hạn mức theo tháng của nhà cung cấp AI.
                   </p>
                 </div>
@@ -656,25 +656,25 @@ export default function AdminChatbotPage() {
               {/* Thống kê tổng token đã sử dụng */}
               <div className="grid grid-cols-2 gap-3 rounded-2xl bg-slate-50 p-3 sm:grid-cols-4">
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-gray-400">Token dùng hôm nay</p>
+                  <p className="text-[0.6875rem] font-bold uppercase tracking-wider text-gray-400">Token dùng hôm nay</p>
                   <p className="mt-1 text-base font-black text-gray-800">
                     {quotaReport?.totalTodayTokens.toLocaleString() ?? 0}
                   </p>
                 </div>
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-gray-400">Lượt gọi hôm nay</p>
+                  <p className="text-[0.6875rem] font-bold uppercase tracking-wider text-gray-400">Lượt gọi hôm nay</p>
                   <p className="mt-1 text-base font-black text-gray-800">
                     {quotaReport?.totalTodayRequests.toLocaleString() ?? 0}
                   </p>
                 </div>
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-gray-400">Token dùng tháng này</p>
+                  <p className="text-[0.6875rem] font-bold uppercase tracking-wider text-gray-400">Token dùng tháng này</p>
                   <p className="mt-1 text-base font-black text-gray-800">
                     {quotaReport?.totalMonthTokens.toLocaleString() ?? 0}
                   </p>
                 </div>
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-gray-400">Lượt gọi tháng này</p>
+                  <p className="text-[0.6875rem] font-bold uppercase tracking-wider text-gray-400">Lượt gọi tháng này</p>
                   <p className="mt-1 text-base font-black text-gray-800">
                     {quotaReport?.totalMonthRequests.toLocaleString() ?? 0}
                   </p>
@@ -706,13 +706,13 @@ export default function AdminChatbotPage() {
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center gap-2">
                               <span className="font-mono text-sm font-bold text-gray-900">{item.id}</span>
-                              <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-bold uppercase text-slate-600">
+                              <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[0.625rem] font-bold uppercase text-slate-600">
                                 {item.provider}
                               </span>
                               {item.roles.map((role) => (
                                 <span
                                   key={role}
-                                  className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800"
+                                  className="rounded-full bg-emerald-100 px-2 py-0.5 text-[0.625rem] font-bold text-emerald-800"
                                 >
                                   {role}
                                 </span>
@@ -745,7 +745,7 @@ export default function AdminChatbotPage() {
                         </div>
 
                         {/* Thông số kỹ thuật của Model */}
-                        <div className="mt-3 grid grid-cols-2 gap-2 border-t border-gray-50 pt-2.5 text-[11px] text-gray-600 sm:grid-cols-4">
+                        <div className="mt-3 grid grid-cols-2 gap-2 border-t border-gray-50 pt-2.5 text-[0.6875rem] text-gray-600 sm:grid-cols-4">
                           <div>
                             <span className="text-gray-400">Cửa sổ ngữ cảnh:</span>{" "}
                             <strong className="text-gray-800">{item.contextWindow.toLocaleString()} tokens</strong>

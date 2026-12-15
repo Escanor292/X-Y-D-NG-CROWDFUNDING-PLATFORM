@@ -78,7 +78,7 @@ export function CreatorCampaignCard({ campaign }: CreatorCampaignCardProps) {
                         alt="Campaign"
                     />
                     <div className="absolute top-4 left-4">
-                        <span className={`px-3 py-1 bg-white/90 backdrop-blur text-[9px] font-black uppercase tracking-widest rounded-lg border border-white/20 ${campaign.status === "ACTIVE" ? "text-blue-600" : "text-gray-400"
+                        <span className={`px-3 py-1 bg-white/90 backdrop-blur text-[0.5625rem] font-black uppercase tracking-widest rounded-lg border border-white/20 ${campaign.status === "ACTIVE" ? "text-blue-600" : "text-gray-400"
                             }`}>
                             {campaignModerationLabel(campaign.status)}
                         </span>
@@ -88,11 +88,11 @@ export function CreatorCampaignCard({ campaign }: CreatorCampaignCardProps) {
                 <div className="p-8 space-y-6">
                     <div>
                         <div className="flex flex-wrap gap-2 mb-4">
-                            <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-50 text-blue-600 rounded-full text-[9px] font-black uppercase tracking-widest border border-blue-100">
+                            <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-50 text-blue-600 rounded-full text-[0.5625rem] font-black uppercase tracking-widest border border-blue-100">
                                 <Tag size={10} />
                                 {categoryLabel(campaign.category)}
                             </span>
-                            <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[9px] font-black uppercase tracking-widest border ${campaign.type === 'REWARD'
+                            <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[0.5625rem] font-black uppercase tracking-widest border ${campaign.type === 'REWARD'
                                 ? 'bg-emerald-50 text-emerald-600 border-emerald-100'
                                 : 'bg-orange-50 text-orange-600 border-orange-100'
                                 }`}>
@@ -106,7 +106,7 @@ export function CreatorCampaignCard({ campaign }: CreatorCampaignCardProps) {
                             </h3>
                         </div>
                         <div className="flex items-center gap-2 mb-2">
-                            <span className="text-[10px] font-mono font-bold text-gray-400 bg-gray-50 px-2 py-1 rounded border border-gray-200">
+                            <span className="text-[0.625rem] font-mono font-bold text-gray-400 bg-gray-50 px-2 py-1 rounded border border-gray-200">
                                 {campaign.campaignCode}
                             </span>
                         </div>
@@ -121,7 +121,7 @@ export function CreatorCampaignCard({ campaign }: CreatorCampaignCardProps) {
                             size="sm"
                             showTree={false}
                         />
-                        <div className="flex justify-between text-[10px] font-black text-gray-400 uppercase tracking-widest">
+                        <div className="flex justify-between text-[0.625rem] font-black text-gray-400 uppercase tracking-widest">
                             <span>{campaign._count.pledges} supporters</span>
                             <span>Ends: {campaign.endDate ? formatDate(campaign.endDate) : "No deadline"}</span>
                         </div>

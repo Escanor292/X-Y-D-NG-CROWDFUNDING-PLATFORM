@@ -189,7 +189,7 @@ export default async function OrderPage({ params }: { params: Promise<{ pledgeId
                     {done ? (
                       <CheckCircle2 className={`w-3.5 h-3.5 ${isReturnStep ? "text-amber-600" : "text-emerald-600"}`} />
                     ) : (
-                      <span className="w-3.5 h-3.5 rounded-full border border-slate-300 flex items-center justify-center text-[9px] font-bold">
+                      <span className="w-3.5 h-3.5 rounded-full border border-slate-300 flex items-center justify-center text-[0.5625rem] font-bold">
                         {index + 1}
                       </span>
                     )}

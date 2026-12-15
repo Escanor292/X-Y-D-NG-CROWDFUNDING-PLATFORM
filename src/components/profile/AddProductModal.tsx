@@ -376,7 +376,7 @@ export function AddProductModal({ isOpen, onClose }: AddProductModalProps) {
                                             <div className="px-4 py-3 bg-gray-50 flex items-center justify-between gap-2">
                                                 <div className="min-w-0">
                                                     <div className="font-bold text-sm text-gray-900 truncate">{c.title}</div>
-                                                    <div className="text-[11px] text-gray-400 font-medium uppercase">
+                                                    <div className="text-[0.6875rem] text-gray-400 font-medium uppercase">
                                                         {c.type === "REWARD" ? "Reward campaign" : "Donation campaign"}
                                                         {" • "}{{
                                                             DRAFT: "Draft",
@@ -390,7 +390,7 @@ export function AddProductModal({ isOpen, onClose }: AddProductModalProps) {
                                                         }[c.status] || "Other"}
                                                     </div>
                                                 </div>
-                                                <span className="text-[11px] font-black text-gray-500 shrink-0">
+                                                <span className="text-[0.6875rem] font-black text-gray-500 shrink-0">
                                                     {activeRewards.length} products
                                                 </span>
                                             </div>
@@ -517,7 +517,7 @@ export function AddProductModal({ isOpen, onClose }: AddProductModalProps) {
                                             <div key={img} className="relative group aspect-square rounded-xl overflow-hidden border border-gray-200">
                                                 <img src={img} alt={`Photo ${i + 1}`} className="w-full h-full object-cover" />
                                                 {i === 0 && (
-                                                    <span className="absolute top-1 left-1 text-[10px] font-black bg-emerald-600 text-white px-2 py-0.5 rounded-full">
+                                                    <span className="absolute top-1 left-1 text-[0.625rem] font-black bg-emerald-600 text-white px-2 py-0.5 rounded-full">
                                                         Cover
                                                     </span>
                                                 )}
@@ -538,7 +538,7 @@ export function AddProductModal({ isOpen, onClose }: AddProductModalProps) {
                                         {newForm.productVideo && (
                                             <div className="relative group aspect-square rounded-xl overflow-hidden border-2 border-emerald-400 bg-gray-900">
                                                 <video src={newForm.productVideo} className="w-full h-full object-cover" />
-                                                <span className="absolute top-1 left-1 text-[10px] font-black bg-blue-600 text-white px-2 py-0.5 rounded-full flex items-center gap-1">
+                                                <span className="absolute top-1 left-1 text-[0.625rem] font-black bg-blue-600 text-white px-2 py-0.5 rounded-full flex items-center gap-1">
                                                     <Play size={10} /> Video
                                                 </span>
                                                 <button

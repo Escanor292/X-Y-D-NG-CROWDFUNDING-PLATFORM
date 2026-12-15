@@ -71,7 +71,7 @@ export default function SavedAccountSelect({
 
   return (
     <label className="block">
-      <span className="mb-1 flex items-center gap-1 text-[11px] font-bold uppercase tracking-wide text-slate-500">
+      <span className="mb-1 flex items-center gap-1 text-[0.6875rem] font-bold uppercase tracking-wide text-slate-500">
         <BookUser className="h-3.5 w-3.5" /> Saved account
       </span>
       <select

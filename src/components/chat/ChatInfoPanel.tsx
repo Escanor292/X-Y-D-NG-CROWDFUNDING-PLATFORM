@@ -299,7 +299,7 @@ export function ChatInfoPanel({
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center p-2">
-                      <span className="text-[10px] text-gray-500 text-center truncate">
+                      <span className="text-[0.625rem] text-gray-500 text-center truncate">
                         {media.filename}
                       </span>
                     </div>

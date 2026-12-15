@@ -133,7 +133,7 @@ export function NotificationBell() {
       >
         <Bell size={20} />
         {unreadCount > 0 && (
-          <span className="absolute -right-0.5 -top-0.5 min-w-4 rounded-full bg-red-500 px-1 text-center text-[10px] font-bold leading-4 text-white">
+          <span className="absolute -right-0.5 -top-0.5 min-w-4 rounded-full bg-red-500 px-1 text-center text-[0.625rem] font-bold leading-4 text-white">
             {unreadCount > 99 ? '99+' : unreadCount}
           </span>
         )}
@@ -161,7 +161,7 @@ export function NotificationBell() {
                   <span className="min-w-0 flex-1">
                     <span className="block text-sm font-semibold text-gray-900">{notification.title}</span>
                     <span className="mt-0.5 block text-xs leading-5 text-gray-600">{notification.message}</span>
-                    <span className="mt-1 block text-[11px] text-gray-400">{relativeTime(notification.createdAt)}</span>
+                    <span className="mt-1 block text-[0.6875rem] text-gray-400">{relativeTime(notification.createdAt)}</span>
                   </span>
                 </div>
               </button>

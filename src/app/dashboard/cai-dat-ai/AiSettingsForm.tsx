@@ -254,7 +254,7 @@ export default function AiSettingsForm({ initial, usage, platform, suggestions }
                 placeholder="https://api.groq.com/openai/v1"
                 className="mt-1 w-full rounded-control border border-line bg-surface px-3 py-2 text-sm text-ink"
               />
-              <span className="mt-1 block text-[11px] font-medium text-muted">
+              <span className="mt-1 block text-[0.6875rem] font-medium text-muted">
                 Phải là https, hoặc http://localhost khi chạy model nội bộ.
               </span>
             </label>
@@ -269,7 +269,7 @@ export default function AiSettingsForm({ initial, usage, platform, suggestions }
               placeholder={hasKey ? `Đã lưu ${keyHint} — nhập key mới để thay` : "Dán API key của bạn"}
               className="mt-1 h-auto w-full rounded-control border border-line bg-surface px-3 py-2 text-sm text-ink"
             />
-            <span className="mt-1 block text-[11px] font-medium text-muted">
+            <span className="mt-1 block text-[0.6875rem] font-medium text-muted">
               Key được mã hoá trước khi lưu và chỉ dùng cho các lời gọi AI của bạn.
             </span>
           </label>
@@ -289,7 +289,7 @@ export default function AiSettingsForm({ initial, usage, platform, suggestions }
               Tải danh sách model
             </button>
             {!hasKey && (
-              <span className="text-[11px] font-medium text-muted">
+              <span className="text-[0.6875rem] font-medium text-muted">
                 Lưu key ở dưới trước, rồi mới tải được danh sách.
               </span>
             )}

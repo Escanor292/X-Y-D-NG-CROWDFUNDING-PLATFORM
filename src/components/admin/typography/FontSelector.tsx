@@ -102,7 +102,7 @@ export function FontSelector({ type, value, onChange }: FontSelectorProps) {
 
                     {/* Quick popular recommendations */}
                     <div className="space-y-1 pt-1">
-                        <div className="flex items-center gap-1 text-[11px] font-semibold text-gray-500 dark:text-gray-400">
+                        <div className="flex items-center gap-1 text-[0.6875rem] font-semibold text-gray-500 dark:text-gray-400">
                             <Sparkles size={12} className="text-amber-500" />
                             Popular suggestions:
                         </div>

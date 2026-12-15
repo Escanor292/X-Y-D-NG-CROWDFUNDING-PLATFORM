@@ -134,7 +134,7 @@ export default function CommentSection({ campaignId, slug }: CommentSectionProps
                 <div className="flex-grow space-y-4 pt-1">
                    <div className="flex flex-col">
                       <span className="text-sm font-black text-gray-900 uppercase tracking-tight">{review.user?.name || "User"}</span>
-                      <span className="text-[10px] text-gray-400 font-bold">{formatFullDateTime(review.createdAt)}</span>
+                      <span className="text-[0.625rem] text-gray-400 font-bold">{formatFullDateTime(review.createdAt)}</span>
                    </div>
                    <p className="text-gray-600 font-medium leading-relaxed bg-white border border-gray-50 p-6 rounded-4xl shadow-sm">
                       {review.comment}

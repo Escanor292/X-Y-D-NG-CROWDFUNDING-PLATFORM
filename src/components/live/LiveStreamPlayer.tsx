@@ -63,7 +63,7 @@ export default function LiveStreamPlayer({ url, title = "Livestream", className 
     <div className={`w-full overflow-hidden rounded-2xl border border-gray-200 bg-gray-950 shadow-xl flex flex-col ${className}`}>
       <div className="flex items-center justify-between px-4 py-2.5 bg-gray-900/90 backdrop-blur border-b border-gray-800 text-white text-xs">
         <div className="flex items-center gap-2">
-          <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-black text-[10px] uppercase tracking-wider shadow-sm ${badge.className} ${badge.pulse ? "animate-pulse" : ""}`}>
+          <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-black text-[0.625rem] uppercase tracking-wider shadow-sm ${badge.className} ${badge.pulse ? "animate-pulse" : ""}`}>
             {status === "scheduled" ? <CalendarClock className="w-3 h-3" /> : <Radio className="w-3 h-3" />}
             {badge.label}
           </span>

@@ -30,11 +30,11 @@ export default function SettleButton({ pledgeId }: { pledgeId: string }) {
         type="button"
         onClick={settle}
         disabled={loading}
-        className="rounded-full bg-emerald-600 px-3 py-1.5 text-[10px] font-black uppercase tracking-widest text-white disabled:opacity-50"
+        className="rounded-full bg-emerald-600 px-3 py-1.5 text-[0.625rem] font-black uppercase tracking-widest text-white disabled:opacity-50"
       >
         {loading ? "..." : "Reconciliation"}
       </button>
-      {error ? <p className="mt-1 text-[10px] text-red-600">{error}</p> : null}
+      {error ? <p className="mt-1 text-[0.625rem] text-red-600">{error}</p> : null}
     </div>
   );
 }

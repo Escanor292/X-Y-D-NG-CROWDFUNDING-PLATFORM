@@ -3,7 +3,7 @@
 import { useI18n } from "@/i18n";
 
 const chip =
-  "rounded-md px-1.5 py-0.5 text-[11px] font-bold tracking-wide transition";
+  "rounded-md px-1.5 py-0.5 text-[0.6875rem] font-bold tracking-wide transition";
 
 export default function LocaleToggle() {
   const { locale, setLocale, t } = useI18n();

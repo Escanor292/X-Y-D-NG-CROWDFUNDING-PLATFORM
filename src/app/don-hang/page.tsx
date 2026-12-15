@@ -130,7 +130,7 @@ export default async function OrdersPage({
                       {order.campaigns?.title || "Campaign"} · {formatVND(Number(order.amount))}
                     </p>
                   </div>
-                  <span className={`shrink-0 rounded-full border px-2.5 py-1 text-[11px] font-bold ${tone(order.fulfillmentStatus)}`}>
+                  <span className={`shrink-0 rounded-full border px-2.5 py-1 text-[0.6875rem] font-bold ${tone(order.fulfillmentStatus)}`}>
                     {order.status === "PENDING" ? "Awaiting payment" : fulfillmentLabel(order.fulfillmentStatus)}
                   </span>
                 </div>
@@ -141,7 +141,7 @@ export default async function OrdersPage({
                     return (
                       <div key={label}>
                         <div className={`h-1.5 rounded-full ${done ? (isReturn ? "bg-amber-500" : "bg-emerald-500") : "bg-slate-100"}`} />
-                        <p className={`mt-1 text-[10px] font-semibold ${done ? (isReturn ? "text-amber-800" : "text-emerald-800") : "text-slate-400"}`}>{label}</p>
+                        <p className={`mt-1 text-[0.625rem] font-semibold ${done ? (isReturn ? "text-amber-800" : "text-emerald-800") : "text-slate-400"}`}>{label}</p>
                       </div>
                     );
                   })}

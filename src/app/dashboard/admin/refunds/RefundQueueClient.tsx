@@ -234,7 +234,7 @@ export default function RefundQueueClient({ initialData }: { initialData: Refund
                         <span className="font-mono text-xs font-bold text-slate-500">
                           {row.id.length > 14 ? `${row.id.slice(0, 14)}…` : row.id}
                         </span>
-                        <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${TONE[row.refundStatus] || "bg-slate-100 text-slate-700"}`}>
+                        <span className={`rounded-full px-2 py-0.5 text-[0.625rem] font-bold ${TONE[row.refundStatus] || "bg-slate-100 text-slate-700"}`}>
                           {t(
                             row.refundStatus === "REQUESTED"
                               ? "Chờ duyệt"
@@ -248,14 +248,14 @@ export default function RefundQueueClient({ initialData }: { initialData: Refund
                                 : "Refunded",
                           )}
                         </span>
-                        <span className="text-[11px] text-gray-400">
+                        <span className="text-[0.6875rem] text-gray-400">
                           {new Date(row.updatedAt).toLocaleString(vi ? "vi-VN" : "en-US")}
                         </span>
                       </div>
 
                       <p className="mt-1 text-lg font-black text-slate-900">{formatVND(dueOf(row))}</p>
                       {row.tipRefund > 0 ? (
-                        <p className="text-[11px] text-slate-500">
+                        <p className="text-[0.6875rem] text-slate-500">
                           {withTip[row.id]
                             ? t(`Gồm tip ${formatVND(row.tipRefund)}`, `Includes tip ${formatVND(row.tipRefund)}`)
                             : row.tipRequested
@@ -275,7 +275,7 @@ export default function RefundQueueClient({ initialData }: { initialData: Refund
                       ) : null}
 
                       {row.reason ? (
-                        <p className="mt-2 rounded-lg bg-slate-50 px-2.5 py-1.5 text-[11px] text-slate-600">
+                        <p className="mt-2 rounded-lg bg-slate-50 px-2.5 py-1.5 text-[0.6875rem] text-slate-600">
                           {t("Lý do: ", "Reason: ")}
                           {row.reason}
                         </p>
@@ -301,7 +301,7 @@ export default function RefundQueueClient({ initialData }: { initialData: Refund
                       ) : null}
 
                       <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
-                        <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-slate-500">
+                        <div className="flex items-center gap-1.5 text-[0.6875rem] font-bold uppercase tracking-wide text-slate-500">
                           <Landmark className="h-3.5 w-3.5" />
                           {t("Tài khoản nhận tiền", "Refund account")}
                         </div>
@@ -344,7 +344,7 @@ export default function RefundQueueClient({ initialData }: { initialData: Refund
                             <a href={qr} target="_blank" rel="noreferrer">
                               <img src={qr} alt="VietQR" className="h-44 w-44 rounded-lg border border-slate-200 bg-white" />
                             </a>
-                            <div className="text-[11px] text-slate-500">
+                            <div className="text-[0.6875rem] text-slate-500">
                               <p className="font-semibold text-slate-700">
                                 {t("Nội dung chuyển khoản", "Transfer content")}
                               </p>
@@ -361,7 +361,7 @@ export default function RefundQueueClient({ initialData }: { initialData: Refund
                       </div>
 
                       {row.refundStatus === "COMPLETED" ? (
-                        <p className="mt-2 text-[11px] text-emerald-700">
+                        <p className="mt-2 text-[0.6875rem] text-emerald-700">
                           {t("Đã hoàn lúc ", "Refunded ")}
                           {row.refundedAt ? new Date(row.refundedAt).toLocaleString(vi ? "vi-VN" : "en-US") : "—"}
                           {row.transferRef ? ` · ${t("Mã giao dịch", "Bank ref")}: ${row.transferRef}` : ""}
@@ -412,7 +412,7 @@ export default function RefundQueueClient({ initialData }: { initialData: Refund
                       {row.refundStatus === "PROCESSING" ? (
                         <>
                           {row.tipRefund > 0 ? (
-                            <label className="flex items-start gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] font-semibold text-slate-700">
+                            <label className="flex items-start gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-[0.6875rem] font-semibold text-slate-700">
                               <input
                                 type="checkbox"
                                 checked={withTip[row.id] === true}
@@ -445,7 +445,7 @@ export default function RefundQueueClient({ initialData }: { initialData: Refund
                               setRefs((current) => ({ ...current, [row.id]: event.target.value }))
                             }
                             placeholder={t("Mã giao dịch ngân hàng", "Bank transfer ref")}
-                            className="w-full rounded-xl border border-gray-200 px-3 py-2 font-mono text-[11px] outline-none focus:border-pgreen"
+                            className="w-full rounded-xl border border-gray-200 px-3 py-2 font-mono text-[0.6875rem] outline-none focus:border-pgreen"
                           />
                           <button
                             type="button"
@@ -477,7 +477,7 @@ export default function RefundQueueClient({ initialData }: { initialData: Refund
 function Stat({ label, value, tone }: { label: string; value: number | string; tone: string }) {
   return (
     <div className="rounded-2xl border border-gray-100 bg-white p-4 shadow-soft">
-      <p className="text-[11px] font-bold uppercase tracking-wide text-gray-400">{label}</p>
+      <p className="text-[0.6875rem] font-bold uppercase tracking-wide text-gray-400">{label}</p>
       <p className={`mt-1 text-2xl font-black ${tone}`}>{value}</p>
     </div>
   );

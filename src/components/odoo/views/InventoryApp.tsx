@@ -217,7 +217,7 @@ export function InventoryApp({
                         </td>
                         <td className="py-3 px-4">
                           <div className="font-bold text-gray-900">{p.title}</div>
-                          <div className="text-[10px] text-gray-400 font-mono mt-0.5">
+                          <div className="text-[0.625rem] text-gray-400 font-mono mt-0.5">
                             {p.location || "Central warehouse"} • {p.lot || "LOT-STD"}
                           </div>
                         </td>
@@ -232,15 +232,15 @@ export function InventoryApp({
                         </td>
                         <td className="py-3 px-4 text-center">
                           {isOut ? (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2.5 py-0.5 text-[11px] font-semibold text-rose-700 border border-rose-200">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-rose-50 px-2.5 py-0.5 text-[0.6875rem] font-semibold text-rose-700 border border-rose-200">
                               Out of stock
                             </span>
                           ) : isLow ? (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-700 border border-amber-200">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-0.5 text-[0.6875rem] font-semibold text-amber-700 border border-amber-200">
                               Low stock ({stock})
                             </span>
                           ) : (
-                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 border border-emerald-200">
+                            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[0.6875rem] font-semibold text-emerald-700 border border-emerald-200">
                               In stock ({stock ?? "∞"})
                             </span>
                           )}

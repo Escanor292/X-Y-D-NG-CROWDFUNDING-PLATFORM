@@ -47,7 +47,7 @@ export function RadiusLivePreview({ config }: RadiusLivePreviewProps) {
 
                 {/* Điều khiển: nút + ô nhập + pill */}
                 <div className="mt-4 space-y-3 rounded-xl border border-dashed border-gray-200 p-4 dark:border-gray-700">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
+                    <span className="text-[0.6875rem] font-bold uppercase tracking-wider text-gray-400">
                         Điều khiển — {roles.control}px
                     </span>
                     <div className="flex flex-wrap items-center gap-2">
@@ -79,7 +79,7 @@ export function RadiusLivePreview({ config }: RadiusLivePreviewProps) {
 
                 {/* Card + bo góc lồng nhau */}
                 <div className="mt-3 space-y-2 rounded-xl border border-dashed border-gray-200 p-4 dark:border-gray-700">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
+                    <span className="text-[0.6875rem] font-bold uppercase tracking-wider text-gray-400">
                         Card — {roles.card}px (lồng trong {roles.inner}px)
                     </span>
                     <div
@@ -103,7 +103,7 @@ export function RadiusLivePreview({ config }: RadiusLivePreviewProps) {
 
                 {/* Panel / modal */}
                 <div className="mt-3 space-y-2 rounded-xl border border-dashed border-gray-200 p-4 dark:border-gray-700">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
+                    <span className="text-[0.6875rem] font-bold uppercase tracking-wider text-gray-400">
                         Panel / modal — {roles.panel}px
                     </span>
                     <div
@@ -129,23 +129,23 @@ export function RadiusLivePreview({ config }: RadiusLivePreviewProps) {
                 <div className="mt-3 space-y-1.5">
                     {scaleRows.map((row) => (
                         <div key={row.key} className="flex items-center gap-3">
-                            <span className="w-20 shrink-0 font-mono text-[11px] text-gray-500 dark:text-gray-400">
+                            <span className="w-20 shrink-0 font-mono text-[0.6875rem] text-gray-500 dark:text-gray-400">
                                 {row.token}
                             </span>
                             <div className="h-6 flex-1 border border-emerald-200 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950/40"
                                 style={{ borderRadius: row.value }}
                             />
-                            <span className="w-12 shrink-0 text-right font-mono text-[11px] font-bold text-gray-700 dark:text-gray-200">
+                            <span className="w-12 shrink-0 text-right font-mono text-[0.6875rem] font-bold text-gray-700 dark:text-gray-200">
                                 {row.value}px
                             </span>
                         </div>
                     ))}
                     <div className="flex items-center gap-3">
-                        <span className="w-20 shrink-0 font-mono text-[11px] text-gray-500 dark:text-gray-400">
+                        <span className="w-20 shrink-0 font-mono text-[0.6875rem] text-gray-500 dark:text-gray-400">
                             --radius-pill
                         </span>
                         <div className="h-6 flex-1 rounded-full border border-emerald-200 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950/40" />
-                        <span className="w-12 shrink-0 text-right font-mono text-[11px] font-bold text-gray-700 dark:text-gray-200">
+                        <span className="w-12 shrink-0 text-right font-mono text-[0.6875rem] font-bold text-gray-700 dark:text-gray-200">
                             999px
                         </span>
                     </div>
