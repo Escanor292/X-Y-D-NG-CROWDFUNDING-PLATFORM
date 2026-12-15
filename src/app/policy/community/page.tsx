@@ -93,8 +93,8 @@ export default function CommunityPolicyPage() {
       <PolicyCard title="5. Appeals">
         <p>
           Appeals are open for 30 days. Write to{" "}
-          <a href="mailto:hello@tutefund.vn" className="text-pgreen font-bold hover:underline">
-            hello@tutefund.vn
+          <a href="mailto:hello@fund.fitlhu.com" className="text-pgreen font-bold hover:underline">
+            hello@fund.fitlhu.com
           </a>{" "}
           with the campaign or account code and any new evidence. A different moderator takes the case. An appeal does not bring back money already refunded to backers; it only affects the account and the campaign.
         </p>

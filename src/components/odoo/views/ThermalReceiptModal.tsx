@@ -194,7 +194,7 @@ export function ThermalReceiptModal({
           {/* Footer note */}
           <div className="text-center text-[10px] text-gray-600 pt-1 border-t border-dashed border-gray-400">
             <div>Thank you & see you again!</div>
-            <div className="text-[9px] text-gray-400 mt-0.5">https://tutefund.vn</div>
+            <div className="text-[9px] text-gray-400 mt-0.5">https://fund.fitlhu.com</div>
           </div>
         </div>
       </div>

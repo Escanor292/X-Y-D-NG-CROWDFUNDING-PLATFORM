@@ -93,8 +93,8 @@ export default function RefundPolicyPage() {
             /lookup
           </Link>{" "}
           and contact us at{" "}
-          <a href="mailto:hello@tutefund.vn" className="text-pgreen font-bold hover:underline">
-            hello@tutefund.vn
+          <a href="mailto:hello@fund.fitlhu.com" className="text-pgreen font-bold hover:underline">
+            hello@fund.fitlhu.com
           </a>{" "}
           with the order code and the bank slip. We answer within three working days. Related documents:{" "}
           <Link href="/policy/payments" className="text-pgreen font-bold hover:underline">

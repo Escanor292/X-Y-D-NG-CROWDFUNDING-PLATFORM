@@ -104,8 +104,8 @@ export default function DisclaimerPage() {
       <PolicyCard title="8. Complaints, governing law, contact">
         <p>
           These pages are governed by the law of Vietnam. If something goes wrong, contact us first at{" "}
-          <a href="mailto:hello@tutefund.vn" className="text-pgreen font-bold hover:underline">
-            hello@tutefund.vn
+          <a href="mailto:hello@fund.fitlhu.com" className="text-pgreen font-bold hover:underline">
+            hello@fund.fitlhu.com
           </a>{" "}
           with the campaign or transaction code; we answer within three working days. A dispute that cannot be settled
           that way goes to the competent court in Vietnam. The{" "}

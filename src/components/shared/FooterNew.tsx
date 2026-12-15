@@ -89,7 +89,7 @@ export default function FooterNew({
         <div>
           <h4 className="font-semibold mb-4 text-sm">{t("footer.contact")}</h4>
           <div className="space-y-2 text-sm text-white/60">
-            <p>hello@tutefund.vn</p>
+            <p>hello@fund.fitlhu.com</p>
           </div>
         </div>
       </div>

@@ -10,7 +10,7 @@ export default async function PrivacyPage() {
   const legalName = settings.platformLegalName || "Tử Tế Fund (CrowdFund VN)";
   const legalAddress = settings.platformLegalAddress || "Việt Nam";
   const taxCode = settings.platformTaxCode || "Đang cập nhật";
-  const contact = settings.platformPhone || "privacy@tutefund.vn";
+  const contact = settings.platformPhone || "privacy@fund.fitlhu.com";
 
   return (
     <PolicyShell

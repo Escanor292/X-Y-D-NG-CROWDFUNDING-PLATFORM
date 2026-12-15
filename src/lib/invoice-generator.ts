@@ -63,7 +63,7 @@ export async function platformSeller() {
 
     address: settings.platformLegalAddress || "Vietnam",
 
-    phone: settings.platformPhone || "hello@tutefund.vn",
+    phone: settings.platformPhone || "hello@fund.fitlhu.com",
 
     bank: [escrow.accountNumber, escrow.bankName, escrow.accountHolder].filter(Boolean).join(" · "),
 

@@ -99,7 +99,7 @@ const DEFAULTS: IntegrationSettings = {
   platformLegalName: "Tử Tế Fund Platform Limited Liability Company",
   platformLegalAddress: "Vietnam",
   platformTaxCode: "",
-  platformPhone: "hello@tutefund.vn",
+  platformPhone: "hello@fund.fitlhu.com",
   platformInvoiceSymbol: "1C26TTF",
   shopeeWebhookSecret: "",
   cronSecret: "",

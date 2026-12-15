@@ -249,7 +249,7 @@ export function certificateHtml(input: {
     timeStyle: "short",
     timeZone: "Asia/Ho_Chi_Minh",
   }).format(input.issuedAt);
-  const verifyUrl = input.verifyUrl || `https://tutefund.vn/chung-tu/${input.code}`;
+  const verifyUrl = input.verifyUrl || `https://fund.fitlhu.com/chung-tu/${input.code}`;
   const kycLabel = input.creatorKycVerified ? "Verified" : "Not verified";
 
   return `<!DOCTYPE html>
