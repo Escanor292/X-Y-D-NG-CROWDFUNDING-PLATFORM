@@ -1,0 +1,52 @@
+/* Light mode compatibility — map fixed neutral utilities to the theme tokens
+   edited in Admin → Design System → Colors & Theme, so background / surface /
+   foreground / muted / border changes reach every screen in light mode too.
+   Mirrors dark-compat.css, which does the same for dark mode.
+   Escape hatch: add class dark-keep to keep a pure white surface.
+   :where() keeps specificity low so hover: / focus: utilities still win.
+*/
+
+html:not(.dark) :where(.bg-white:not(.dark-keep)) {
+  background-color: var(--surface);
+}
+
+html:not(.dark) :where(.bg-gray-50, .bg-slate-50, .bg-neutral-50, .bg-zinc-50, .bg-stone-50) {
+  background-color: color-mix(in srgb, var(--foreground) 2%, var(--background));
+}
+
+html:not(.dark) :where(.bg-gray-100, .bg-slate-100, .bg-neutral-100) {
+  background-color: color-mix(in srgb, var(--foreground) 4%, var(--background));
+}
+
+html:not(.dark) :where(.text-gray-900, .text-slate-900, .text-neutral-900, .text-zinc-900, .text-black, .text-gray-800, .text-slate-800) {
+  color: var(--foreground);
+}
+
+html:not(.dark) :where(.text-gray-700, .text-slate-700) {
+  color: color-mix(in srgb, var(--foreground) 88%, var(--background));
+}
+
+html:not(.dark) :where(.text-gray-600, .text-slate-600) {
+  color: color-mix(in srgb, var(--foreground) 74%, var(--background));
+}
+
+html:not(.dark) :where(.text-gray-500, .text-slate-500, .text-neutral-500) {
+  color: var(--muted);
+}
+
+html:not(.dark) :where(.text-gray-400, .text-slate-400) {
+  color: color-mix(in srgb, var(--muted) 82%, var(--surface));
+}
+
+html:not(.dark) :where(.border-gray-100, .border-gray-200, .border-slate-100, .border-slate-200) {
+  border-color: var(--border);
+}
+
+html:not(.dark) :where(.divide-gray-100 > :not([hidden]) ~ :not([hidden]), .divide-gray-200 > :not([hidden]) ~ :not([hidden])) {
+  border-color: var(--border);
+}
+
+/* Keep white marks inside gradient buttons readable whatever the surface color. */
+html:not(.dark) :where(.gradient-green .bg-white, .dark-keep.bg-white) {
+  background-color: #ffffff !important;
+}

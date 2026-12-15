@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Nunito, Playfair_Display, Source_Sans_3, Be_Vietnam_Pro, Montserrat, Lora, Inter, Roboto } from "next/font/google";
 import "./globals.css";
 import "./dark-compat.css";
+import "./light-compat.css";
 import { Providers } from "@/components/shared/Providers";
 import { CartProvider } from "@/components/products/CartProvider";
 import { SiteFrame } from "@/components/layout/SiteFrame";
