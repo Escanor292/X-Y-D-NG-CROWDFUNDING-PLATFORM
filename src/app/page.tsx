@@ -18,12 +18,16 @@ import T from "@/i18n/T";
 
 import { buildSocialMetadata } from "@/lib/seo";
 
-export const metadata = buildSocialMetadata({
-  title: "Tử Tế Fund - Community fundraising in Vietnam",
-  description:
-    "Open a campaign, take bank transfers through the platform escrow account, and withdraw after delivery. Fees, refund windows and payout rules are written down on the policy pages.",
-  path: "/",
-});
+export async function generateMetadata() {
+  const { brandName } = await getBrandConfig();
+  return buildSocialMetadata({
+    title: `${brandName} - Community fundraising in Vietnam`,
+    description:
+      "Open a campaign, take bank transfers through the platform escrow account, and withdraw after delivery. Fees, refund windows and payout rules are written down on the policy pages.",
+    path: "/",
+    brandName,
+  });
+}
 
 export default async function Home() {
   let session: any = null;

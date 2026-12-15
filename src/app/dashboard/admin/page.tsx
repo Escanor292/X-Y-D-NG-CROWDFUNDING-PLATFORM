@@ -10,6 +10,7 @@ import {
   Activity, Clock, FileText, Flag, UserCheck, FolderKanban, Package, Landmark,
 } from "lucide-react";
 import SimulationToggle from "@/components/admin/SimulationToggle";
+import { getBrandConfig } from "@/lib/brand-config";
 
 function monthGrowth(current: number, last: number) {
   if (last === 0) return current > 0 ? 100 : 0;
@@ -23,6 +24,7 @@ export default async function AdminDashboard() {
   }
 
   const locale = (await cookies()).get("tute-locale")?.value === "en" ? "en" : "vi";
+  const { brandName } = await getBrandConfig();
   const t = (viText: string, enText: string) => (locale === "vi" ? viText : enText);
 
   const now = new Date();
@@ -197,7 +199,7 @@ export default async function AdminDashboard() {
           </div>
           <h1 className="text-5xl font-black tracking-tighter text-gray-900">Dashboard</h1>
           <p className="text-lg font-medium text-gray-400">
-            Manage users, campaigns, blog, KYC, projects, products, and reports on Tử Tế Fund
+            Manage users, campaigns, blog, KYC, projects, products, and reports on {brandName}
           </p>
           <div className="flex flex-wrap gap-4">
             <Link href="/dashboard/admin/moderation" className="inline-block self-center text-sm font-bold text-red-600 hover:text-red-700">

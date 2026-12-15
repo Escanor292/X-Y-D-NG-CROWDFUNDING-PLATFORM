@@ -1,4 +1,5 @@
 import { readIntegrationSettings } from "@/lib/integration-settings";
+import { getConfiguredBrandName } from "@/lib/brand-config";
 
 export async function sendTransactionalEmail({
   email,
@@ -71,19 +72,20 @@ export async function sendNotificationEmail(input: NotificationEmailInput) {
   const email = typeof input.email === "string" ? input.email.trim() : "";
   if (!email) return { delivered: false as const, reason: "missing-recipient" as const };
 
+  const brandName = await getConfiguredBrandName();
   const link = absoluteUrl(input.href);
   const greeting = input.name?.trim() ? `Xin chào ${input.name.trim()},` : "Xin chào,";
   const lines = [greeting, "", input.title, input.message];
   if (link) lines.push("", `Xem chi tiết: ${link}`);
-  lines.push("", "Tử Tế Fund");
+  lines.push("", brandName);
 
   const html = [
     '<div style="font-family:sans-serif;line-height:1.6;color:#0f172a">',
     `<p>${escapeHtml(greeting)}</p>`,
     `<h2 style="font-size:16px;margin:16px 0 8px">${escapeHtml(input.title)}</h2>`,
     `<p>${escapeHtml(input.message).replace(/\n/g, "<br/>")}</p>`,
-    link ? `<p><a href="${escapeHtml(link)}">Xem chi tiết trên Tử Tế Fund</a></p>` : "",
-    '<p style="color:#64748b">Tử Tế Fund</p>',
+    link ? `<p><a href="${escapeHtml(link)}">Xem chi tiết trên ${escapeHtml(brandName)}</a></p>` : "",
+    `<p style="color:#64748b">${escapeHtml(brandName)}</p>`,
     "</div>",
   ].join("");
 

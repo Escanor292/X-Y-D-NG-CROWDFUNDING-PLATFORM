@@ -1,6 +1,8 @@
 import UserSearchForm from "@/components/users/UserSearchForm";
+import { getBrandConfig } from "@/lib/brand-config";
 
-export default function UserSearchPage() {
+export default async function UserSearchPage() {
+  const { brandName } = await getBrandConfig();
   return (
     <div className="min-h-screen bg-white">
       <section className="page-canvas relative overflow-hidden px-6 pt-10 pb-16 md:pt-12 md:pb-16">
@@ -17,7 +19,7 @@ export default function UserSearchPage() {
             Find people to <span className="bg-gradient-to-r from-pgreen via-fgreen to-tblue bg-clip-text text-transparent">walk with</span>
           </h1>
           <p className="mx-auto mb-10 max-w-2xl text-lg leading-relaxed text-gray-600">
-            Find creators, backers, or members who have joined a campaign on Tử Tế Fund.
+            Find creators, backers, or members who have joined a campaign on {brandName}.
           </p>
 
           <UserSearchForm />

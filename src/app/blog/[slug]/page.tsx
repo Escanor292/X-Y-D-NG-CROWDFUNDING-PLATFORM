@@ -19,6 +19,7 @@ import { auth } from '@/lib/auth';
 import BlogDetailPageClient from './BlogDetailPageClient';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { absoluteUrl, buildSocialMetadata } from '@/lib/seo';
+import { getBrandConfig } from '@/lib/brand-config';
 import {
   getBlogPostBySlug,
   getBlogPostList,
@@ -63,6 +64,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  const { brandName } = await getBrandConfig();
 
   try {
     const { post } = await getBlogPost(slug);
@@ -85,11 +87,12 @@ export async function generateMetadata({
       publishedTime: post.publishedAt ? new Date(post.publishedAt).toISOString() : undefined,
       modifiedTime: new Date(post.updatedAt).toISOString(),
       authors: post.author?.name ? [post.author.name] : undefined,
+      brandName,
     });
   } catch (error) {
     return {
       title: 'Blog',
-      description: 'News, stories, and updates from the Tử Tế Fund crowdfunding community',
+      description: `News, stories, and updates from the ${brandName} crowdfunding community`,
     };
   }
 }

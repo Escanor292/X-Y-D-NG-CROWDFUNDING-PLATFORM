@@ -9,7 +9,7 @@ import { formatVND } from '@/lib/utils';
 import PledgeCelebration from '@/components/campaign/PledgeCelebration';
 
 export default function SimulationToggle() {
-  const { locale } = useI18n();
+  const { locale, brandName } = useI18n();
   const { data: session } = useSession();
   const vi = locale === 'vi';
   const t = (viText: string, enText: string) => (vi ? viText : enText);
@@ -101,7 +101,7 @@ export default function SimulationToggle() {
       {showCelebration ? (
         <PledgeCelebration
           amountLabel={formatVND(350000)}
-          campaignTitle={t('Chiến dịch mẫu — Tử Tế Fund', 'Sample campaign — Tử Tế Fund')}
+          campaignTitle={t(`Chiến dịch mẫu — ${brandName}`, `Sample campaign — ${brandName}`)}
           backerName={session?.user?.name}
           isAnonymous={showAnonymousSample}
           onClose={() => { setShowCelebration(false); setShowAnonymousSample(false); }}

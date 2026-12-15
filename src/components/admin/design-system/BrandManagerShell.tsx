@@ -6,6 +6,7 @@ import { ImagePlus, Loader2, RotateCcw, Save, Trash2, ChevronUp, ChevronDown } f
 import { toast } from "sonner";
 import {
     DEFAULT_BRAND_CONFIG,
+    DEFAULT_BRAND_NAME,
     LAC_HONG_LOGO_PATH,
     MAX_HERO_IMAGES,
     isSafeAssetUrl,
@@ -310,8 +311,34 @@ export function BrandManagerShell({
         library.find((item) => item.kind === kind && (item.url || null) === (url || null))?.title
         || (url ? "Image outside the library" : "Seed of hope");
 
+    const activeBrandName = draft.brandName.trim() || DEFAULT_BRAND_NAME;
+
     return (
         <div className="space-y-5">
+            <section className="rounded-2xl border border-gray-200 bg-white p-5 dark:border-white/10 dark:bg-slate-900">
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                    <div>
+                        <h2 className="font-display text-lg font-bold text-dblue dark:text-white">Brand name</h2>
+                        <p className="mt-1 max-w-xl text-sm text-gray-500 dark:text-slate-400">
+                            Displayed across the navigation bar, footer, page titles/metadata, emails, and receipts/certificates. Leave blank to fall back to “{DEFAULT_BRAND_NAME}”.
+                        </p>
+                    </div>
+                </div>
+                <div className="mt-4">
+                    <label className="block text-sm font-semibold text-gray-700 dark:text-slate-200">
+                        Platform display name
+                        <input
+                            type="text"
+                            maxLength={60}
+                            value={draft.brandName}
+                            placeholder={DEFAULT_BRAND_NAME}
+                            onChange={(event) => patch({ brandName: event.target.value })}
+                            className="mt-1.5 w-full rounded-xl border border-gray-200 bg-transparent px-3 py-2 text-sm font-normal text-gray-900 dark:border-white/10 dark:text-white"
+                        />
+                    </label>
+                </div>
+            </section>
+
             <AssetField
                 label="Logo"
                 hint="Shown in the navigation bar and the footer. Lạc Hồng already includes lettering, so the fund name is hidden. Seed of hope is the leaf and the fund name, as before."
@@ -337,7 +364,7 @@ export function BrandManagerShell({
                         }
                     }}
                 />
-                The logo already includes lettering, so hide “Tử Tế Fund”
+                The logo already includes lettering, so hide “{activeBrandName}”
             </label>
 
             <AssetField
@@ -628,6 +655,7 @@ export function BrandManagerShell({
                 items={library}
                 selectedUrl={libraryKind === "icon" ? draft.iconUrl : draft.logoUrl}
                 usedHeroUrls={draft.heroImages.map((image) => image.url)}
+                brandName={activeBrandName}
                 busy={busy === "upload"}
                 onKind={setLibraryKind}
                 onClose={() => setLibraryOpen(false)}

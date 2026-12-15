@@ -1,13 +1,15 @@
 import Link from "next/link";
 import { ArrowLeft, BookOpen, CreditCard, FileText, Megaphone, Shield, ShieldAlert, Truck, Users } from "lucide-react";
+import { getBrandConfig } from "@/lib/brand-config";
 
-const ITEMS = [
-  {
-    href: "/policy/terms",
-    title: "Terms of use",
-    desc: "Platform rules, Tử Tế Fund's role, and a ban on fake fundraising.",
-    icon: FileText,
-  },
+function buildItems(brandName: string) {
+  return [
+    {
+      href: "/policy/terms",
+      title: "Terms of use",
+      desc: `Platform rules, ${brandName}'s role, and a ban on fake fundraising.`,
+      icon: FileText,
+    },
   {
     href: "/policy/privacy",
     title: "Privacy policy",
@@ -62,9 +64,12 @@ const ITEMS = [
     desc: "Who pays tax, which SKU, and which invoice. Pre-orders are not covered here. This is not legal advice.",
     icon: BookOpen,
   },
-];
+  ];
+}
 
-export default function PolicyIndexPage() {
+export default async function PolicyIndexPage() {
+  const { brandName } = await getBrandConfig();
+  const ITEMS = buildItems(brandName);
   return (
     <div className="max-w-4xl mx-auto px-6 py-16 pb-32 md:pb-16 min-h-screen">
       <Link
@@ -79,7 +84,7 @@ export default function PolicyIndexPage() {
         Policy center
       </h1>
       <p className="text-gray-500 text-lg leading-relaxed mb-10">
-        Tử Tế Fund is a VND payment intermediary and campaign manager.
+        {brandName} is a VND payment intermediary and campaign manager.
         It is not a charity fund under Decree 93.
       </p>
 

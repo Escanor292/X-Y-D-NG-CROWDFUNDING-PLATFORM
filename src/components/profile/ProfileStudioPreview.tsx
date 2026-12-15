@@ -13,6 +13,7 @@ import {
   type ProfileTabSectionId,
 } from '@/lib/profile-customization';
 import { getFontCSSVariables } from '@/lib/fonts/registry';
+import { useBrandName } from '@/i18n';
 
 type PreviewMode = 'desktop' | 'mobile';
 
@@ -35,6 +36,7 @@ const CARD_SAMPLES: Record<ProfileTabSectionId, [string, string]> = {
 };
 
 function PreviewHeader({ mode }: { mode: PreviewMode }) {
+  const brandName = useBrandName();
   return (
     <div
       className="flex items-center justify-between gap-2 border-b px-3 py-2"
@@ -46,7 +48,7 @@ function PreviewHeader({ mode }: { mode: PreviewMode }) {
     >
       <div className="flex items-center gap-2">
         <div className="h-6 w-6 rounded-md" style={{ background: 'var(--profile-gradient)' }} />
-        <span className="text-[0.6875rem] font-black" style={{ color: 'var(--profile-text)', fontFamily: 'var(--profile-font-display)' }}>Tử Tế Fund</span>
+        <span className="text-[0.6875rem] font-black" style={{ color: 'var(--profile-text)', fontFamily: 'var(--profile-font-display)' }}>{brandName}</span>
       </div>
       {mode === 'desktop' && (
         <div className="flex min-w-0 flex-1 justify-center gap-3 text-[0.625rem] font-semibold" style={{ color: 'var(--profile-muted)' }}>
@@ -67,17 +69,18 @@ function PreviewHeader({ mode }: { mode: PreviewMode }) {
 }
 
 function PreviewFooter() {
+  const brandName = useBrandName();
   return (
     <div className="px-3 py-3 text-[0.625rem]" style={{ background: 'var(--profile-primary)', color: 'var(--profile-contrast)', fontFamily: 'var(--profile-font)' }}>
       <div className="flex items-center justify-between gap-2">
-        <span className="font-black" style={{ fontFamily: 'var(--profile-font-display)' }}>Tử Tế Fund</span>
+        <span className="font-black" style={{ fontFamily: 'var(--profile-font-display)' }}>{brandName}</span>
         <span className="opacity-70">Campaigns · About · Lookup</span>
       </div>
       <div
         className="mt-2 border-t pt-2 text-center opacity-50"
         style={{ borderColor: 'color-mix(in srgb, var(--profile-contrast) 22%, transparent)' }}
       >
-        © Tử Tế Fund
+        © {brandName}
       </div>
     </div>
   );

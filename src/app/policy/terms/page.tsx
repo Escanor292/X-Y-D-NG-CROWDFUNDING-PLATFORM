@@ -1,15 +1,17 @@
 import Link from "next/link";
 import { PolicyCard, PolicyShell } from "@/components/policy/PolicyShell";
+import { getBrandConfig } from "@/lib/brand-config";
 
-export default function TermsPage() {
+export default async function TermsPage() {
+  const { brandName } = await getBrandConfig();
   return (
     <PolicyShell
       title="Terms of use"
-      subtitle="Updated 08/09/2026. Applies when you create an account, log in, or use Tử Tế Fund."
+      subtitle={`Updated 08/09/2026. Applies when you create an account, log in, or use ${brandName}.`}
     >
       <PolicyCard title="1. What this marketplace is">
         <p>
-          Tử Tế Fund is an intermediary platform: it helps fundraisers publish campaigns, lets supporters transfer VND through an intermediary bank account, and keeps a transaction history. The marketplace is not a charity fund and is not a fundraising organization under Decree 93/2021/ND-CP. Fundraisers do not connect MoMo/VNPay — they only provide an account number so the platform can pay them out when the campaign ends.
+          {brandName} is an intermediary platform: it helps fundraisers publish campaigns, lets supporters transfer VND through an intermediary bank account, and keeps a transaction history. The marketplace is not a charity fund and is not a fundraising organization under Decree 93/2021/ND-CP. Fundraisers do not connect MoMo/VNPay — they only provide an account number so the platform can pay them out when the campaign ends.
         </p>
       </PolicyCard>
 
@@ -23,7 +25,7 @@ export default function TermsPage() {
 
       <PolicyCard title="3. Two campaign groups">
         <p>
-          What the money is for decides the obligations, not the website layout. On Tử Tế Fund:
+          What the money is for decides the obligations, not the website layout. On {brandName}:
         </p>
         <ul className="list-disc pl-5 space-y-2">
           <li>

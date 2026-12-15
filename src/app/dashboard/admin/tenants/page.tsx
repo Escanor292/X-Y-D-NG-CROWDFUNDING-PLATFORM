@@ -16,6 +16,7 @@ import {
 import { formatVND } from "@/lib/utils";
 import { toast } from "sonner";
 import AdminLockButton from "@/components/admin/AdminLockButton";
+import { useBrandName } from "@/i18n";
 
 type Partner = {
   id: string;
@@ -38,6 +39,7 @@ function formatDate(value: string) {
 }
 
 export default function AdminTenantsPage() {
+  const brandName = useBrandName();
   const [partners, setPartners] = useState<Partner[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -124,7 +126,7 @@ export default function AdminTenantsPage() {
             Creators &amp; Partner Stores
           </h1>
           <p className="text-sm text-slate-500 mt-1">
-            Every creator selling on Tử Tế Fund, with live campaign, revenue and KYC data from SQL Server.
+            Every creator selling on {brandName}, with live campaign, revenue and KYC data from SQL Server.
           </p>
         </div>
 

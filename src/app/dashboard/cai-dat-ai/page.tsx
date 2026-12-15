@@ -9,7 +9,7 @@ import AiSettingsForm from "./AiSettingsForm";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Cài đặt AI cá nhân | Tử Tế Fund",
+  title: "Cài đặt AI cá nhân",
 };
 
 export default async function UserAiSettingsPage() {

@@ -11,9 +11,9 @@ export function LeafRobotMark({ className = "h-10 w-10" }: MarkProps) {
     <svg viewBox="0 0 64 64" className={className} aria-hidden>
       <defs>
         <linearGradient id="am-leaf-body" x1="18" y1="8" x2="48" y2="58" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#86efac" />
-          <stop offset="0.45" stopColor="#22c55e" />
-          <stop offset="1" stopColor="#15803d" />
+          <stop offset="0" stopColor="var(--app-fgreen, #86efac)" />
+          <stop offset="0.45" stopColor="var(--app-pgreen, #22c55e)" />
+          <stop offset="1" stopColor="var(--app-primary-hover, #15803d)" />
         </linearGradient>
         <linearGradient id="am-leaf-gloss" x1="22" y1="12" x2="38" y2="38" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor="#ffffff" stopOpacity="0.6" />
@@ -28,7 +28,7 @@ export function LeafRobotMark({ className = "h-10 w-10" }: MarkProps) {
       <path d="M32 9v44" stroke="#dcfce7" strokeWidth="1.7" strokeLinecap="round" strokeOpacity="0.85" fill="none" />
       <path d="M32 24l7 -6M32 33l8 -6M32 42l7 -6M32 24l-7 -6M32 33l-8 -6M32 42l-7 -6" stroke="#dcfce7" strokeWidth="1.2" strokeLinecap="round" strokeOpacity="0.65" fill="none" />
       {/* cuống lá */}
-      <path d="M32 57v5" stroke="#15803d" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M32 57v5" stroke="var(--app-primary-hover, #15803d)" strokeWidth="2.2" strokeLinecap="round" />
       <ellipse cx="25.9" cy="33.5" rx="4.8" ry="5" fill="#ffffff" />
       <ellipse cx="38.1" cy="33.5" rx="4.8" ry="5" fill="#ffffff" />
       <circle cx="26.7" cy="34.1" r="2.2" fill="#14532d" />
@@ -51,8 +51,8 @@ export function DropletRobotMark({ compact = false }: { compact?: boolean }) {
       <defs>
         <linearGradient id="am-drop-body" x1="22" y1="10" x2="44" y2="56" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor="#67e8f9" />
-          <stop offset="0.5" stopColor="#22b8f0" />
-          <stop offset="1" stopColor="#1d4ed8" />
+          <stop offset="0.5" stopColor="var(--app-tblue, #22b8f0)" />
+          <stop offset="1" stopColor="var(--app-dblue, #1d4ed8)" />
         </linearGradient>
         <linearGradient id="am-drop-gloss" x1="24" y1="12" x2="38" y2="34" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor="#ffffff" stopOpacity="0.75" />

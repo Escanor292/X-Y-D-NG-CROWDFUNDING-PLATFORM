@@ -11,6 +11,7 @@ import StructuredAddressForm from "@/components/address/StructuredAddressForm";
 import { parseAddressLine } from "@/lib/vn-address";
 import { decodeCccdQrFromImage } from "@/lib/ekyc/decode-cccd-qr-browser";
 import type { CccdQrParse } from "@/lib/ekyc/cccd-qr";
+import { useBrandName } from "@/i18n";
 
 type OcrFields = {
   fullName: string; idCardNumber: string; idCardType: "CCCD" | "CMND" | "PASSPORT";
@@ -26,6 +27,7 @@ export function EkycWizard({
   onComplete?: (result: { status: string }) => void;
 }) {
   const router = useRouter();
+  const brandName = useBrandName();
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   const [status, setStatus] = useState<any>(null);
@@ -196,7 +198,7 @@ export function EkycWizard({
         <section className="rounded-3xl border bg-white p-8 shadow-sm">
           <h2 className="mb-3 text-2xl font-black">Đồng ý xử lý dữ liệu cá nhân nhạy cảm (eKYC)</h2>
           <p className="mb-4 text-gray-600">Ảnh CCCD và ảnh chân dung (dữ liệu sinh trắc học) chỉ được dùng để định danh tài khoản theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15 và Nghị định 356/2025/NĐ-CP. Mã QR mặt sau chỉ dùng để điền biểu mẫu, không truy vấn CSDL Bộ Công an. Ảnh được lưu riêng tư và có thể yêu cầu xóa theo Chính sách bảo mật.</p>
-          <label className="mb-6 flex items-start gap-3 text-sm"><input type="checkbox" className="mt-1" checked={consent} onChange={(e) => setConsent(e.target.checked)} /> Tôi đồng ý cho Tử Tế Fund thu thập và xử lý giấy tờ tùy thân, ảnh khuôn mặt cho mục đích xác minh danh tính.</label>
+          <label className="mb-6 flex items-start gap-3 text-sm"><input type="checkbox" className="mt-1" checked={consent} onChange={(e) => setConsent(e.target.checked)} /> Tôi đồng ý cho {brandName} thu thập và xử lý giấy tờ tùy thân, ảnh khuôn mặt cho mục đích xác minh danh tính.</label>
           <Button onClick={startSession} disabled={busy} className="h-12 bg-emerald-700 hover:bg-emerald-800">{busy && <Loader2 className="mr-2 h-4 w-4 animate-spin" />} Start verification</Button>
         </section>
       )}

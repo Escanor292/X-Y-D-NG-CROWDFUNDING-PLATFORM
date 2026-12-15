@@ -1,3 +1,5 @@
+import { DEFAULT_BRAND_NAME } from "@/lib/brand-shared";
+
 export interface TrackingCheckpoint {
   id: string;
   title: string;
@@ -143,6 +145,7 @@ export function generateTrackingData(params: {
   /** Toạ độ kho lấy hàng của chủ dự án (geocode từ địa chỉ), nếu có. */
   originCoords?: [number, number] | null;
   originLabel?: string | null;
+  brandName?: string | null;
 }): ShippingTrackingData {
   const {
     pledgeId,
@@ -158,6 +161,7 @@ export function generateTrackingData(params: {
     destinationCoords,
     originCoords: providedOriginCoords,
     originLabel,
+    brandName,
   } = params;
 
   const providerName = shippingProvider || "Partner carrier";
@@ -169,7 +173,8 @@ export function generateTrackingData(params: {
     providedOriginCoords.length === 2 &&
     Number.isFinite(providedOriginCoords[0]) &&
     Number.isFinite(providedOriginCoords[1]);
-  const originName = originLabel?.trim() || "Tử Tế Fund fulfillment hub (Ho Chi Minh City)";
+  const safeBrand = brandName?.trim() || DEFAULT_BRAND_NAME;
+  const originName = originLabel?.trim() || `${safeBrand} fulfillment hub (Ho Chi Minh City)`;
   const originCoords: [number, number] = hasOriginCoords
     ? [providedOriginCoords![0], providedOriginCoords![1]]
     : [10.7769, 106.7009];

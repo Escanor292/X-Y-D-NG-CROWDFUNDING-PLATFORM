@@ -10,6 +10,7 @@ import GhnShipmentActions from "@/components/orders/GhnShipmentActions";
 import RefundActions from "@/components/orders/RefundActions";
 import OrderTrackingSection from "@/components/orders/OrderTrackingSection";
 import { generateTrackingData } from "@/lib/shipping-tracker";
+import { getConfiguredBrandName } from "@/lib/brand-config";
 import { getGoongMaptilesKey, isSimulationMode } from "@/lib/platform-settings";
 import { geocodeAddress } from "@/lib/goong";
 import { loadRefundEvidence } from "@/lib/payment/refund-evidence";
@@ -94,10 +95,11 @@ export default async function OrderPage({ params }: { params: Promise<{ pledgeId
       })
     : null;
 
-  const [goongMaptilesKey, geocodedDest, geocodedOrigin] = await Promise.all([
+  const [goongMaptilesKey, geocodedDest, geocodedOrigin, brandName] = await Promise.all([
     getGoongMaptilesKey(),
     pledge.shippingAddress ? geocodeAddress(pledge.shippingAddress) : Promise.resolve(null),
     creatorAddress?.line ? geocodeAddress(creatorAddress.line) : Promise.resolve(null),
+    getConfiguredBrandName(),
   ]);
   const trackingData = generateTrackingData({
     pledgeId: pledge.id,
@@ -113,6 +115,7 @@ export default async function OrderPage({ params }: { params: Promise<{ pledgeId
     destinationCoords: geocodedDest ? [geocodedDest.lat, geocodedDest.lng] : null,
     originCoords: geocodedOrigin ? [geocodedOrigin.lat, geocodedOrigin.lng] : null,
     originLabel: creatorAddress?.line || null,
+    brandName,
   });
 
   const isFailedOrReturned = pledge.fulfillmentStatus === "DELIVERY_FAILED" || pledge.fulfillmentStatus === "RETURNED";

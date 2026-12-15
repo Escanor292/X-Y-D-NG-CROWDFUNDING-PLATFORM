@@ -7,7 +7,17 @@ import { estimateVatOnPlatformFee } from "@/lib/tax/money-flow";
 
 import { numberToVietnameseWords } from "@/lib/utils";
 
-import { readIntegrationSettings } from "@/lib/integration-settings";
+import { readIntegrationSettings, resolvePlatformLegalName } from "@/lib/integration-settings";
+import { getConfiguredBrandName } from "@/lib/brand-config";
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 
 
 
@@ -51,13 +61,16 @@ export function generatePlatformInvoiceNumber(): string {
 
 export async function platformSeller() {
 
-  const settings = await readIntegrationSettings();
+  const [settings, brandName] = await Promise.all([
+    readIntegrationSettings(),
+    getConfiguredBrandName(),
+  ]);
 
   const escrow = await (await import("@/lib/payment/escrow-account")).getEscrowBankAccount();
 
   return {
 
-    name: settings.platformLegalName || "Tử Tế Fund Platform Limited Liability Company",
+    name: resolvePlatformLegalName(settings, brandName),
 
     taxCode: settings.platformTaxCode,
 
@@ -279,6 +292,8 @@ export async function createBackerInvoice(pledgeId: string) {
 
 
 
+  const brandName = await getConfiguredBrandName();
+
   const invoice = await prisma.backer_invoices.create({
 
     data: {
@@ -311,7 +326,7 @@ export async function createBackerInvoice(pledgeId: string) {
 
       totalAmount: pledge.totalAmount,
 
-      campaignTitle: pledge.rewards?.title || pledge.campaigns?.title || "Tử Tế Fund product",
+      campaignTitle: pledge.rewards?.title || pledge.campaigns?.title || `${brandName} product`,
 
       paymentMethod: pledge.paymentProvider,
 
@@ -843,7 +858,7 @@ export async function generateInvoiceHTML(invoice: InvoiceDocumentData | Record<
 
   <meta charset="UTF-8">
 
-  <title>Invoice ${data.invoiceNumber}</title>
+  <title>Invoice ${escapeHtml(data.invoiceNumber)}</title>
 
   <style>
 
@@ -871,35 +886,35 @@ export async function generateInvoiceHTML(invoice: InvoiceDocumentData | Record<
 
     <h1>Value-added tax invoice</h1>
 
-    <p style="text-align:center">Series: ${data.invoiceSymbol || "1C26TTF"} · No.: ${data.invoiceNumber}</p>
+    <p style="text-align:center">Series: ${escapeHtml(data.invoiceSymbol || "1C26TTF")} · No.: ${escapeHtml(data.invoiceNumber)}</p>
 
-    <p><strong>Seller:</strong> ${data.sellerName || ""}</p>
+    <p><strong>Seller:</strong> ${escapeHtml(data.sellerName || "")}</p>
 
-    <p><strong>Tax ID:</strong> ${data.sellerTaxCode || "—"}</p>
+    <p><strong>Tax ID:</strong> ${escapeHtml(data.sellerTaxCode || "—")}</p>
 
-    <p><strong>Address:</strong> ${data.sellerAddress || "—"}</p>
+    <p><strong>Address:</strong> ${escapeHtml(data.sellerAddress || "—")}</p>
 
-    <p><strong>Buyer:</strong> ${data.backerName}</p>
+    <p><strong>Buyer:</strong> ${escapeHtml(data.backerName)}</p>
 
-    <p><strong>Tax ID:</strong> ${data.backerTaxCode || "—"} · <strong>National ID:</strong> ${data.backerIdCard || "—"}</p>
+    <p><strong>Tax ID:</strong> ${escapeHtml(data.backerTaxCode || "—")} · <strong>National ID:</strong> ${escapeHtml(data.backerIdCard || "—")}</p>
 
-    <p><strong>Address:</strong> ${data.backerAddress || "—"}</p>
+    <p><strong>Address:</strong> ${escapeHtml(data.backerAddress || "—")}</p>
 
     <table>
 
       <tr><th>No.</th><th>Goods and services</th><th>Unit</th><th>Qty</th><th>Amount</th></tr>
 
-      <tr><td>1</td><td>${data.campaignTitle}</td><td>${data.itemUnit || "Service"}</td><td>${data.quantity || 1}</td><td>${formatVND(Number(data.amount))}</td></tr>
+      <tr><td>1</td><td>${escapeHtml(data.campaignTitle)}</td><td>${escapeHtml(data.itemUnit || "Service")}</td><td>${data.quantity || 1}</td><td>${formatVND(Number(data.amount))}</td></tr>
 
     </table>
 
-    <p>VAT rate: ${data.vatRateLabel || (Number(data.vatAmount) > 0 ? "8%" : "Not taxable")} · Tax: ${formatVND(Number(data.vatAmount || 0))}</p>
+    <p>VAT rate: ${escapeHtml(data.vatRateLabel || (Number(data.vatAmount) > 0 ? "8%" : "Not taxable"))} · Tax: ${formatVND(Number(data.vatAmount || 0))}</p>
 
     <p><strong>Total: ${formatVND(Number(data.totalAmount))}</strong></p>
 
-    <p><em>${data.amountWords || ""}</em></p>
+    <p><em>${escapeHtml(data.amountWords || "")}</em></p>
 
-    <p class="muted">Lookup code: ${data.lookupCode || data.invoiceNumber} · Tax authority code: ${data.taxAuthorityCode || "not yet sent to the tax authority"}</p>
+    <p class="muted">Lookup code: ${escapeHtml(data.lookupCode || data.invoiceNumber)} · Tax authority code: ${escapeHtml(data.taxAuthorityCode || "not yet sent to the tax authority")}</p>
 
   </div>
 

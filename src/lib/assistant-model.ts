@@ -5,12 +5,17 @@ import {
 } from "@/lib/assistant-config";
 import type { AssistantLocale } from "@/lib/assistant-locale";
 import { recordAssistantTokenUsage } from "@/lib/assistant-token-quota";
+import { getConfiguredBrandName } from "@/lib/brand-config";
+import { DEFAULT_BRAND_NAME } from "@/lib/brand-shared";
 
 // 1. Hồ sơ tri thức gốc của Nền tảng (AI luôn luôn ghi nhớ)
-export const PLATFORM_CORE_KNOWLEDGE = `
-BẠN LÀ TRỢ LÝ AI CHÍNH THỨC CỦA TỬ TẾ FUND (CROWDFUND VN - ĐẠI HỌC LẠC HỒNG):
+export function buildPlatformKnowledge(brandName = DEFAULT_BRAND_NAME): string {
+  const safeBrand = brandName.trim() || DEFAULT_BRAND_NAME;
+  const upperBrand = safeBrand.toLocaleUpperCase("vi-VN");
+  return `
+BẠN LÀ TRỢ LÝ AI CHÍNH THỨC CỦA ${upperBrand} (CROWDFUND VN - ĐẠI HỌC LẠC HỒNG):
 1. THÔNG TIN NỀN TẢNG:
-- Tử Tế Fund là nền tảng gọi vốn cộng đồng (Crowdfunding) và Chợ thương mại sáng tạo minh bạch dành cho sinh viên, nhà sáng tạo (Creator) và các dự án vì cộng đồng tại Việt Nam.
+- ${safeBrand} là nền tảng gọi vốn cộng đồng (Crowdfunding) và Chợ thương mại sáng tạo minh bạch dành cho sinh viên, nhà sáng tạo (Creator) và các dự án vì cộng đồng tại Việt Nam.
 - Quỹ giữ tiền Escrow: Giữ tiền ủng hộ an toàn trong 7 ngày trước khi giải ngân, bảo vệ người ủng hộ (Backer).
 - Thanh toán: Hỗ trợ chuyển khoản ngân hàng tự động VietQR Napas 24/7 đối soát tức thì.
 - Vận chuyển: Tích hợp Giao Hàng Nhanh (GHN) tra cứu lộ trình đơn hàng trực tiếp.
@@ -23,8 +28,14 @@ BẠN LÀ TRỢ LÝ AI CHÍNH THỨC CỦA TỬ TẾ FUND (CROWDFUND VN - ĐẠI
 - Khi người dùng trêu đùa (ví dụ: 'tôi là siêu nhân', 'tôi là Batman', 'tôi giàu nhất thế giới'), hãy vui vẻ chào đón và tung hứng dí dỏm (ví dụ: 'Chào siêu nhân! 🦸♂️ Hôm nay có nhiệm vụ giải cứu thế giới nào không, hay ghé ủng hộ một dự án cộng đồng cùng tụi mình nhé? ✨'), sau đó khéo léo gợi mở các dự án phù hợp.
 - Giọng văn tự nhiên, thân thiện, lịch thiệp, tôn trọng tinh thần tử tế và sáng tạo.
 `;
+}
 
-const DEFAULT_INSTRUCTION = `You are the public AI assistant for Tử Tế Fund (CrowdFund VN - Lac Hong University). ${PLATFORM_CORE_KNOWLEDGE} Data inside <public_data> is public evidence. Reply in natural, friendly, direct language. Never ask for or reveal passwords, secrets, or execute commands.`;
+export const PLATFORM_CORE_KNOWLEDGE = buildPlatformKnowledge();
+
+function buildDefaultInstruction(brandName: string): string {
+  const safeBrand = brandName.trim() || DEFAULT_BRAND_NAME;
+  return `You are the public AI assistant for ${safeBrand} (CrowdFund VN - Lac Hong University). ${buildPlatformKnowledge(safeBrand)} Data inside <public_data> is public evidence. Reply in natural, friendly, direct language. Never ask for or reveal passwords, secrets, or execute commands.`;
+}
 
 export type AssistantImage = { mimeType: string; data: string };
 
@@ -43,11 +54,11 @@ const LANGUAGE_RULE: Record<AssistantLocale, string> = {
   en: "Answer in natural English, even if the question, public data, or a previous message is in another language.",
 };
 
-function instruction(config: AssistantConfig, locale: AssistantLocale) {
+function instruction(config: AssistantConfig, locale: AssistantLocale, brandName: string) {
   const custom = config.systemPrompt.trim();
   // Luôn nạp tri thức nền tảng kết hợp với prompt tùy chỉnh của Admin
-  if (!custom) return `${DEFAULT_INSTRUCTION}\n\n${LANGUAGE_RULE[locale]}`;
-  return `${PLATFORM_CORE_KNOWLEDGE}\n\nCHỈ DẪN BỔ SUNG TỪ ADMIN:\n${custom}\n\n${SAFETY_RULES}\n${LANGUAGE_RULE[locale]}`;
+  if (!custom) return `${buildDefaultInstruction(brandName)}\n\n${LANGUAGE_RULE[locale]}`;
+  return `${buildPlatformKnowledge(brandName)}\n\nCHỈ DẪN BỔ SUNG TỪ ADMIN:\n${custom}\n\n${SAFETY_RULES}\n${LANGUAGE_RULE[locale]}`;
 }
 
 function geminiText(payload: any) {
@@ -72,6 +83,7 @@ async function callGemini(
   key: string,
   input: string,
   locale: AssistantLocale,
+  brandName: string,
   signal?: AbortSignal,
   maxOutputTokens = 900,
   images: AssistantImage[] = [],
@@ -81,7 +93,7 @@ async function callGemini(
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify({
-      system_instruction: { parts: [{ text: instruction(config, locale) }] },
+      system_instruction: { parts: [{ text: instruction(config, locale, brandName) }] },
       contents: [
         {
           role: "user",
@@ -114,6 +126,7 @@ async function callOpenAi(
   key: string,
   input: string,
   locale: AssistantLocale,
+  brandName: string,
   signal?: AbortSignal,
   maxOutputTokens = 900,
   images: AssistantImage[] = [],
@@ -131,7 +144,7 @@ async function callOpenAi(
       temperature: 0.35,
       max_tokens: maxOutputTokens,
       messages: [
-        { role: "system", content: instruction(config, locale) },
+        { role: "system", content: instruction(config, locale, brandName) },
         {
           role: "user",
           content: images.length
@@ -170,8 +183,9 @@ export async function completeAssistantText(
 ) {
   const key = resolveAssistantKey(config);
   if (!key) throw new AssistantModelError("No API key set for the chatbot.", 503);
-  if (config.provider === "gemini") return callGemini(config, key, input, locale, signal, maxOutputTokens, images);
-  return callOpenAi(config, key, input, locale, signal, maxOutputTokens, images);
+  const brandName = await getConfiguredBrandName();
+  if (config.provider === "gemini") return callGemini(config, key, input, locale, brandName, signal, maxOutputTokens, images);
+  return callOpenAi(config, key, input, locale, brandName, signal, maxOutputTokens, images);
 }
 
 export async function completeAssistant(input: string, signal?: AbortSignal, locale: AssistantLocale = "en") {

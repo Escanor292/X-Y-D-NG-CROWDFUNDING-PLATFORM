@@ -7,6 +7,7 @@ import StructuredAddressForm from "@/components/address/StructuredAddressForm";
 import { parseAddressLine } from "@/lib/vn-address";
 import { formatVND } from "@/lib/utils";
 import AmountInputWithSuggestions from "@/components/shared/AmountInputWithSuggestions";
+import { useBrandName } from "@/i18n";
 
 interface Reward {
     id: string;
@@ -114,6 +115,7 @@ const PledgeFormContent = memo(function PledgeFormContent({
     campaignTitle,
 }: PledgeFormContentProps) {
     const router = useRouter();
+    const brandName = useBrandName();
     const { data: session, status } = useSession();
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
@@ -493,7 +495,7 @@ const PledgeFormContent = memo(function PledgeFormContent({
                             className="mt-0.5 h-4 w-4 accent-emerald-600"
                         />
                         <span>
-                            Tôi đồng ý cho Tử Tế Fund xử lý thông tin liên hệ/giao nhận (và chia sẻ cho Creator, đơn vị vận chuyển GHN nếu có quà vật lý) theo{" "}
+                            Tôi đồng ý cho {brandName} xử lý thông tin liên hệ/giao nhận (và chia sẻ cho Creator, đơn vị vận chuyển GHN nếu có quà vật lý) theo{" "}
                             <a href="/policy/privacy" target="_blank" rel="noreferrer" className="font-semibold text-pgreen underline">
                                 Chính sách Bảo vệ Dữ liệu Cá nhân (Luật 91/2025/QH15)
                             </a>.

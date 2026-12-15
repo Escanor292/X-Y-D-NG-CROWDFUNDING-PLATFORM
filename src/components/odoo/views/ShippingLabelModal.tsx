@@ -2,6 +2,7 @@
 
 import { Printer, X, Package, ShieldCheck } from "lucide-react";
 import { vnd } from "@/lib/odoo/money";
+import { useBrandName } from "@/i18n";
 
 interface ShippingLabelProps {
   isOpen: boolean;
@@ -30,6 +31,8 @@ export function ShippingLabelModal({
   isPaid = true,
   courierName = "GHTK (ECONOMY DELIVERY) / VIETTEL POST",
 }: ShippingLabelProps) {
+  const brandName = useBrandName();
+  const upperBrand = brandName.toLocaleUpperCase("vi-VN");
   if (!isOpen) return null;
 
   const handlePrint = () => {
@@ -72,7 +75,7 @@ export function ShippingLabelModal({
           {/* Header Bar */}
           <div className="flex items-center justify-between border-b-2 border-black pb-2">
             <div>
-              <div className="text-base font-black tracking-tight uppercase">TU TE FUND LOGISTICS</div>
+              <div className="text-base font-black tracking-tight uppercase">{upperBrand} LOGISTICS</div>
               <div className="text-[0.625rem] text-gray-600 font-medium">{courierName}</div>
             </div>
             <div className="text-right">
@@ -110,7 +113,7 @@ export function ShippingLabelModal({
           <div className="grid grid-cols-2 gap-2 border-b border-black pb-2 text-[0.6875rem]">
             <div className="border-r border-black pr-2 space-y-0.5">
               <span className="font-bold uppercase text-[0.625rem] text-gray-700 block">From (Sender):</span>
-              <div className="font-bold">TU TE FUND (CENTRAL WAREHOUSE)</div>
+              <div className="font-bold">{upperBrand} (CENTRAL WAREHOUSE)</div>
               <div>12 Nguyễn Văn Thủ, Da Kao, District 1, Ho Chi Minh City</div>
               <div>Hotline: 0908 123 456</div>
             </div>

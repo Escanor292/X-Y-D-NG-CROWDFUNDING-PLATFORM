@@ -4,6 +4,7 @@ import { auth } from "@/lib/auth";
 import { canViewTemplate, getTemplateBySlug } from "@/lib/profile-templates";
 import { userHasPermission } from "@/lib/permissions";
 import { buildSocialMetadata } from "@/lib/seo";
+import { getBrandConfig } from "@/lib/brand-config";
 import ProfileStudioPreview from "@/components/profile/ProfileStudioPreview";
 import { ApplySharedTemplateButton } from "@/components/profile/ApplySharedTemplateButton";
 
@@ -11,7 +12,10 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const template = await getTemplateBySlug(slug);
+  const [template, { brandName }] = await Promise.all([
+    getTemplateBySlug(slug),
+    getBrandConfig(),
+  ]);
   if (!template) return { title: "UI template" };
   const shareable =
     template.visibility === "PRIVATE" ||
@@ -19,8 +23,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!shareable) return { title: "UI template" };
   return buildSocialMetadata({
     title: template.title,
-    description: template.description || "Personal page template on Tử Tế Fund.",
+    description: template.description || `Personal page template on ${brandName}.`,
     path: `/t/${slug}`,
+    brandName,
   });
 }
 

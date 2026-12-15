@@ -4,6 +4,7 @@ import bcrypt from "bcryptjs";
 import { checkBlacklist } from "@/lib/blacklist";
 import { redisRateLimit } from "@/lib/redis";
 import { sendNotificationEmail } from "@/lib/mail";
+import { getConfiguredBrandName } from "@/lib/brand-config";
 import { extractRequestMeta, recordConsentBatch } from "@/lib/compliance/consent";
 
 const RATE_LIMIT = { limit: 5, windowSeconds: 600 };
@@ -123,12 +124,13 @@ export async function POST(req: NextRequest) {
     ]).catch(() => undefined);
 
     // Email xác nhận tài khoản đã tạo; thiếu cấu hình Resend thì bỏ qua mà không chặn đăng ký.
+    const brandName = await getConfiguredBrandName();
     await sendNotificationEmail({
       email: user.email,
       name: user.name,
-      title: "Tài khoản Tử Tế Fund đã được tạo",
+      title: `Tài khoản ${brandName} đã được tạo`,
       message:
-        "Chào mừng bạn đến với Tử Tế Fund. Hãy hoàn tất hồ sơ cá nhân và gửi hồ sơ KYC để có thể mở chiến dịch gây quỹ hoặc bán sản phẩm.",
+        `Chào mừng bạn đến với ${brandName}. Hãy hoàn tất hồ sơ cá nhân và gửi hồ sơ KYC để có thể mở chiến dịch gây quỹ hoặc bán sản phẩm.`,
       href: "/dashboard",
     });
 

@@ -5,6 +5,16 @@ import { prisma } from "@/lib/prisma";
 import { notificationService } from "@/services/db/notification.service";
 import { activityLogService } from "@/services/db/activity-log.service";
 import { sendTransactionalEmail } from "@/lib/mail";
+import { getConfiguredBrandName } from "@/lib/brand-config";
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 import {
   LEGACY_WITHDRAWAL_OUTCOMES,
   cleanPayoutBank,
@@ -377,6 +387,7 @@ async function emailPayoutUpdate(request: PayoutRow, status: PayoutStatus, note:
     });
     if (!creator?.email) return;
 
+    const brandName = await getConfiguredBrandName();
     const amount = `${Number(request.amount).toLocaleString("vi-VN")}₫`;
     const subject =
       status === "PAID"
@@ -384,19 +395,19 @@ async function emailPayoutUpdate(request: PayoutRow, status: PayoutStatus, note:
         : status === "REJECTED"
           ? `Yêu cầu rút bị từ chối: ${amount}`
           : `Yêu cầu rút đã được duyệt: ${amount}`;
-    const reason = status === "REJECTED" && note ? `<p><strong>Lý do:</strong> ${note}</p>` : "";
+    const reason = status === "REJECTED" && note ? `<p><strong>Lý do:</strong> ${escapeHtml(note)}</p>` : "";
     const body =
       status === "PAID"
-        ? `<p>Chúng tôi đã chuyển <strong>${amount}</strong> tới ${request.bankName} · ${request.bankAccount}.</p>`
+        ? `<p>Chúng tôi đã chuyển <strong>${escapeHtml(amount)}</strong> tới ${escapeHtml(request.bankName)} · ${escapeHtml(request.bankAccount)}.</p>`
         : status === "REJECTED"
-          ? `<p>Yêu cầu rút <strong>${amount}</strong> của bạn đã bị từ chối.</p>${reason}`
-          : `<p>Yêu cầu rút <strong>${amount}</strong> của bạn đã được duyệt và sẽ được chuyển trong thời gian sớm nhất.</p>`;
+          ? `<p>Yêu cầu rút <strong>${escapeHtml(amount)}</strong> của bạn đã bị từ chối.</p>${reason}`
+          : `<p>Yêu cầu rút <strong>${escapeHtml(amount)}</strong> của bạn đã được duyệt và sẽ được chuyển trong thời gian sớm nhất.</p>`;
 
     await sendTransactionalEmail({
       email: creator.email,
       subject,
-      text: `${subject}\n\n${body.replace(/<[^>]+>/g, "")}\n\nTử Tế Fund`,
-      html: `<div style="font-family:sans-serif;line-height:1.6">${body}<p>Bạn có thể theo dõi yêu cầu trong ví: /dashboard/creator/payout</p><p>Tử Tế Fund</p></div>`,
+      text: `${subject}\n\n${body.replace(/<[^>]+>/g, "")}\n\n${brandName}`,
+      html: `<div style="font-family:sans-serif;line-height:1.6">${body}<p>Bạn có thể theo dõi yêu cầu trong ví: /dashboard/creator/payout</p><p>${escapeHtml(brandName)}</p></div>`,
     });
   } catch (error) {
     console.warn("[payout] could not send the payout email", error);

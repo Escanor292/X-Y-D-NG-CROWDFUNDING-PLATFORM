@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { type ThemePalette } from "@/lib/color-shared";
+import { useBrandName } from "@/i18n";
 import { Sun, Moon, Palette, Sliders, Info } from "lucide-react";
 
 interface ColorPalettePickerProps {
@@ -53,28 +54,30 @@ const SOLID_FIELDS: ColorFieldMeta[] = [
     },
 ];
 
-const SIGNATURE_FIELDS: ColorFieldMeta[] = [
-    {
-        key: "pgreen",
-        label: "Tu Te green (pgreen)",
-        description: "Tử Tế Fund brand colors (text-pgreen, bg-pgreen).",
-    },
-    {
-        key: "fgreen",
-        label: "Sprout green (fgreen)",
-        description: "A fresh green that supports the eco gradient (#6BCB77).",
-    },
-    {
-        key: "tblue",
-        label: "Sapphire blue (tblue)",
-        description: "Supporting blue for gradients and transparent payments (#2F80ED).",
-    },
-    {
-        key: "dblue",
-        label: "Deep navy (dblue)",
-        description: "Used for formal font-display headings and prestige badges.",
-    },
-];
+function getSignatureFields(brandName: string): ColorFieldMeta[] {
+    return [
+        {
+            key: "pgreen",
+            label: "Tu Te green (pgreen)",
+            description: `${brandName} brand colors (text-pgreen, bg-pgreen).`,
+        },
+        {
+            key: "fgreen",
+            label: "Sprout green (fgreen)",
+            description: "A fresh green that supports the eco gradient (#6BCB77).",
+        },
+        {
+            key: "tblue",
+            label: "Sapphire blue (tblue)",
+            description: "Supporting blue for gradients and transparent payments (#2F80ED).",
+        },
+        {
+            key: "dblue",
+            label: "Deep navy (dblue)",
+            description: "Used for formal font-display headings and prestige badges.",
+        },
+    ];
+}
 
 const STRUCTURE_FIELDS: ColorFieldMeta[] = [
     {
@@ -115,6 +118,7 @@ export function ColorPalettePicker({
     onChangeLight,
     onChangeDark,
 }: ColorPalettePickerProps) {
+    const brandName = useBrandName();
     const [activeTab, setActiveTab] = useState<"light" | "dark">("light");
 
     const currentPalette = activeTab === "light" ? lightPalette : darkPalette;
@@ -247,10 +251,10 @@ export function ColorPalettePicker({
                     <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-emerald-500 text-[0.5625rem] text-white font-bold">
                         🌱
                     </span>
-                    Tử Tế Fund signature brand colors
+                    {brandName} signature brand colors
                 </div>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                    {SIGNATURE_FIELDS.map(renderField)}
+                    {getSignatureFields(brandName).map(renderField)}
                 </div>
             </div>
 

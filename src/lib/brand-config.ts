@@ -10,6 +10,7 @@ import { getPlatformSetting } from "@/lib/platform-settings";
 import { BRAND_LIBRARY_KEY, mergeBrandLibrary, parseStoredAssets, type BrandAsset } from "@/lib/brand-library";
 import {
     DEFAULT_BRAND_CONFIG,
+    DEFAULT_BRAND_NAME,
     parseBrandConfig,
     type BrandConfig,
     type HeroSlide,
@@ -34,6 +35,14 @@ export const getBrandConfig = cache(async (): Promise<BrandConfig> => {
         return { ...DEFAULT_BRAND_CONFIG, heroImages: [] };
     }
 });
+
+export async function getConfiguredBrandName(): Promise<string> {
+    try {
+        return parseBrandConfig(await getPlatformSetting(BRAND_ACTIVE_KEY)).brandName;
+    } catch {
+        return DEFAULT_BRAND_NAME;
+    }
+}
 
 export const getCampaignHeroSlides = cache(async (limit: number): Promise<HeroSlide[]> => {
     await connection();

@@ -1,5 +1,5 @@
 import { describe, expect, it } from '@jest/globals';
-import { normalizeGa4Id, pickImageUrl, toPlainDescription } from './seo';
+import { SITE_NAME, buildSocialMetadata, normalizeGa4Id, pickImageUrl, toPlainDescription } from './seo';
 
 describe('seo helpers', () => {
   it('normalizes GA4 measurement ids', () => {
@@ -19,5 +19,32 @@ describe('seo helpers', () => {
 
   it('picks the first usable image', () => {
     expect(pickImageUrl('', null, 'https://cdn.example/cover.jpg')).toBe('https://cdn.example/cover.jpg');
+  });
+
+  it('uses custom brandName in buildSocialMetadata and falls back to SITE_NAME', () => {
+    const custom = buildSocialMetadata({
+      title: 'Explore campaigns',
+      path: '/campaigns',
+      brandName: 'Lạc Hồng Fund',
+    });
+    expect(custom.title).toBe('Explore campaigns');
+    expect(custom.openGraph?.siteName).toBe('Lạc Hồng Fund');
+    expect(custom.openGraph?.title).toBe('Explore campaigns | Lạc Hồng Fund');
+    expect(custom.twitter?.title).toBe('Explore campaigns | Lạc Hồng Fund');
+
+    const withBrandInTitle = buildSocialMetadata({
+      title: 'Lạc Hồng Fund - Community',
+      path: '/',
+      brandName: 'Lạc Hồng Fund',
+    });
+    expect(withBrandInTitle.title).toEqual({ absolute: 'Lạc Hồng Fund - Community' });
+
+    const fallback = buildSocialMetadata({
+      title: 'About',
+      path: '/gioi-thieu',
+      brandName: '   ',
+    });
+    expect(fallback.openGraph?.siteName).toBe(SITE_NAME);
+    expect(fallback.openGraph?.title).toBe(`About | ${SITE_NAME}`);
   });
 });

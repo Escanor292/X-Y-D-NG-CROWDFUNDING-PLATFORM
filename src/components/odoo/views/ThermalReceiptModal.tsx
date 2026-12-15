@@ -1,6 +1,7 @@
 "use client";
 
 import { Printer, X } from "lucide-react";
+import { useI18n } from "@/i18n";
 import { vnd, vietqrImage } from "@/lib/odoo/money";
 
 interface ReceiptItem {
@@ -40,6 +41,7 @@ export function ThermalReceiptModal({
   cashierName = "Admin cashier",
   createdAt = new Date().toLocaleString("vi-VN"),
 }: ThermalReceiptProps) {
+  const { t } = useI18n();
   if (!isOpen) return null;
 
   const handlePrint = () => {
@@ -84,16 +86,16 @@ export function ThermalReceiptModal({
         </div>
 
         {/* The Printable 80mm Bill Container */}
-        <div className="overflow-y-auto pt-3 font-mono text-[11px] text-gray-800 leading-tight space-y-2.5 print:overflow-visible">
+        <div className="overflow-y-auto pt-3 font-mono text-[0.6875rem] text-gray-800 leading-tight space-y-2.5 print:overflow-visible">
           {/* Header */}
           <div className="text-center space-y-1">
             <div className="text-sm font-black uppercase tracking-wider text-black">
-              TU TE FUND — GIFT SHOP
+              {t("brand.name").toLocaleUpperCase("vi-VN")} — GIFT SHOP
             </div>
-            <div className="text-[10px] text-gray-600">
+            <div className="text-[0.625rem] text-gray-600">
               12 Nguyễn Văn Thủ, Đa Kao, District 1, Ho Chi Minh City
             </div>
-            <div className="text-[10px] text-gray-600">
+            <div className="text-[0.625rem] text-gray-600">
               Hotline: 0908 123 456 • Tax ID: 0318452201
             </div>
             <div className="text-xs font-bold pt-1.5 uppercase tracking-wide">
@@ -102,7 +104,7 @@ export function ThermalReceiptModal({
           </div>
 
           {/* Meta Info */}
-          <div className="border-t border-b border-dashed border-gray-400 py-1.5 space-y-0.5 text-[10px]">
+          <div className="border-t border-b border-dashed border-gray-400 py-1.5 space-y-0.5 text-[0.625rem]">
             <div className="flex justify-between">
               <span>Order:</span>
               <span className="font-bold">{orderCode}</span>
@@ -122,7 +124,7 @@ export function ThermalReceiptModal({
           </div>
 
           {/* Line Items Table */}
-          <table className="w-full text-left text-[10px]">
+          <table className="w-full text-left text-[0.625rem]">
             <thead>
               <tr className="border-b border-gray-300">
                 <th className="py-1">Item</th>
@@ -144,7 +146,7 @@ export function ThermalReceiptModal({
           </table>
 
           {/* Totals Calculation */}
-          <div className="border-t border-dashed border-gray-400 pt-2 space-y-1 text-[11px]">
+          <div className="border-t border-dashed border-gray-400 pt-2 space-y-1 text-[0.6875rem]">
             <div className="flex justify-between">
               <span>Goods total:</span>
               <span>{vnd(subtotal)}</span>
@@ -162,17 +164,17 @@ export function ThermalReceiptModal({
 
             {payMethod === "cash" ? (
               <>
-                <div className="flex justify-between text-[10px] pt-1">
+                <div className="flex justify-between text-[0.625rem] pt-1">
                   <span>Cash tendered:</span>
                   <span>{vnd(tenderAmount)}</span>
                 </div>
-                <div className="flex justify-between font-bold text-[11px]">
+                <div className="flex justify-between font-bold text-[0.6875rem]">
                   <span>Change:</span>
                   <span>{vnd(changeDue)}</span>
                 </div>
               </>
             ) : (
-              <div className="flex justify-between text-[10px] font-semibold text-emerald-700">
+              <div className="flex justify-between text-[0.625rem] font-semibold text-emerald-700">
                 <span>Type:</span>
                 <span>VIETQR TRANSFER</span>
               </div>
@@ -186,15 +188,15 @@ export function ThermalReceiptModal({
               alt="VietQR Bill"
               className="h-28 w-28 object-contain rounded border border-gray-200"
             />
-            <div className="text-[9px] text-gray-500">
+            <div className="text-[0.5625rem] text-gray-500">
               Scan the VietQR code to check the document and pay
             </div>
           </div>
 
           {/* Footer note */}
-          <div className="text-center text-[10px] text-gray-600 pt-1 border-t border-dashed border-gray-400">
+          <div className="text-center text-[0.625rem] text-gray-600 pt-1 border-t border-dashed border-gray-400">
             <div>Thank you & see you again!</div>
-            <div className="text-[9px] text-gray-400 mt-0.5">https://fund.fitlhu.com</div>
+            <div className="text-[0.5625rem] text-gray-400 mt-0.5">https://fund.fitlhu.com</div>
           </div>
         </div>
       </div>

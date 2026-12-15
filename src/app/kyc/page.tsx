@@ -5,8 +5,10 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { EkycWizard } from "@/components/kyc/EkycWizard";
 import { ManualKycForm } from "@/components/kyc/ManualKycForm";
+import { useBrandName } from "@/i18n";
 
 function KycInner() {
+  const brandName = useBrandName();
   const params = useSearchParams();
   const nextHref = params.get("next") || "/dashboard";
   const [ekycEnabled, setEkycEnabled] = useState<boolean | null>(null);
@@ -21,7 +23,7 @@ function KycInner() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-emerald-50/40 px-4 py-12">
       <div className="mx-auto max-w-3xl">
-        <p className="mb-2 text-xs font-black uppercase tracking-widest text-emerald-700">Tử Tế Fund</p>
+        <p className="mb-2 text-xs font-black uppercase tracking-widest text-emerald-700">{brandName}</p>
         <h1 className="mb-2 text-4xl font-black text-gray-900">
           {ekycEnabled === false ? "Identity verification" : "Digital identity verification"}
         </h1>

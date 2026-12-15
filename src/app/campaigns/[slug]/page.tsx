@@ -33,6 +33,7 @@ import { isPublicCampaignStatus, campaignModerationLabel } from "@/lib/moderatio
 import { getCampaignReviewFields } from "@/lib/moderation/campaign-review";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { absoluteUrl, buildSocialMetadata, pickImageUrl, toPlainDescription } from "@/lib/seo";
+import { getBrandConfig } from "@/lib/brand-config";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -58,21 +59,23 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
    }
 
    const progressPercent = Math.round((Number(campaign.currentAmount) / Number(campaign.goalAmount)) * 100);
+   const { brandName } = await getBrandConfig();
 
    return buildSocialMetadata({
-      title: `${campaign.title} | Tử Tế Fund`,
+      title: `${campaign.title} | ${brandName}`,
       description: toPlainDescription(campaign.description),
       path: `/campaigns/${campaign.slug}`,
       image: campaign.imageUrl || campaign.images?.[0],
       type: "article",
       modifiedTime: campaign.updatedAt.toISOString(),
       authors: campaign.users?.name ? [campaign.users.name] : undefined,
+      brandName,
    });
 }
 
 export default async function CampaignDetailPage({ params }: Params) {
    const { slug } = await params;
-   const session = await auth();
+   const [session, { brandName }] = await Promise.all([auth(), getBrandConfig()]);
 
    const campaign = await prisma.campaigns.findFirst({
       where: { OR: [{ slug }, { id: slug }] },
@@ -213,7 +216,7 @@ export default async function CampaignDetailPage({ params }: Params) {
                         "endDate": campaign.endDate?.toISOString(),
                         "isPartOf": {
                            "@type": "WebSite",
-                           "name": "Tử Tế Fund",
+                           "name": brandName,
                            "url": absoluteUrl("/"),
                         },
                      }}

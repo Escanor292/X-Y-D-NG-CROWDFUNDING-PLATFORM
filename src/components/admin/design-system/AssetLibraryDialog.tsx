@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import { ImagePlus, Loader2, Lock, Search, Trash2, X } from "lucide-react";
 import type { BrandAsset, LibraryKind } from "@/lib/brand-library";
+import { DEFAULT_BRAND_NAME } from "@/lib/brand-shared";
 import { SiteLogo } from "@/components/layout/SiteLogo";
 
 const TABS: { id: LibraryKind; label: string }[] = [
@@ -32,6 +33,7 @@ export function AssetLibraryDialog({
     items,
     selectedUrl,
     usedHeroUrls,
+    brandName = DEFAULT_BRAND_NAME,
     busy,
     onKind,
     onClose,
@@ -46,6 +48,7 @@ export function AssetLibraryDialog({
     items: BrandAsset[];
     selectedUrl: string | null;
     usedHeroUrls: string[];
+    brandName?: string;
     busy: boolean;
     onKind: (kind: LibraryKind) => void;
     onClose: () => void;
@@ -229,7 +232,7 @@ export function AssetLibraryDialog({
                     {kind === "logo" && (
                         <label className="flex items-center gap-2 text-sm text-gray-600 sm:col-span-3 dark:text-slate-300">
                             <input type="checkbox" checked={hideWordmark} onChange={(event) => setHideWordmark(event.target.checked)} />
-                            New logo already includes text; hide “Tử Tế Fund” when selected
+                            New logo already includes text; hide “{brandName}” when selected
                         </label>
                     )}
                 </form>

@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useI18n } from "@/i18n";
+import { getRelativeLuminance } from "@/lib/color-shared";
 
 type Burst = {
   x: number;
@@ -12,7 +14,23 @@ type Burst = {
   size: number;
 };
 
-const COLORS = ["#FFE56A", "#FF8A00", "#6BCB77", "#FFFFFF", "#2E8B57", "#FF4D6D"];
+function readCssVar(name: string, fallback: string): string {
+  if (typeof window === "undefined") return fallback;
+  const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  return value || fallback;
+}
+
+function resolveCelebrationColors(): string[] {
+  return [
+    "#FFE56A",
+    "#FF8A00",
+    readCssVar("--app-fgreen", "#6BCB77"),
+    readCssVar("--app-primary-foreground", "#FFFFFF"),
+    readCssVar("--app-pgreen", "#2E8B57"),
+    readCssVar("--app-tblue", "#2F80ED"),
+    "#FF4D6D",
+  ];
+}
 
 export default function PledgeCelebration({
   amountLabel,
@@ -27,6 +45,8 @@ export default function PledgeCelebration({
   isAnonymous?: boolean;
   onClose: () => void;
 }) {
+  const { t } = useI18n();
+  const brandName = t("brand.name");
   const supporterLabel = isAnonymous ? "Giọt nước thiện lành" : backerName?.trim() || "Khách ủng hộ";
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
@@ -36,6 +56,8 @@ export default function PledgeCelebration({
     if (!canvas) return;
     const context = canvas.getContext("2d");
     if (!context) return;
+    const colors = resolveCelebrationColors();
+    const ringColor = readCssVar("--app-celebrate-gold", "#FFE56A");
     let frame = 0;
     let running = true;
     const particles: Burst[] = [];
@@ -59,7 +81,7 @@ export default function PledgeCelebration({
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed - 2,
           life: 55 + Math.random() * 45,
-          color: COLORS[index % COLORS.length],
+          color: colors[index % colors.length],
           size: 2 + Math.random() * 4.5,
         });
       }
@@ -81,7 +103,7 @@ export default function PledgeCelebration({
           continue;
         }
         context.globalAlpha = Math.max(ring.life / 30, 0);
-        context.strokeStyle = "#FFE56A";
+        context.strokeStyle = ringColor;
         context.lineWidth = 3 * window.devicePixelRatio;
         context.beginPath();
         context.arc(ring.x, ring.y, ring.r, 0, Math.PI * 2);
@@ -121,15 +143,28 @@ export default function PledgeCelebration({
     canvas.height = 1350;
     const context = canvas.getContext("2d");
     if (!context) return;
+    const dblueCandidate = readCssVar("--app-dblue", "#06281A");
+    const dblueLum = getRelativeLuminance(dblueCandidate);
+    const stop0 = dblueLum !== null && dblueLum <= 0.25 ? dblueCandidate : "#06281A";
+
+    const pgreenCandidate = readCssVar("--app-pgreen", "#0E6B3A");
+    const pgreenLum = getRelativeLuminance(pgreenCandidate);
+    const stop1 = pgreenLum !== null && pgreenLum <= 0.35 ? pgreenCandidate : "#0E6B3A";
+
+    const stop2 = readCssVar("--app-fgreen", "#F4C430");
+
+    const fgCandidate = readCssVar("--app-primary-foreground", "#FFFFFF");
+    const fgLum = getRelativeLuminance(fgCandidate);
+
     const gradient = context.createLinearGradient(0, 0, 1080, 1350);
-    gradient.addColorStop(0, "#06281A");
-    gradient.addColorStop(0.5, "#0E6B3A");
-    gradient.addColorStop(1, "#F4C430");
+    gradient.addColorStop(0, stop0);
+    gradient.addColorStop(0.5, stop1);
+    gradient.addColorStop(1, stop2);
     context.fillStyle = gradient;
     context.fillRect(0, 0, 1080, 1350);
-    context.fillStyle = "#FFFFFF";
+    context.fillStyle = fgLum !== null && fgLum >= 0.7 ? fgCandidate : "#FFFFFF";
     context.font = "700 42px sans-serif";
-    context.fillText("TU TE FUND", 80, 160);
+    context.fillText(brandName.toLocaleUpperCase("vi-VN"), 80, 160);
     context.font = "900 92px sans-serif";
     context.fillText("KINDNESS", 80, 520);
     context.fillText("LANDED", 80, 630);
@@ -159,23 +194,23 @@ export default function PledgeCelebration({
   };
 
   return (
-    <div className="fixed inset-0 z-[80] overflow-hidden bg-[#04140C] text-white">
+    <div className="fixed inset-0 z-[80] overflow-hidden bg-[var(--app-celebrate-bg,#04140C)] text-white">
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(255,229,106,0.38),transparent_58%)]" />
       <div ref={cardRef} className="relative z-10 flex min-h-full flex-col items-center justify-center px-6 py-16 text-center">
-        <p className="text-xs font-black uppercase tracking-[0.45em] text-[#FFE56A]">Tử Tế Fund</p>
+        <p className="text-xs font-black uppercase tracking-[0.45em] text-[var(--app-celebrate-gold,#FFE56A)]">{brandName}</p>
         <h2 className="mt-6 font-black leading-none tracking-tight text-[18vw] sm:text-8xl">
           BÙNG NỔ
           <span className="block text-fgreen">TỬ TẾ</span>
         </h2>
-        <p className="mt-6 text-3xl font-black text-[#FFE56A] sm:text-5xl">{amountLabel}</p>
+        <p className="mt-6 text-3xl font-black text-[var(--app-celebrate-gold,#FFE56A)] sm:text-5xl">{amountLabel}</p>
         <p className="mt-3 max-w-xl text-lg font-semibold text-white/85">{campaignTitle || "Bạn vừa tiếp sức cho một chiến dịch"}</p>
         <p className="mt-4 rounded-full border border-white/25 bg-white/10 px-5 py-2 text-sm font-bold text-white/90">
-          Người ủng hộ: <span className="text-[#FFE56A]">{supporterLabel}</span>
+          Người ủng hộ: <span className="text-[var(--app-celebrate-gold,#FFE56A)]">{supporterLabel}</span>
         </p>
         <p className="mt-8 max-w-md text-sm text-white/70">Screenshot this and send it to someone you want to bring along.</p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <button type="button" onClick={shareCard} className="rounded-full bg-[#FFE56A] px-6 py-3 text-sm font-black text-[#04140C]">Share image</button>
+          <button type="button" onClick={shareCard} className="rounded-full bg-[var(--app-celebrate-gold,#FFE56A)] px-6 py-3 text-sm font-black text-[var(--app-celebrate-bg,#04140C)]">Share image</button>
           <button type="button" onClick={onClose} className="rounded-full border border-white/30 px-6 py-3 text-sm font-bold text-white">View receipt</button>
         </div>
       </div>

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { KeyRound, Loader2, RefreshCw, Save, ShieldCheck, Sparkles, Trash2 } from "lucide-react";
 import { SecretKeyInput } from "@/components/ui/secret-key-input";
+import { useBrandName } from "@/i18n";
 import type { AssistantModelOption } from "@/lib/assistant-models";
 import type { AssistantProvider } from "@/lib/assistant-config";
 import {
@@ -29,6 +30,7 @@ const DEFAULT_MODEL_HINT: Record<string, string> = {
 };
 
 export default function AiSettingsForm({ initial, usage, platform, suggestions }: Props) {
+  const brandName = useBrandName();
   const [mode, setMode] = useState<UserAiMode>(initial.mode);
   const [provider, setProvider] = useState(initial.provider);
   const [model, setModel] = useState(initial.model);
@@ -143,7 +145,7 @@ export default function AiSettingsForm({ initial, usage, platform, suggestions }
               <ShieldCheck size={16} className="text-pgreen" /> AI của nền tảng
             </div>
             <p className="mt-1 text-xs text-muted">
-              Dùng key của Tử Tế Fund, model do Admin chọn.{" "}
+              Dùng key của {brandName}, model do Admin chọn.{" "}
               {today.unlimited ? (
                 <>
                   Tài khoản Admin <strong>không giới hạn lượt</strong>.

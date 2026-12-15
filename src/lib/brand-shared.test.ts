@@ -1,6 +1,7 @@
 import { describe, expect, it } from "@jest/globals";
 import {
     BrandConfigSchema,
+    DEFAULT_BRAND_NAME,
     isSafeAssetUrl,
     mergeHeroSlides,
     parseBrandConfig,
@@ -17,11 +18,39 @@ describe("brand config", () => {
     });
 
     it("falls back when the stored value is missing or broken", () => {
+        expect(parseBrandConfig(null).brandName).toBe(DEFAULT_BRAND_NAME);
         expect(parseBrandConfig(null).heroMode).toBe("current");
         expect(parseBrandConfig(null).heroMark).toBe("leaf");
         expect(parseBrandConfig(null).hideWordmark).toBe(false);
-        expect(parseBrandConfig("{")).toEqual(expect.objectContaining({ logoUrl: null, heroImages: [] }));
+        expect(parseBrandConfig("{")).toEqual(expect.objectContaining({ brandName: DEFAULT_BRAND_NAME, logoUrl: null, heroImages: [] }));
         expect(parseBrandConfig(JSON.stringify({ heroMode: "nope" })).heroMode).toBe("current");
+    });
+
+    it("handles brandName backward-compatibly with null, whitespace, and max length", () => {
+        const legacyJson = JSON.stringify({
+            logoUrl: null,
+            iconUrl: null,
+            hideWordmark: false,
+            heroMark: "leaf",
+            heroMode: "current",
+            heroIntervalSec: 5,
+            heroImages: [],
+            useCampaignImages: false,
+            campaignLimit: 6,
+        });
+        expect(parseBrandConfig(legacyJson).brandName).toBe(DEFAULT_BRAND_NAME);
+
+        const withNull = JSON.stringify({ ...JSON.parse(legacyJson), brandName: null });
+        expect(parseBrandConfig(withNull).brandName).toBe(DEFAULT_BRAND_NAME);
+
+        const withWhitespace = JSON.stringify({ ...JSON.parse(legacyJson), brandName: "   " });
+        expect(parseBrandConfig(withWhitespace).brandName).toBe(DEFAULT_BRAND_NAME);
+
+        const withCustom = BrandConfigSchema.parse({ ...JSON.parse(legacyJson), brandName: "  Lạc Hồng Fund  " });
+        expect(withCustom.brandName).toBe("Lạc Hồng Fund");
+
+        const tooLong = BrandConfigSchema.safeParse({ ...JSON.parse(legacyJson), brandName: "A".repeat(61) });
+        expect(tooLong.success).toBe(false);
     });
 
     it("keeps a valid config and blanks an empty logo", () => {

@@ -2,6 +2,17 @@ import { randomBytes, randomUUID } from "crypto";
 import { prisma } from "@/lib/prisma";
 import { sendTransactionalEmail } from "@/lib/mail";
 import { getSiteUrl } from "@/lib/seo";
+import { getConfiguredBrandName } from "@/lib/brand-config";
+import { DEFAULT_BRAND_NAME } from "@/lib/brand-shared";
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
 import {
   classifyMoneyFlow,
   documentKindForFlow,
@@ -100,6 +111,7 @@ export async function sendCertificateEmail(code: string) {
     return { delivered: false as const, reason: "no-email" as const };
   }
 
+  const brandName = await getConfiguredBrandName();
   const url = certificatePublicUrl(certificate.code);
   const kindLabel = documentKindLabel(certificate.documentKind as TaxDocumentKind);
   const flowLabel = moneyFlowLabel(certificate.flowType as MoneyFlow);
@@ -109,7 +121,7 @@ export async function sendCertificateEmail(code: string) {
     : flowLabel.includes("ships now")
       ? "quà tặng — giao ngay"
       : "quà tặng — đặt trước";
-  const subject = `${kindLabelVi} ${certificate.code} — Tử Tế Fund`;
+  const subject = `${kindLabelVi} ${certificate.code} — ${brandName}`;
   const text = [
     `Xin chào,`,
     ``,
@@ -125,12 +137,12 @@ export async function sendCertificateEmail(code: string) {
 
   const html = `
     <p>Xin chào,</p>
-    <p>Đây là <strong>${kindLabelVi}</strong> cho khoản <strong>${flowLabelVi}</strong>.</p>
-    <p>Mã: <strong>${certificate.code}</strong><br/>
+    <p>Đây là <strong>${escapeHtml(kindLabelVi)}</strong> cho khoản <strong>${escapeHtml(flowLabelVi)}</strong>.</p>
+    <p>Mã: <strong>${escapeHtml(certificate.code)}</strong><br/>
     Số tiền: <strong>${Number(certificate.amount).toLocaleString("vi-VN")}₫</strong><br/>
-    ${certificate.campaigns?.title ? `Chiến dịch: ${certificate.campaigns.title}<br/>` : ""}
+    ${certificate.campaigns?.title ? `Chiến dịch: ${escapeHtml(certificate.campaigns.title)}<br/>` : ""}
     </p>
-    <p><a href="${url}">Xem và in chứng từ</a></p>
+    <p><a href="${escapeHtml(url)}">Xem và in chứng từ</a></p>
     <p style="color:#666;font-size:13px">Chứng từ này <strong>không phải hóa đơn VAT</strong>. Người gây quỹ sẽ xuất hóa đơn nếu bạn yêu cầu và họ đủ điều kiện. Đăng nhập bằng đúng email này để lưu vào Kho của bạn.</p>
   `;
 
@@ -241,7 +253,11 @@ export function certificateHtml(input: {
   ownerPhone?: string | null;
   tipAmount?: number;
   verifyUrl?: string;
+  brandName?: string;
 }) {
+  const brandName = input.brandName?.trim() || DEFAULT_BRAND_NAME;
+  const escapedBrandName = escapeHtml(brandName);
+  const escapedUpperBrand = escapeHtml(brandName.toLocaleUpperCase("vi-VN"));
   const amount = Number(input.amount).toLocaleString("vi-VN");
   const amountWords = input.amountWords || `${amount} ₫`;
   const issued = new Intl.DateTimeFormat("vi-VN", {
@@ -256,7 +272,7 @@ export function certificateHtml(input: {
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Certificate ${input.code} — Tử Tế Fund</title>
+  <title>Certificate ${escapeHtml(input.code)} — ${escapedBrandName}</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&display=swap');
     * { box-sizing: border-box; }
@@ -332,13 +348,13 @@ export function certificateHtml(input: {
     <!-- HEADER -->
     <div class="header">
       <div class="logo-block">
-        <span class="logo-name">🌱 Tử Tế Fund</span>
+        <span class="logo-name">🌱 ${escapedBrandName}</span>
         <span class="logo-sub">Community crowdfunding platform</span>
       </div>
       <div class="header-right">
         <div class="label">Verification code</div>
-        <div class="code-val">${input.code}</div>
-        <div class="stamp-outer">TU TE<br/>FUND<br/>·<br/>DOCUMENT<br/>ELECTRONIC</div>
+        <div class="code-val">${escapeHtml(input.code)}</div>
+        <div class="stamp-outer">${escapedUpperBrand}<br/>·<br/>DOCUMENT<br/>ELECTRONIC</div>
       </div>
     </div>
 
@@ -352,66 +368,66 @@ export function certificateHtml(input: {
     <!-- VINH DANH -->
     <div class="honor-block">
       <div class="honor-label">With respect, we honor and give thanks</div>
-      <div class="honor-name">${input.displayName}</div>
+      <div class="honor-name">${escapeHtml(input.displayName)}</div>
       <div class="honor-meta">
-        ${input.ownerEmail ? `Email: ${input.ownerEmail}` : ""}
-        ${input.ownerPhone ? `&nbsp;&nbsp;|&nbsp;&nbsp;Phone: ${input.ownerPhone}` : ""}
+        ${input.ownerEmail ? `Email: ${escapeHtml(input.ownerEmail)}` : ""}
+        ${input.ownerPhone ? `&nbsp;&nbsp;|&nbsp;&nbsp;Phone: ${escapeHtml(input.ownerPhone)}` : ""}
       </div>
       <div class="honor-meta" style="margin-top:4px">Voluntarily contributed, with no product or reward, in support of:</div>
     </div>
 
     <!-- PROJECT AND DETAILS -->
     <table class="info-table">
-      ${input.campaignTitle ? `<tr><td>Campaign name</td><td>${input.campaignTitle}</td></tr>` : ""}
-      ${input.creatorName ? `<tr><td>Fundraiser</td><td>${input.creatorName} <span style="font-size:11px;color:#6B7280;">(${kycLabel})</span></td></tr>` : ""}
+      ${input.campaignTitle ? `<tr><td>Campaign name</td><td>${escapeHtml(input.campaignTitle)}</td></tr>` : ""}
+      ${input.creatorName ? `<tr><td>Fundraiser</td><td>${escapeHtml(input.creatorName)} <span style="font-size:11px;color:#6B7280;">(${kycLabel})</span></td></tr>` : ""}
       <tr><td>Type</td><td>Voluntary donation with no reward</td></tr>
-      ${input.transactionId ? `<tr><td>Transaction code</td><td style="font-family:monospace;font-size:12px">${input.transactionId}</td></tr>` : ""}
+      ${input.transactionId ? `<tr><td>Transaction code</td><td style="font-family:monospace;font-size:12px">${escapeHtml(input.transactionId)}</td></tr>` : ""}
       <tr>
         <td>Amount</td>
         <td>
           <span class="amount-big">${amount} ₫</span><br/>
-          <span style="font-size:11px;color:#4B5563;">(${amountWords})</span>
+          <span style="font-size:11px;color:#4B5563;">(${escapeHtml(amountWords)})</span>
         </td>
       </tr>
       ${input.tipAmount && input.tipAmount > 0 ? `<tr><td>Also support the platform</td><td>${Number(input.tipAmount).toLocaleString("vi-VN")} ₫</td></tr>` : ""}
       <tr><td>Method</td><td>Intermediary bank account transfer</td></tr>
-      <tr><td>Issued at</td><td>${issued}</td></tr>
-      <tr><td>Honoree name</td><td>${input.displayName}</td></tr>
+      <tr><td>Issued at</td><td>${escapeHtml(issued)}</td></tr>
+      <tr><td>Honoree name</td><td>${escapeHtml(input.displayName)}</td></tr>
     </table>
 
     <!-- THANK YOU -->
     <div class="gratitude">
-      Thank you for trusting this campaign and choosing to walk with it on Tử Tế Fund. Your generosity is a
+      Thank you for trusting this campaign and choosing to walk with it on ${escapedBrandName}. Your generosity is a
       precious source of motivation for the fundraiser and the community. This document records your voluntary
       contribution as a meaningful mark of goodwill.
     </div>
 
     <!-- SIGNATURE -->
-    <div style="font-size:12px;color:#6B7280;margin-bottom:8px;">Issued: ${issued}</div>
+    <div style="font-size:12px;color:#6B7280;margin-bottom:8px;">Issued: ${escapeHtml(issued)}</div>
     <div class="sig-row">
       <div class="sig-box">
         <div class="sig-title">Platform representative</div>
-        <div class="sig-title">Tử Tế Fund</div>
+        <div class="sig-title">${escapedBrandName}</div>
         <div class="sig-digital">✦ System digital signature ✦</div>
         <div class="sig-name">Operations</div>
         <div class="sig-note">Issued automatically and verifiable at the link below</div>
       </div>
       <div class="sig-box">
         <div class="sig-title">Fundraiser</div>
-        ${input.creatorName ? `<div class="sig-name">${input.creatorName}</div>` : ""}
+        ${input.creatorName ? `<div class="sig-name">${escapeHtml(input.creatorName)}</div>` : ""}
         <div class="sig-note" style="margin-top:10px">Document issued by the marketplace.<br/>The creator confirms during reconciliation.</div>
       </div>
     </div>
 
     <!-- DISCLAIMER -->
     <div class="disclaimer">
-      ⓘ This is an internal payment-reconciliation document issued automatically by Tử Tế Fund after the money is confirmed in
+      ⓘ This is an internal payment-reconciliation document issued automatically by ${escapedBrandName} after the money is confirmed in
       the intermediary bank account. <strong>It is not a VAT invoice or an e-invoice under Decree 123/2020/ND-CP.</strong>
     </div>
 
     <!-- FOOTER -->
     <div class="cert-footer">
-      Reconciliation: <strong>${verifyUrl}</strong>
+      Reconciliation: <strong>${escapeHtml(verifyUrl)}</strong>
     </div>
 
   </div>

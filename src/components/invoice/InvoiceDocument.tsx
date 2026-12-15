@@ -1,3 +1,5 @@
+import { DEFAULT_BRAND_NAME } from "@/lib/brand-shared";
+
 export type InvoiceDocumentData = {
   invoiceNumber: string;
   issuedAt: string;
@@ -46,13 +48,20 @@ function Field({ label, value }: { label: string; value?: string | null }) {
   );
 }
 
-export function InvoiceDocument({ data }: { data: InvoiceDocumentData }) {
+export function InvoiceDocument({
+  data,
+  brandName = DEFAULT_BRAND_NAME,
+}: {
+  data: InvoiceDocumentData;
+  brandName?: string;
+}) {
+  const safeBrandName = brandName.trim() || DEFAULT_BRAND_NAME;
   const qty = data.quantity && data.quantity > 0 ? data.quantity : 1;
   const goods = data.amount;
   const vat = data.vatAmount || 0;
   const total = data.totalAmount || goods + vat;
   const symbol = data.invoiceSymbol || "1C26TTF";
-  const sellerName = data.sellerName || "Tử Tế Fund Platform Limited Liability Company";
+  const sellerName = data.sellerName || `${safeBrandName} Platform Limited Liability Company`;
   const number = data.invoiceNumber.replace(/^(INV-|PI-|TTF-)/i, "");
   const vatLabel = data.vatRateLabel || (vat > 0 ? "8%" : "Not subject to VAT");
   const kindLabel = data.kind === "PLATFORM_FEE" ? "Platform service-fee invoice" : "Sales invoice / gift receipt";
@@ -69,7 +78,7 @@ export function InvoiceDocument({ data }: { data: InvoiceDocumentData }) {
             TT
           </div>
           <div>
-            <p className="text-sm font-black leading-tight text-emerald-800">TU TE FUND</p>
+            <p className="text-sm font-black leading-tight text-emerald-800">{safeBrandName.toLocaleUpperCase("vi-VN")}</p>
             <p className="text-[0.625rem] uppercase tracking-wider text-gray-500">Crowdfunding</p>
           </div>
         </div>

@@ -109,7 +109,14 @@ export default function TrackingMapInner({
         return layers;
       };
 
-      const forwardTone = { color: '#2E8B57', halo: '#2E8B57', dash: '8, 12' };
+      const cs = getComputedStyle(document.documentElement);
+      const cssVar = (name: string, fb: string) => cs.getPropertyValue(name).trim() || fb;
+
+      const forwardTone = {
+        color: cssVar('--app-pgreen', '#2E8B57'),
+        halo: cssVar('--app-pgreen', '#2E8B57'),
+        dash: '8, 12',
+      };
       const returnTone = { color: '#D97706', halo: '#F59E0B', dash: '6, 10' };
 
       const returnStart = data.checkpoints.findIndex((c) => c.isReturn);
@@ -177,10 +184,10 @@ export default function TrackingMapInner({
 
         marker.bindPopup(`
           <div style="font-family: inherit; font-size: 13px; line-height: 1.4; padding: 2px;">
-            <p style="font-weight: 700; color: #1F4E79; margin: 0 0 4px 0;">${cp.title}</p>
-            <p style="color: #64748b; margin: 0 0 4px 0; font-size: 11px;">📍 ${cp.locationName}</p>
-            <p style="color: #0f172a; margin: 0 0 4px 0;">${cp.description}</p>
-            <span style="font-size: 10px; color: #2E8B57; font-weight: 600;">🕒 ${cp.time}</span>
+            <p style="font-weight: 700; color: var(--app-dblue, #1F4E79); margin: 0 0 4px 0;">${cp.title}</p>
+            <p style="color: var(--app-muted, #64748b); margin: 0 0 4px 0; font-size: 11px;">📍 ${cp.locationName}</p>
+            <p style="color: var(--app-ink, var(--foreground, #0f172a)); margin: 0 0 4px 0;">${cp.description}</p>
+            <span style="font-size: 10px; color: var(--app-pgreen, #2E8B57); font-weight: 600;">🕒 ${cp.time}</span>
           </div>
         `);
 

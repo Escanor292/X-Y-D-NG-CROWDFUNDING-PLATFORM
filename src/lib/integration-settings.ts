@@ -35,6 +35,7 @@ function encryptSecrets(obj: IntegrationSettings): IntegrationSettings {
 }
 
 export const INTEGRATION_SETTINGS_KEY = "integration_settings";
+export const DEFAULT_PLATFORM_LEGAL_NAME = "Tử Tế Fund Platform Limited Liability Company";
 
 export type IntegrationSettings = {
   // Cloudinary
@@ -96,7 +97,7 @@ const DEFAULTS: IntegrationSettings = {
   escrowAccountNumber: "0123456789",
   escrowAccountHolder: "CONG TY TUTE FUND",
   escrowBankBranch: "",
-  platformLegalName: "Tử Tế Fund Platform Limited Liability Company",
+  platformLegalName: DEFAULT_PLATFORM_LEGAL_NAME,
   platformLegalAddress: "Vietnam",
   platformTaxCode: "",
   platformPhone: "hello@fund.fitlhu.com",
@@ -234,6 +235,19 @@ export async function saveIntegrationSettings(input: Partial<IntegrationSettings
   const next = normalizeIntegrationSettings(input);
   await setPlatformSetting(INTEGRATION_SETTINGS_KEY, JSON.stringify(encryptSecrets(next)));
   return next;
+}
+
+export function resolvePlatformLegalName(
+  settings: Pick<IntegrationSettings, "platformLegalName">,
+  brandName: string,
+  suffix = "Platform Limited Liability Company",
+): string {
+  const configured = (settings.platformLegalName || "").trim();
+  if (configured && configured !== DEFAULT_PLATFORM_LEGAL_NAME) {
+    return configured;
+  }
+  const safeBrand = brandName.trim() || "Tử Tế Fund";
+  return suffix ? `${safeBrand} ${suffix}`.trim() : safeBrand;
 }
 
 // Convenience: mask secret

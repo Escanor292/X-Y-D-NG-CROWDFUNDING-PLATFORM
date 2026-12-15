@@ -23,6 +23,7 @@ import {
   Tag,
 } from "lucide-react";
 import { formatVND } from "@/lib/utils";
+import { useBrandName } from "@/i18n";
 import { toast } from "sonner";
 
 interface RewardItem {
@@ -62,6 +63,7 @@ interface Props {
 }
 
 export default function CreatorChannelsClient({ user, campaigns }: Props) {
+  const brandName = useBrandName();
   const [copied, setCopied] = useState(false);
   const [isSimulating, setIsSimulating] = useState(false);
 
@@ -357,7 +359,7 @@ export default function CreatorChannelsClient({ user, campaigns }: Props) {
               Set a custom domain for your shop
             </h2>
             <p className="text-xs text-gray-500 mt-1 leading-relaxed">
-              You can attach a personal domain (for example, `yourbrand.vn`) to your shop on Tử Tế Fund.
+              You can attach a personal domain (for example, `yourbrand.vn`) to your shop on {brandName}.
               The system issues a free HTTPS SSL certificate automatically.
             </p>
           </div>

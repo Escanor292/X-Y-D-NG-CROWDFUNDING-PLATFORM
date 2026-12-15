@@ -1,14 +1,21 @@
 import { NextResponse } from "next/server";
+import { getConfiguredBrandName } from "@/lib/brand-config";
 
-const BODY = {
-  error: "Webhooks and payment gateways are off. Tử Tế Fund reconciles intermediary bank transfers via admin settle.",
-  code: "ESCROW_BANK_ONLY",
-};
+async function disabledResponse() {
+  const brandName = await getConfiguredBrandName();
+  return NextResponse.json(
+    {
+      error: `Webhooks and payment gateways are off. ${brandName} reconciles intermediary bank transfers via admin settle.`,
+      code: "ESCROW_BANK_ONLY",
+    },
+    { status: 410 }
+  );
+}
 
 export async function POST() {
-  return NextResponse.json(BODY, { status: 410 });
+  return disabledResponse();
 }
 
 export async function GET() {
-  return NextResponse.json(BODY, { status: 410 });
+  return disabledResponse();
 }

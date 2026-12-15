@@ -2,6 +2,7 @@ import Link from "next/link";
 import prisma from "@/lib/prisma";
 import { Rocket } from "lucide-react";
 import { buildSocialMetadata } from "@/lib/seo";
+import { getBrandConfig } from "@/lib/brand-config";
 import T from "@/i18n/T";
 import CatalogLabel from "@/i18n/CatalogLabel";
 import { CampaignGrid } from "@/components/campaigns/CampaignGrid";
@@ -14,11 +15,15 @@ const CATEGORY_CHIPS = MAIN_CATEGORIES.filter((item) => item !== "Kinh doanh" &&
 
 const PAGE_SIZE = 12;
 
-export const metadata = buildSocialMetadata({
-  title: "Explore campaigns",
-  description: "Open fundraisers on Tử Tế Fund. Back ideas, causes, and kind products.",
-  path: "/campaigns",
-});
+export async function generateMetadata() {
+  const { brandName } = await getBrandConfig();
+  return buildSocialMetadata({
+    title: "Explore campaigns",
+    description: `Open fundraisers on ${brandName}. Back ideas, causes, and kind products.`,
+    path: "/campaigns",
+    brandName,
+  });
+}
 
 export default async function CampaignsPage({
   searchParams,

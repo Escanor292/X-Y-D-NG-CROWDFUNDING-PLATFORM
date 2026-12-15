@@ -4,6 +4,7 @@ import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { InvoiceDocument, type InvoiceDocumentData } from "@/components/invoice/InvoiceDocument";
 import { getVatInvoiceView } from "@/lib/invoice-generator";
+import { getBrandConfig } from "@/lib/brand-config";
 import PrintInvoiceButton from "./PrintInvoiceButton";
 
 export const dynamic = "force-dynamic";
@@ -39,7 +40,10 @@ export default async function VatInvoicePage({
 }) {
   const { number } = await params;
   const decoded = decodeURIComponent(number);
-  const data = await getVatInvoiceView(decoded);
+  const [data, brand] = await Promise.all([
+    getVatInvoiceView(decoded),
+    getBrandConfig(),
+  ]);
   if (!data) notFound();
 
   const session = await auth().catch(() => null);
@@ -88,7 +92,7 @@ export default async function VatInvoicePage({
             </Link>
           </div>
         </div>
-        <InvoiceDocument data={viewData} />
+        <InvoiceDocument data={viewData} brandName={brand.brandName} />
       </div>
     </main>
   );

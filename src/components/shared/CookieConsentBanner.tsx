@@ -8,8 +8,10 @@ import {
   OPEN_COOKIE_SETTINGS_EVENT,
   setProductAnalyticsConsent,
 } from "@/lib/analytics-client";
+import { useBrandName } from "@/i18n";
 
 export function CookieConsentBanner() {
+  const brandName = useBrandName();
   const [visible, setVisible] = useState(false);
   const [customize, setCustomize] = useState(false);
   const [analyticsEnabled, setAnalyticsEnabled] = useState(false);
@@ -62,7 +64,7 @@ export function CookieConsentBanner() {
               Quyền riêng tư & Cookie (Luật BVDLCN 91/2025/QH15)
             </p>
             <p className="text-xs leading-relaxed text-gray-600 dark:text-slate-300">
-              Tử Tế Fund chỉ sử dụng cookie thiết yếu để đăng nhập và bảo mật. Cookie phân tích (thống kê hành vi & GA4) bị <strong>tắt mặc định</strong> và chỉ hoạt động khi bạn đồng ý. Xem{" "}
+              {brandName} chỉ sử dụng cookie thiết yếu để đăng nhập và bảo mật. Cookie phân tích (thống kê hành vi & GA4) bị <strong>tắt mặc định</strong> và chỉ hoạt động khi bạn đồng ý. Xem{" "}
               <Link href="/policy/privacy" className="font-semibold text-emerald-700 underline dark:text-emerald-400">
                 Chính sách bảo mật
               </Link>{" "}

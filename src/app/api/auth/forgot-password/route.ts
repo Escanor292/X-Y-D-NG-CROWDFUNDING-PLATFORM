@@ -8,6 +8,7 @@ import {
 } from "@/lib/password-reset";
 import { isSimulationMode } from "@/lib/platform-settings";
 import { redisRateLimit } from "@/lib/redis";
+import { getConfiguredBrandName } from "@/lib/brand-config";
 
 const RATE_LIMIT = { limit: 5, windowSeconds: 900 };
 
@@ -70,13 +71,14 @@ export async function POST(request: NextRequest) {
     // SEC-05: Never return resetUrl or debugResetUrl in production,
     // or when an administrator has not explicitly turned simulation mode on.
     if (!isProduction && simulation) {
+      const brandName = await getConfiguredBrandName();
       return NextResponse.json({
         ...GENERIC_RESPONSE,
         simulation: true,
         simulatedMail: {
           to: user.email,
-          from: "Tử Tế Fund",
-          subject: "Đặt lại mật khẩu Tử Tế Fund của bạn",
+          from: brandName,
+          subject: `Đặt lại mật khẩu ${brandName} của bạn`,
           resetUrl,
         },
       }, { status: 202 });

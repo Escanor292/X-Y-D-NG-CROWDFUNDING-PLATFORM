@@ -7,7 +7,13 @@ import SurfaceEnglish from "@/components/i18n/SurfaceEnglish";
 import { THEME_STORAGE_KEY } from "@/lib/preferences";
 import ThemeColorMeta from "@/components/layout/ThemeColorMeta";
 
-export function Providers({ children }: { children: React.ReactNode }) {
+export function Providers({
+  children,
+  brandName,
+}: {
+  children: React.ReactNode;
+  brandName?: string;
+}) {
   return (
     <ThemeProvider
       attribute="class"
@@ -16,7 +22,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
       disableTransitionOnChange
       storageKey={THEME_STORAGE_KEY}
     >
-      <LocaleProvider>
+      <LocaleProvider brandName={brandName}>
         <SurfaceEnglish />
         <SessionProvider>
           <ThemeColorMeta />

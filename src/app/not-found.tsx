@@ -1,12 +1,17 @@
 import Link from "next/link";
 import { Home, Compass, ShoppingBag, ArrowRight, HelpCircle, FileText } from "lucide-react";
+import { getBrandConfig } from "@/lib/brand-config";
 
-export const metadata = {
-  title: "404 - Không tìm thấy trang | Tử Tế Fund",
-  description: "Trang bạn mở không tồn tại hoặc đã được chuyển đi trên nền tảng gây quỹ cộng đồng Tử Tế Fund.",
-};
+export async function generateMetadata() {
+  const { brandName } = await getBrandConfig();
+  return {
+    title: "404 - Không tìm thấy trang",
+    description: `Trang bạn mở không tồn tại hoặc đã được chuyển đi trên nền tảng gây quỹ cộng đồng ${brandName}.`,
+  };
+}
 
-export default function NotFound() {
+export default async function NotFound() {
+  const { brandName } = await getBrandConfig();
   return (
     <div className="min-h-[75vh] flex items-center justify-center px-4 py-16 sm:px-6 lg:px-8">
       <div className="max-w-2xl w-full text-center space-y-8 animate-fade-in-up">
@@ -22,7 +27,7 @@ export default function NotFound() {
             Không tìm thấy trang
           </h2>
           <p className="max-w-lg mx-auto text-base text-gray-600 dark:text-slate-300 leading-relaxed">
-            Đường dẫn bạn mở có thể đã hết hạn, đã đổi, hoặc không tồn tại trên Tử Tế Fund.
+            Đường dẫn bạn mở có thể đã hết hạn, đã đổi, hoặc không tồn tại trên {brandName}.
           </p>
         </div>
 
@@ -78,7 +83,7 @@ export default function NotFound() {
             >
               <div className="flex items-center justify-between mb-1">
                 <span className="font-bold text-sm text-gray-900 dark:text-white group-hover:text-pgreen transition">
-                  Về Tử Tế Fund
+                  Về {brandName}
                 </span>
                 <ArrowRight size={16} className="text-gray-400 group-hover:text-pgreen transition" />
               </div>

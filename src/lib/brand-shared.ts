@@ -11,6 +11,7 @@ export const HERO_MARKS = ["leaf", "crane"] as const;
 export type HeroMark = (typeof HERO_MARKS)[number];
 
 export const MAX_HERO_IMAGES = 12;
+export const DEFAULT_BRAND_NAME = "Tử Tế Fund";
 export const DEFAULT_ICON_PATH = "/brand/default-icon.svg";
 export const LAC_HONG_LOGO_PATH = "/brand/lhu-lockup.png";
 export const LAC_HONG_CRANE_PATH = "/brand/lhu-crane.png";
@@ -28,6 +29,7 @@ export interface HeroSlide {
 }
 
 export interface BrandConfig {
+    brandName: string;
     logoUrl: string | null;
     iconUrl: string | null;
     hideWordmark: boolean;
@@ -40,6 +42,7 @@ export interface BrandConfig {
 }
 
 export const DEFAULT_BRAND_CONFIG: BrandConfig = {
+    brandName: DEFAULT_BRAND_NAME,
     logoUrl: null,
     iconUrl: null,
     hideWordmark: false,
@@ -87,6 +90,13 @@ const OptionalUrl = z
     .refine((value) => value === null || isSafeAssetUrl(value), "Invalid URL");
 
 export const BrandConfigSchema = z.object({
+    brandName: z
+        .union([z.string().max(60), z.null()])
+        .optional()
+        .transform((value) => {
+            const trimmed = (value ?? "").trim();
+            return trimmed || DEFAULT_BRAND_NAME;
+        }),
     logoUrl: OptionalUrl,
     iconUrl: OptionalUrl,
     hideWordmark: z.boolean().default(false),

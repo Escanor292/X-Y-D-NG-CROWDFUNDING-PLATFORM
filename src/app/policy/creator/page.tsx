@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { PolicyCard, PolicyShell } from "@/components/policy/PolicyShell";
+import { getBrandConfig } from "@/lib/brand-config";
 
-export default function CreatorTermsPage() {
+export default async function CreatorTermsPage() {
+  const { brandName } = await getBrandConfig();
   return (
     <PolicyShell
       title="Fundraiser terms"
-      subtitle="Applies when you create, submit for review, or publish a campaign on Tử Tế Fund."
+      subtitle={`Applies when you create, submit for review, or publish a campaign on ${brandName}.`}
     >
       <PolicyCard title="1. Requirements to open a campaign">
         <ul className="list-disc pl-5 space-y-2">
@@ -37,7 +39,7 @@ export default function CreatorTermsPage() {
 
       <PolicyCard title="4. Obligations outside the marketplace">
         <p>
-          Tax, invoices, notice to the local People's Committee if the campaign falls under Decree 93, and e-commerce notification or registration if you sell regularly, are the fundraiser's duties. Tử Tế Fund does not file tax for you and does not withhold tax at source. The tax guide for in-stock goods is at{" "}
+          Tax, invoices, notice to the local People's Committee if the campaign falls under Decree 93, and e-commerce notification or registration if you sell regularly, are the fundraiser's duties. {brandName} does not file tax for you and does not withhold tax at source. The tax guide for in-stock goods is at{" "}
           <Link href="/huong-dan/thue" className="text-pgreen font-bold hover:underline">
             /huong-dan/thue
           </Link>

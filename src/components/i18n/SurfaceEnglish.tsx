@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { useI18n, type Locale } from "@/i18n";
+import { DEFAULT_BRAND_NAME } from "@/lib/brand-shared";
 
 const ATTRS = ["placeholder", "aria-label", "title", "alt"] as const;
 const SKIP = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEXTAREA"]);
@@ -73,6 +74,47 @@ function patternsFor(locale: Locale): Pattern[] {
   return locale === "en" ? VI_TO_EN : EN_TO_VI;
 }
 
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function isStandaloneBrand(trimmed: string, brandName: string): boolean {
+  const upperBrand = brandName.toLocaleUpperCase("vi-VN");
+  return (
+    trimmed === brandName ||
+    trimmed === upperBrand ||
+    trimmed === DEFAULT_BRAND_NAME ||
+    trimmed === "TỬ TẾ FUND"
+  );
+}
+
+function normalizeBrandBeforeLookup(text: string, brandName: string): string {
+  if (!brandName || brandName === DEFAULT_BRAND_NAME || brandName.length < 2) return text;
+  let out = text;
+  const upperBrand = brandName.toLocaleUpperCase("vi-VN");
+  if (upperBrand !== brandName) {
+    const upperPattern = new RegExp(`(^|[^\\p{L}\\p{N}])(${escapeRegExp(upperBrand)})(?=$|[^\\p{L}\\p{N}])`, "gu");
+    out = out.replace(upperPattern, (_, prefix: string) => `${prefix}TỬ TẾ FUND`);
+  }
+  const brandPattern = new RegExp(`(^|[^\\p{L}\\p{N}])(${escapeRegExp(brandName)})(?=$|[^\\p{L}\\p{N}])`, "gu");
+  out = out.replace(brandPattern, (_, prefix: string) => `${prefix}${DEFAULT_BRAND_NAME}`);
+  return out;
+}
+
+function restoreBrandAfterLookup(text: string, brandName: string): string {
+  if (!brandName || brandName === DEFAULT_BRAND_NAME) return text;
+  const upperBrand = brandName.toLocaleUpperCase("vi-VN");
+  let out = text.replace(
+    /(^|[^\p{L}\p{N}])(TỬ TẾ FUND|TU TE FUND)(?=$|[^\p{L}\p{N}])/gu,
+    (_, prefix: string) => `${prefix}${upperBrand}`,
+  );
+  out = out.replace(
+    /(^|[^\p{L}\p{N}])(Tử Tế Fund|Tu Te Fund|Quỹ Tử Tế)(?=$|[^\p{L}\p{N}])/gu,
+    (_, prefix: string) => `${prefix}${brandName}`,
+  );
+  return out;
+}
+
 function lookup(dict: PhraseMap, patterns: Pattern[], text: string): string | null {
   const exact = dict[text];
   if (exact && exact !== text) return exact;
@@ -83,7 +125,7 @@ function lookup(dict: PhraseMap, patterns: Pattern[], text: string): string | nu
   return null;
 }
 
-function translateText(dict: PhraseMap, patterns: Pattern[], node: Text) {
+function translateText(dict: PhraseMap, patterns: Pattern[], node: Text, brandName: string) {
   const current = node.nodeValue ?? "";
   if (!current.trim()) return;
   const saved = originals.get(node);
@@ -94,14 +136,21 @@ function translateText(dict: PhraseMap, patterns: Pattern[], node: Text) {
   }
   const base = originals.get(node) ?? current;
   const baseTrimmed = base.trim();
-  const translated = lookup(dict, patterns, baseTrimmed);
+  if (isStandaloneBrand(baseTrimmed, brandName)) {
+    if (node.nodeValue !== base) node.nodeValue = base;
+    applied.set(node, base);
+    return;
+  }
+  const normalized = normalizeBrandBeforeLookup(baseTrimmed, brandName);
+  const translatedRaw = lookup(dict, patterns, normalized);
+  const translated = translatedRaw ? restoreBrandAfterLookup(translatedRaw, brandName) : null;
   const next = translated ? base.replace(baseTrimmed, translated) : base;
   if (node.nodeValue !== next) node.nodeValue = next;
   applied.set(node, next);
 }
 
 
-function translateAttrs(dict: PhraseMap, patterns: Pattern[], root: ParentNode) {
+function translateAttrs(dict: PhraseMap, patterns: Pattern[], root: ParentNode, brandName: string) {
   const scope = root instanceof Element || root instanceof Document ? root : document.body;
   if (!scope || !("querySelectorAll" in scope)) return;
   scope.querySelectorAll(ATTRS.map((name) => `[${name}]`).join(",")).forEach((element) => {
@@ -115,7 +164,14 @@ function translateAttrs(dict: PhraseMap, patterns: Pattern[], root: ParentNode) 
       }
       const base = stored[name];
       const trimmed = base.trim();
-      const translated = lookup(dict, patterns, trimmed);
+      if (isStandaloneBrand(trimmed, brandName)) {
+        if (value !== base) element.setAttribute(name, base);
+        written[name] = base;
+        continue;
+      }
+      const normalized = normalizeBrandBeforeLookup(trimmed, brandName);
+      const translatedRaw = lookup(dict, patterns, normalized);
+      const translated = translatedRaw ? restoreBrandAfterLookup(translatedRaw, brandName) : null;
       if (!translated) {
         if (element.getAttribute(name) !== base) element.setAttribute(name, base);
         continue;
@@ -151,13 +207,13 @@ function collectTextNodes(): Text[] {
 }
 
 
-function applyAll(dict: PhraseMap, patterns: Pattern[]) {
-  collectTextNodes().forEach((node) => translateText(dict, patterns, node));
-  translateAttrs(dict, patterns, document.body);
+function applyAll(dict: PhraseMap, patterns: Pattern[], brandName: string) {
+  collectTextNodes().forEach((node) => translateText(dict, patterns, node, brandName));
+  translateAttrs(dict, patterns, document.body, brandName);
 }
 
 export default function SurfaceEnglish() {
-  const { locale } = useI18n();
+  const { locale, brandName } = useI18n();
 
   useEffect(() => {
     let stop = false;
@@ -167,7 +223,7 @@ export default function SurfaceEnglish() {
 
     const run = () => {
       if (stop || !dict) return;
-      applyAll(dict, patterns);
+      applyAll(dict, patterns, brandName);
     };
 
     const schedule = () => {
@@ -200,7 +256,7 @@ export default function SurfaceEnglish() {
       observer.disconnect();
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, [locale]);
+  }, [locale, brandName]);
 
   return null;
 }

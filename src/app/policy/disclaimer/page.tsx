@@ -1,21 +1,25 @@
 import Link from "next/link";
 import { PolicyCard, PolicyShell } from "@/components/policy/PolicyShell";
 import { readIntegrationSettings } from "@/lib/integration-settings";
+import { getBrandConfig } from "@/lib/brand-config";
 
 export const dynamic = "force-dynamic";
 
 export default async function DisclaimerPage() {
-  const settings = await readIntegrationSettings();
+  const [settings, { brandName }] = await Promise.all([
+    readIntegrationSettings(),
+    getBrandConfig(),
+  ]);
   const contact = settings.platformPhone || "hello@fund.fitlhu.com";
   return (
     <PolicyShell
       title="Disclaimer and limitation of responsibility"
       subtitle="Updated 25/11/2026. Read this together with the Terms of use before you contribute or open a campaign."
     >
-      <PolicyCard title="1. What Tử Tế Fund is, and what it is not">
+      <PolicyCard title={`1. What ${brandName} is, and what it is not`}>
         <ul className="list-disc pl-5 space-y-2">
           <li>
-            Tử Tế Fund is an intermediary platform: it publishes campaigns, receives VND transfers into an intermediary
+            {brandName} is an intermediary platform: it publishes campaigns, receives VND transfers into an intermediary
             bank account, reconciles them, and pays the money out or refunds it. It is <strong>not</strong> a charity
             fund, <strong>not</strong> a fundraising organization under Decree 93/2021/ND-CP, and <strong>not</strong> a
             bank, insurer, or investment fund.

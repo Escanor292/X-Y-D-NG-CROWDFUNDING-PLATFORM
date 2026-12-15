@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { buildSocialMetadata } from "@/lib/seo";
+import { getBrandConfig } from "@/lib/brand-config";
 import {
   ShieldCheck,
   Package,
@@ -24,23 +25,28 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
 
   // Look up by campaign or user
-  const campaign = await prisma.campaigns.findFirst({
-    where: {
-      OR: [{ id: slug }, { title: { contains: slug } }],
-    },
-    include: { users: true },
-  });
+  const [campaign, { brandName: platformBrandName }] = await Promise.all([
+    prisma.campaigns.findFirst({
+      where: {
+        OR: [{ id: slug }, { title: { contains: slug } }],
+      },
+      include: { users: true },
+    }),
+    getBrandConfig(),
+  ]);
 
   const title = campaign ? `${campaign.title} — Official Store` : "Creative Store";
   return buildSocialMetadata({
     title,
-    description: campaign?.description || "The store for genuine creative products on Tử Tế Fund.",
+    description: campaign?.description || `The store for genuine creative products on ${platformBrandName}.`,
     path: `/storefront/${slug}`,
+    brandName: platformBrandName,
   });
 }
 
 export default async function StorefrontPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const { brandName: platformBrandName } = await getBrandConfig();
 
   // Find the matching campaign or creator
   const campaign = await prisma.campaigns.findFirst({
@@ -161,7 +167,7 @@ export default async function StorefrontPage({ params }: { params: Promise<{ slu
                   {brandName}
                 </h1>
                 <p className="mt-1 text-sm sm:text-base text-gray-600 font-light max-w-xl">
-                  {creator?.bio || campaign?.description?.slice(0, 160) || "Welcome to the official shop on Tử Tế Fund."}
+                  {creator?.bio || campaign?.description?.slice(0, 160) || `Welcome to the official shop on ${platformBrandName}.`}
                 </p>
               </div>
             </div>

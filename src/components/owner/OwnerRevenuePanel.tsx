@@ -9,7 +9,7 @@ const SLICE_COLORS: Record<string, string> = {
   gift: "var(--app-pgreen, #2E8B57)",
   product: "var(--app-tblue, #2F80ED)",
   success: "var(--app-fgreen, #6BCB77)",
-  other: "#E8E4D8",
+  other: "var(--app-line, #E8E4D8)",
 };
 
 function formatVnd(amount: number) {
@@ -94,7 +94,7 @@ function SuccessRing({ orders }: { orders: OrderSuccessStats }) {
     <div className="flex items-center gap-4">
       <div className="relative h-24 w-24 shrink-0">
         <svg viewBox="0 0 120 120" className="h-full w-full" role="img" aria-label="Successful order rate">
-          <circle cx="60" cy="60" r={radius} fill="none" stroke="#E8E4D8" strokeWidth="14" />
+          <circle cx="60" cy="60" r={radius} fill="none" stroke="var(--app-line, #E8E4D8)" strokeWidth="14" />
           <circle
             cx="60"
             cy="60"
@@ -175,7 +175,7 @@ export function OwnerRevenuePanel({ kind, id }: { kind: PanelKind; id: string })
     const raw = kind === "project" ? project?.slices : campaign?.slices;
     return (raw || []).map((slice) => ({
       ...slice,
-      color: SLICE_COLORS[slice.key] || "#1F4E79",
+      color: SLICE_COLORS[slice.key] || "var(--app-dblue, #1F4E79)",
     }));
   }, [campaign?.slices, kind, project?.slices]);
 

@@ -11,8 +11,10 @@ import { ImageUpload } from "@/components/shared/ImageUpload";
 import { decodeCccdQrFromImage } from "@/lib/ekyc/decode-cccd-qr-browser";
 import { EkycWizard } from "@/components/kyc/EkycWizard";
 import StructuredAddressForm from "@/components/address/StructuredAddressForm";
+import { useBrandName } from "@/i18n";
 
 export default function OrganizationUpgradePage() {
+  const brandName = useBrandName();
   const router = useRouter();
   const { data: session, status, update } = useSession();
   const [busy, setBusy] = useState(false);
@@ -222,7 +224,7 @@ export default function OrganizationUpgradePage() {
             <label className="flex items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50/50 p-4 text-xs text-gray-700 leading-relaxed cursor-pointer">
               <input type="checkbox" checked={kycConsent} onChange={(e) => setKycConsent(e.target.checked)} className="mt-0.5 h-4 w-4 accent-emerald-700" />
               <span>
-                Tôi đồng ý cho Tử Tế Fund thu thập và xử lý hồ sơ pháp lý doanh nghiệp, CCCD người đại diện và tài khoản ngân hàng (dữ liệu cá nhân nhạy cảm) cho mục đích định danh Creator và giải ngân theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15.
+                Tôi đồng ý cho {brandName} thu thập và xử lý hồ sơ pháp lý doanh nghiệp, CCCD người đại diện và tài khoản ngân hàng (dữ liệu cá nhân nhạy cảm) cho mục đích định danh Creator và giải ngân theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15.
               </span>
             </label>
             <Button type="submit" disabled={busy || !kycConsent} className="h-12 w-full bg-emerald-700 hover:bg-emerald-800">

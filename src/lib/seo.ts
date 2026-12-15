@@ -107,11 +107,13 @@ type SocialMetaInput = {
   publishedTime?: string;
   modifiedTime?: string;
   authors?: string[];
+  brandName?: string;
 };
 
 export function buildSocialMetadata(input: SocialMetaInput): Metadata {
+  const siteName = input.brandName?.trim() || SITE_NAME;
   const pageTitle = input.title.trim();
-  const fullTitle = pageTitle.includes(SITE_NAME) ? pageTitle : `${pageTitle} | ${SITE_NAME}`;
+  const fullTitle = pageTitle.includes(siteName) ? pageTitle : `${pageTitle} | ${siteName}`;
   const description = toPlainDescription(input.description);
   const url = absoluteUrl(input.path);
   const image = pickImageUrl(input.image);
@@ -119,7 +121,7 @@ export function buildSocialMetadata(input: SocialMetaInput): Metadata {
 
   const ogType = input.type || 'website';
   return {
-    title: pageTitle.includes(SITE_NAME) ? { absolute: fullTitle } : pageTitle,
+    title: pageTitle.includes(siteName) ? { absolute: fullTitle } : pageTitle,
     description,
     alternates: { canonical: url },
     robots: { index, follow: index },
@@ -127,7 +129,7 @@ export function buildSocialMetadata(input: SocialMetaInput): Metadata {
       title: fullTitle,
       description,
       url,
-      siteName: SITE_NAME,
+      siteName,
       locale: 'vi_VN',
       type: ogType,
       images: [{ url: image, width: 1200, height: 630, alt: pageTitle }],

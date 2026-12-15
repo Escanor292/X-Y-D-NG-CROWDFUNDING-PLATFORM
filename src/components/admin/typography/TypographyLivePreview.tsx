@@ -3,12 +3,14 @@
 import { resolveFontVar, type TypographyConfig } from "@/lib/typography-shared";
 import { extractGoogleFontName, loadGoogleFontInBrowser } from "@/lib/fonts/google-fonts";
 import { useMemo, useEffect } from "react";
+import { useBrandName } from "@/i18n";
 
 type TypographyLivePreviewProps = {
     config: TypographyConfig;
 };
 
 export function TypographyLivePreview({ config }: TypographyLivePreviewProps) {
+    const brandName = useBrandName();
     useEffect(() => {
         const headingName = extractGoogleFontName(config.headingFont);
         if (headingName) loadGoogleFontInBrowser(headingName);
@@ -68,7 +70,7 @@ export function TypographyLivePreview({ config }: TypographyLivePreviewProps) {
                     lineHeight: config.lineHeight
                 }}
             >
-                Tử Tế Fund is a community fundraising platform that connects generous people with meaningful
+                {brandName} is a community fundraising platform that connects generous people with meaningful
                 projects and campaigns. We believe every small contribution can create a large
                 change, and bring hope and opportunity to people in difficult circumstances.
             </p>

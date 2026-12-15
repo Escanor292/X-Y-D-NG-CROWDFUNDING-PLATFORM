@@ -1,13 +1,17 @@
 import Link from "next/link";
 import { PolicyCard, PolicyShell } from "@/components/policy/PolicyShell";
-import { readIntegrationSettings } from "@/lib/integration-settings";
+import { readIntegrationSettings, resolvePlatformLegalName } from "@/lib/integration-settings";
+import { getBrandConfig } from "@/lib/brand-config";
 
 export const dynamic = "force-dynamic";
 const PRIVACY_POLICY_VERSION = "2.0-2026-01-01";
 
 export default async function PrivacyPage() {
-  const settings = await readIntegrationSettings();
-  const legalName = settings.platformLegalName || "Tử Tế Fund (CrowdFund VN)";
+  const [settings, { brandName }] = await Promise.all([
+    readIntegrationSettings(),
+    getBrandConfig(),
+  ]);
+  const legalName = resolvePlatformLegalName(settings, brandName, "(CrowdFund VN)");
   const legalAddress = settings.platformLegalAddress || "Việt Nam";
   const taxCode = settings.platformTaxCode || "Đang cập nhật";
   const contact = settings.platformPhone || "privacy@fund.fitlhu.com";
@@ -50,7 +54,7 @@ export default async function PrivacyPage() {
 
       <PolicyCard title="4. Chia sẻ cho Bên thứ ba & Chuyển dữ liệu ra nước ngoài">
         <p>
-          Tử Tế Fund <strong>không mua bán dữ liệu cá nhân</strong> dưới mọi hình thức. Để vận hành nền tảng, dữ liệu tối thiểu có thể được xử lý qua các đối tác sau:
+          {brandName} <strong>không mua bán dữ liệu cá nhân</strong> dưới mọi hình thức. Để vận hành nền tảng, dữ liệu tối thiểu có thể được xử lý qua các đối tác sau:
         </p>
         <ul className="list-disc pl-5 space-y-1.5">
           <li><strong>Đối tác trong nước (Việt Nam):</strong> SePay / VietQR (đối soát chuyển khoản VND), Giao Hàng Nhanh — GHN (giao nhận đơn hàng vật lý), Goong Maps (gợi ý địa chỉ), FPT/VNPT eKYC (khi bật xác thực tự động), Creator của chiến dịch bạn ủng hộ (chỉ nhận thông tin giao hàng/thực hiện cam kết).</li>
@@ -84,7 +88,7 @@ export default async function PrivacyPage() {
           <li><strong>Bảo mật:</strong> truyền tải mã hóa HTTPS/TLS; mật khẩu băm `bcrypt`; mã hóa AES-256-GCM cho khóa tích hợp, số CCCD và tài khoản ngân hàng lưu trữ; lưu trữ riêng tư với URL ký ngắn hạn cho ảnh KYC; nhật ký kiểm soát truy cập đối với quản trị viên.</li>
           <li><strong>Cookie:</strong> xem chi tiết tại <Link href="/policy/cookies" className="text-pgreen font-bold hover:underline">Chính sách Cookie</Link>. Hệ thống không bật cookie phân tích trước khi bạn đồng ý.</li>
           <li><strong>Trẻ em:</strong> nền tảng dành cho người từ đủ 16 tuổi trở lên. Mọi chiến dịch có nội dung/hình ảnh liên quan đến trẻ em phải có sự đồng ý hợp lệ của cha mẹ hoặc người giám hộ hợp pháp.</li>
-          <li><strong>Cập nhật chính sách:</strong> khi có thay đổi về mục đích xử lý hoặc bên nhận dữ liệu, Tử Tế Fund sẽ thông báo rõ ràng (qua email/thông báo trên nền tảng) và yêu cầu bạn xác nhận đồng ý lại trước khi áp dụng cho các xử lý mới.</li>
+          <li><strong>Cập nhật chính sách:</strong> khi có thay đổi về mục đích xử lý hoặc bên nhận dữ liệu, {brandName} sẽ thông báo rõ ràng (qua email/thông báo trên nền tảng) và yêu cầu bạn xác nhận đồng ý lại trước khi áp dụng cho các xử lý mới.</li>
         </ul>
       </PolicyCard>
     </PolicyShell>

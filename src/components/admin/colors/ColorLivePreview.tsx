@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { type ColorConfig, resolveThemePalette } from "@/lib/color-shared";
+import { useBrandName } from "@/i18n";
 import type { ButtonEditorSection } from "./ButtonVariantColorEditor";
 import {
     Sun,
@@ -29,6 +30,7 @@ export function ColorLivePreview({
     onChangeThemeMode,
     onSelectElement,
 }: ColorLivePreviewProps) {
+    const brandName = useBrandName();
     const [internalMode, setInternalMode] = useState<"light" | "dark">("light");
     const [hoveredBtn, setHoveredBtn] = useState<string | null>(null);
     const previewMode = themeMode ?? internalMode;
@@ -122,7 +124,7 @@ export function ColorLivePreview({
                                 className="font-display font-extrabold tracking-tight"
                                 style={{ color: palette.dblue }}
                             >
-                                TU TE FUND
+                                {brandName.toLocaleUpperCase("vi-VN")}
                             </span>
                             <span
                                 className="ml-2 hidden rounded-full px-2 py-0.5 text-[0.625rem] font-bold uppercase md:inline-block"

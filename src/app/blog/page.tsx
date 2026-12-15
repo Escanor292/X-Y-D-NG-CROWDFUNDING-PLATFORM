@@ -6,14 +6,19 @@ import { auth } from '@/lib/auth';
 import Link from 'next/link';
 import { Plus } from 'lucide-react';
 import { buildSocialMetadata } from '@/lib/seo';
+import { getBrandConfig } from '@/lib/brand-config';
 import { BlogSearchForm } from '@/components/blog/BlogSearchForm';
 import T from '@/i18n/T';
 
-export const metadata = buildSocialMetadata({
-  title: 'Blog',
-  description: 'Stories, announcements, and impact logs from the Tử Tế Fund community.',
-  path: '/blog',
-});
+export async function generateMetadata() {
+  const { brandName } = await getBrandConfig();
+  return buildSocialMetadata({
+    title: 'Blog',
+    description: `Stories, announcements, and impact logs from the ${brandName} community.`,
+    path: '/blog',
+    brandName,
+  });
+}
 
 async function getBlogPosts(searchParams: any) {
   try {

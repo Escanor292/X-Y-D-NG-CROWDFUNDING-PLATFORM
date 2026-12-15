@@ -15,6 +15,7 @@ import { UserAvatar } from './UserAvatar';
 import { NewMessageDialog } from './NewMessageDialog';
 import { EditNoteDialog } from './EditNoteDialog';
 import { ChatNotesTray, type InboxNote } from './ChatNotesTray';
+import { useBrandName } from '@/i18n';
 
 interface Message {
     id: string;
@@ -63,6 +64,7 @@ export function ChatSidebar({
     onDeleteConversation,
 }: ChatSidebarProps) {
     const { data: session } = useSession();
+    const brandName = useBrandName();
     const router = useRouter();
     const [searchQuery, setSearchQuery] = useState('');
     const [activeTab, setActiveTab] = useState<'messages' | 'requests'>('messages');
@@ -181,7 +183,7 @@ export function ChatSidebar({
                         />
                         <div>
                             <h2 className="font-semibold text-gray-900">{session?.user?.name || 'You'}</h2>
-                            <p className="text-xs text-gray-500">Tử Tế Fund</p>
+                            <p className="text-xs text-gray-500">{brandName}</p>
                         </div>
                     </div>
                     <button

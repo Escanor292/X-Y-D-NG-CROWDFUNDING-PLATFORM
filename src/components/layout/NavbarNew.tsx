@@ -266,10 +266,10 @@ export default function NavbarNew({
                   className="rounded-full px-5 py-2.5 text-sm font-semibold transition-all hover:shadow-lg hover:shadow-green-200 whitespace-nowrap shrink-0"
                   style={{
                     background: user?.role === "CREATOR_PENDING"
-                      ? "linear-gradient(135deg, #d97706, #f59e0b)"
+                      ? "var(--app-pending-gradient, linear-gradient(135deg, #d97706, #f59e0b))"
                       : "var(--app-btn-gradient-bg, linear-gradient(135deg, var(--app-btn-gradient-from, var(--app-pgreen, #2E8B57)), var(--app-btn-gradient-to, var(--app-fgreen, #6BCB77))))",
                     color: user?.role === "CREATOR_PENDING"
-                      ? "#ffffff"
+                      ? "var(--app-primary-foreground, #ffffff)"
                       : "var(--app-btn-gradient-active-fg, var(--app-btn-gradient-fg, #ffffff))",
                   }}
                 >

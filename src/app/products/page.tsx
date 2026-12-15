@@ -1,16 +1,21 @@
 import { prisma } from "@/lib/prisma";
 import ProductsMarketplaceClient, { MarketplaceProduct } from "@/components/products/ProductsMarketplaceClient";
 import { buildSocialMetadata } from "@/lib/seo";
+import { getBrandConfig } from "@/lib/brand-config";
 import { asStringList, campaignExcerpt } from "@/lib/campaign-helpers";
 
 export const dynamic = "force-dynamic";
 
-export const metadata = buildSocialMetadata({
-  title: "Tử Tế Fund Creative Market — Transparent Shopping & 7-Day Escrow Protection",
-  description:
-    "Explore creative products from successful crowdfunding projects in Vietnam. Pay with VietQR Napas 24/7, with the Escrow fund holding the money for 7 days.",
-  path: "/products",
-});
+export async function generateMetadata() {
+  const { brandName } = await getBrandConfig();
+  return buildSocialMetadata({
+    title: `${brandName} Creative Market — Transparent Shopping & 7-Day Escrow Protection`,
+    description:
+      "Explore creative products from successful crowdfunding projects in Vietnam. Pay with VietQR Napas 24/7, with the Escrow fund holding the money for 7 days.",
+    path: "/products",
+    brandName,
+  });
+}
 
 export default async function ProductsPage() {
   // Query every active commercial product / reward

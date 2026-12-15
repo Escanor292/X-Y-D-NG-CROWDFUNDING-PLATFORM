@@ -10,7 +10,7 @@ import ThemedToaster from "@/components/layout/ThemedToaster";
 import { Ga4Script } from "@/components/seo/Ga4Script";
 import { CookieConsentBanner } from "@/components/shared/CookieConsentBanner";
 import { getGa4MeasurementId, getSystemBanner } from "@/lib/platform-settings";
-import { DEFAULT_OG_PATH, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, getSiteUrl } from "@/lib/seo";
+import { DEFAULT_OG_PATH, SITE_DESCRIPTION, SITE_TAGLINE, getSiteUrl } from "@/lib/seo";
 import { PREFERENCE_BOOTSTRAP_SCRIPT } from "@/lib/preferences";
 import { getTypographyConfig, buildTypographyCssVars } from "@/lib/typography-config";
 import { resolveFontVar } from "@/lib/typography-shared";
@@ -111,17 +111,18 @@ const siteUrl = getSiteUrl();
 
 export async function generateMetadata(): Promise<Metadata> {
   const brand = await getBrandConfig();
+  const brandName = brand.brandName;
   const icon = brand.iconUrl || DEFAULT_ICON_PATH;
   const type = iconMime(icon);
   return {
     metadataBase: new URL(siteUrl),
     title: {
-      default: `${SITE_NAME} - ${SITE_TAGLINE} | Community crowdfunding platform`,
-      template: `%s | ${SITE_NAME}`,
+      default: `${brandName} - ${SITE_TAGLINE} | Community crowdfunding platform`,
+      template: `%s | ${brandName}`,
     },
     description: SITE_DESCRIPTION,
-    applicationName: SITE_NAME,
-    keywords: ["fundraising", "crowdfunding", "Tử Tế Fund", "campaign", "charity", "Vietnam"],
+    applicationName: brandName,
+    keywords: ["fundraising", "crowdfunding", brandName, "campaign", "charity", "Vietnam"],
     icons: {
       icon: [{ url: icon, type }],
       apple: [{ url: icon }],
@@ -130,15 +131,15 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       type: "website",
       locale: "vi_VN",
-      siteName: SITE_NAME,
-      title: `${SITE_NAME} - ${SITE_TAGLINE}`,
+      siteName: brandName,
+      title: `${brandName} - ${SITE_TAGLINE}`,
       description: SITE_DESCRIPTION,
       url: siteUrl,
-      images: [{ url: DEFAULT_OG_PATH, width: 1200, height: 630, alt: SITE_NAME }],
+      images: [{ url: DEFAULT_OG_PATH, width: 1200, height: 630, alt: brandName }],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${SITE_NAME} - ${SITE_TAGLINE}`,
+      title: `${brandName} - ${SITE_TAGLINE}`,
       description: SITE_DESCRIPTION,
       images: [DEFAULT_OG_PATH],
     },
@@ -146,7 +147,7 @@ export async function generateMetadata(): Promise<Metadata> {
     appleWebApp: {
       capable: true,
       statusBarStyle: "default",
-      title: SITE_NAME,
+      title: brandName,
     },
   };
 }
@@ -201,7 +202,7 @@ export default async function RootLayout({
       >
         <TypographyApplier config={typographyConfig} />
         <Ga4Script measurementId={ga4MeasurementId} />
-        <Providers>
+        <Providers brandName={brand.brandName}>
           <CartProvider>
             <ThemedToaster />
             <CookieConsentBanner />

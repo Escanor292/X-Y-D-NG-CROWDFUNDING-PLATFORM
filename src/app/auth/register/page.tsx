@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { pathAfterLogin } from "@/lib/post-login-path";
+import { useBrandName } from "@/i18n";
 
 function getSafeCallbackUrl(value: string | null) {
   if (!value || !value.startsWith("/") || value.startsWith("//")) return "/";
@@ -18,6 +19,7 @@ function getSafeCallbackUrl(value: string | null) {
 }
 
 export default function RegisterPage() {
+  const brandName = useBrandName();
   const router = useRouter();
   const searchParams = useSearchParams();
   const callbackUrl = useMemo(() => getSafeCallbackUrl(searchParams.get("callbackUrl")), [searchParams]);
@@ -206,7 +208,7 @@ export default function RegisterPage() {
                   <label className="flex items-start gap-3 text-xs text-gray-500 leading-relaxed cursor-pointer">
                     <input type="checkbox" checked={acceptMarketing} onChange={(e) => setAcceptMarketing(e.target.checked)} className="mt-0.5 h-4 w-4 rounded border-gray-300 text-pgreen focus:ring-pgreen" />
                     <span>
-                      (Tùy chọn) Tôi đồng ý nhận email thông báo chiến dịch nổi bật và bản tin từ Tử Tế Fund. Có thể rút đồng ý bất cứ lúc nào.
+                      (Tùy chọn) Tôi đồng ý nhận email thông báo chiến dịch nổi bật và bản tin từ {brandName}. Có thể rút đồng ý bất cứ lúc nào.
                     </span>
                   </label>
                 </div>

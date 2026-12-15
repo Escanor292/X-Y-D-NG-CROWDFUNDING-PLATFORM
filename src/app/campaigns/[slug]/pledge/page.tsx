@@ -5,9 +5,11 @@ import Link from "next/link";
 import { Suspense, useState } from "react";
 import PledgeForm from "@/components/campaign/PledgeForm";
 import RefundPolicyModal from "@/components/campaign/RefundPolicyModal";
+import { useBrandName } from "@/i18n";
 import { ArrowLeft, ShieldCheck, HeartHandshake } from "lucide-react";
 
 function PledgePageContent() {
+  const brandName = useBrandName();
   const searchParams = useSearchParams();
   const router = useRouter();
   const campaignId = searchParams.get("campaignId") ?? "";
@@ -82,7 +84,7 @@ function PledgePageContent() {
             >
               Refund policy
             </button>{" "}
-            of Tử Tế Fund.
+            of {brandName}.
           </p>
           <RefundPolicyModal
             open={showRefundModal}
