@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/lib/prisma";
 import { auth } from "@/lib/auth";
+import { userHasPermission } from "@/lib/permissions";
 
 export async function POST(
   req: NextRequest,
@@ -11,6 +12,7 @@ export async function POST(
     if (!session?.user || (session.user as any).role !== "ADMIN") {
       return NextResponse.json({ error: "Access denied. Admin role required." }, { status: 403 });
     }
+    if (!(await userHasPermission(session?.user as any, "admin.users"))) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
     const { userId } = await context.params;
     const body = await req.json();

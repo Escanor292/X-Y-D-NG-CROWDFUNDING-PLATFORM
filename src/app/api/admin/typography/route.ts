@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { auth } from "@/lib/auth";
+import { userHasPermission } from "@/lib/permissions";
 import {
     getTypographyConfig,
     getTypographyRevisions,
@@ -23,6 +24,7 @@ export async function GET() {
     if (!isAdmin(session.user)) {
         return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
+    if (!(await userHasPermission(session?.user as any, "admin.system"))) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
     const [active, revisions] = await Promise.all([
         getTypographyConfig(),
@@ -40,6 +42,7 @@ export async function POST(request: NextRequest) {
     if (!isAdmin(session.user)) {
         return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
+    if (!(await userHasPermission(session?.user as any, "admin.system"))) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
     const body = await request.json().catch(() => ({}));
 

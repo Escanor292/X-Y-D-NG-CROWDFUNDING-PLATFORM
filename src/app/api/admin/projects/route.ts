@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/lib/auth';
+import { userHasPermission } from '@/lib/permissions';
 import { prisma } from '@/lib/prisma';
 import { ensureProjectLockColumns } from '@/lib/moderation/takedown';
 import { getExtraFields } from '@/lib/moderation/review-columns';
@@ -14,6 +15,7 @@ export async function GET(request: NextRequest) {
     if (!session?.user || !isAdmin(session.user)) {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
+    if (!(await userHasPermission(session?.user as any, "admin.review"))) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     await ensureProjectLockColumns();
     const locked = request.nextUrl.searchParams.get('locked');
     const q = (request.nextUrl.searchParams.get('q') || '').trim();

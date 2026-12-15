@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
+import { userHasPermission } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
 
 export async function PATCH(request: NextRequest, context: { params: Promise<{ id: string }> }) {
@@ -8,6 +9,7 @@ export async function PATCH(request: NextRequest, context: { params: Promise<{ i
   if (!user || (user.role !== "ADMIN" && !user.isAdmin)) {
     return NextResponse.json({ error: "No permission" }, { status: 403 });
   }
+  if (!(await userHasPermission(user as any, "admin.moderation"))) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   const { id } = await context.params;
   const body = await request.json().catch(() => null);
   if (body?.status !== "READ" && body?.status !== "NEW") {

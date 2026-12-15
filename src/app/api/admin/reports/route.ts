@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
+import { userHasPermission } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
 
 function isAdminSession(user: { role?: string; isAdmin?: boolean } | null | undefined) {
@@ -28,6 +29,7 @@ export async function GET() {
     if (!isAdminSession(session.user as any)) {
       return NextResponse.json({ error: "Forbidden - Admin only" }, { status: 403 });
     }
+    if (!(await userHasPermission(session?.user as any, "admin.moderation"))) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
     const reports = await prisma.campaign_reports.findMany({
       include: {
@@ -56,6 +58,7 @@ export async function PATCH(req: NextRequest) {
     if (!session?.user || !isAdminSession(session.user as any)) {
       return NextResponse.json({ error: "Forbidden - Admin only" }, { status: 403 });
     }
+    if (!(await userHasPermission(session?.user as any, "admin.moderation"))) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
     const body = await req.json().catch(() => ({}));
     const id = typeof body.id === "string" ? body.id : "";

@@ -58,8 +58,9 @@ export const PERMISSIONS = [
 export type PermissionKey = (typeof PERMISSIONS)[number]["key"];
 export type PermissionMap = Record<AccountType, number>;
 
+// The admin account always has every permission on.
 const LOCKED: Partial<Record<AccountType, PermissionKey[]>> = {
-  ADMIN: ["admin.panel", "admin.review"],
+  ADMIN: PERMISSIONS.map((p) => p.key),
 };
 
 export function bitOf(key: PermissionKey): number {

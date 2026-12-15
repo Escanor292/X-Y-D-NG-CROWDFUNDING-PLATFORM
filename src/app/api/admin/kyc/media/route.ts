@@ -1,6 +1,7 @@
 import { v2 as cloudinary } from "cloudinary";
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
+import { userHasPermission } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
 import { readIntegrationSettings } from "@/lib/integration-settings";
 import { monitorSensitiveAccess } from "@/lib/compliance/alert";
@@ -22,6 +23,9 @@ export async function GET(request: NextRequest) {
   }
 
   const isAdmin = user.role === "ADMIN" || user.isAdmin === true;
+  if (isAdmin && !(await userHasPermission(user as any, "admin.users"))) {
+    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  }
   const safeOwnerId = String(user.id).replace(/[^a-zA-Z0-9_-]/g, "");
   const ownedByFolder = publicId.startsWith(`crowdfund-vn-kyc/${safeOwnerId}/`);
   if (!isAdmin && !ownedByFolder) {

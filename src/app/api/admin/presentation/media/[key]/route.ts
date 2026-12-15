@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
+import { userHasPermission } from "@/lib/permissions";
 import { getPresentationMedia, isPresentationActive } from "@/lib/admin-presentation";
 
 function isAdmin(user: unknown) {
@@ -15,6 +16,7 @@ export async function GET(
   if (!session?.user || !isAdmin(session.user)) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
+  if (!(await userHasPermission(session?.user as any, "admin.system"))) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   if (!(await isPresentationActive())) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }

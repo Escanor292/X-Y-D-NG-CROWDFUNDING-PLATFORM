@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import {
   ACCOUNT_TYPES,
+  userHasPermission,
   DEFAULT_PERMISSION_MAP,
   PERMISSIONS,
   PERMISSION_GROUPS,
@@ -33,6 +34,7 @@ export async function GET() {
   if (!session?.user || !isAdmin(session.user)) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
+  if (!(await userHasPermission(session?.user as any, "admin.users"))) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   return NextResponse.json(payload(await getPermissionMap()));
 }
 
@@ -41,6 +43,7 @@ export async function PUT(request: NextRequest) {
   if (!session?.user || !isAdmin(session.user)) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
+  if (!(await userHasPermission(session?.user as any, "admin.users"))) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   const body = await request.json().catch(() => ({}));
   if (body.reset) {
     const map = await savePermissionMap({ ...DEFAULT_PERMISSION_MAP });
@@ -58,6 +61,7 @@ export async function PATCH(request: NextRequest) {
   if (!session?.user || !isAdmin(session.user)) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
+  if (!(await userHasPermission(session?.user as any, "admin.users"))) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   const body = await request.json().catch(() => ({}));
   const accountType = body.accountType as AccountType;
   const permission = body.permission as PermissionKey;

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
+import { userHasPermission } from "@/lib/permissions";
 import { settlePledgeAsPaid } from "@/lib/payment/settle-pledge";
 
 export async function POST(
@@ -11,6 +12,7 @@ export async function POST(
   if (!session?.user || (role?.role !== "ADMIN" && !role?.isAdmin)) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
+  if (!(await userHasPermission(session?.user as any, "admin.finance"))) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const { id } = await context.params;
   const result = await settlePledgeAsPaid(id, {

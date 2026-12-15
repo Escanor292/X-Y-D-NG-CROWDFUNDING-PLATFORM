@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
+import { userHasPermission } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
 import { LIVE_PLEDGE } from "@/lib/money-buckets";
 
@@ -20,6 +21,7 @@ export async function GET() {
     if (!session?.user || !isAdmin(session.user)) {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
+    if (!(await userHasPermission(session?.user as any, "admin.commerce"))) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
     const creators = await prisma.users.findMany({
       where: { role: { in: ["CREATOR", "CREATOR_PRO", "CREATOR_PENDING"] } },

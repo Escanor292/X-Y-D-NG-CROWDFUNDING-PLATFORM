@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
+import { userHasPermission } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
 import { hoursWaiting, isSlaOverdue } from "@/lib/moderation/policy";
 import { decryptField } from "@/lib/compliance/field-crypto";
@@ -17,6 +18,7 @@ export async function GET() {
     if (!session?.user || ((session.user as any).role !== "ADMIN" && !(session.user as any).isAdmin)) {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
+    if (!(await userHasPermission(session?.user as any, "admin.users"))) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     const now = new Date();
     const rows = await prisma.kyc_info.findMany({
       orderBy: { updatedAt: "desc" },

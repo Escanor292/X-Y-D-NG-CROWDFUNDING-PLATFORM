@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/lib/auth';
+import { userHasPermission } from '@/lib/permissions';
 import { prisma } from '@/lib/prisma';
 import { ensureDefaultBannedWords } from '@/lib/moderation';
 
@@ -12,6 +13,7 @@ export async function GET() {
   if (!session?.user || !isAdmin(session.user)) {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   }
+  if (!(await userHasPermission(session?.user as any, "admin.moderation"))) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   await ensureDefaultBannedWords((session.user as any).id);
 
@@ -28,6 +30,7 @@ export async function POST(req: NextRequest) {
   if (!session?.user || !isAdmin(session.user)) {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   }
+  if (!(await userHasPermission(session?.user as any, "admin.moderation"))) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const body = await req.json().catch(() => ({}));
   const value = String(body.value || '').trim().toLowerCase();
@@ -57,6 +60,7 @@ export async function DELETE(req: NextRequest) {
   if (!session?.user || !isAdmin(session.user)) {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   }
+  if (!(await userHasPermission(session?.user as any, "admin.moderation"))) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const id = req.nextUrl.searchParams.get('id');
   if (!id) return NextResponse.json({ error: 'Missing id' }, { status: 400 });

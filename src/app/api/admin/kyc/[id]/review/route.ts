@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
+import { userHasPermission } from "@/lib/permissions";
 import { prisma } from "@/lib/prisma";
 import { createAuditLog } from "@/lib/audit";
 import { notificationService } from "@/services/db/notification.service";
@@ -11,6 +12,7 @@ export async function PATCH(request: NextRequest, context: { params: Promise<{ i
     if (!session?.user || ((session.user as any).role !== "ADMIN" && !(session.user as any).isAdmin)) {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     }
+    if (!(await userHasPermission(session?.user as any, "admin.users"))) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     const adminId = (session.user as { id: string }).id;
     const { id } = await context.params;
     const body = await request.json().catch(() => ({}));

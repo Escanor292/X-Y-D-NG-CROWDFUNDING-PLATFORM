@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
+import { userHasPermission } from "@/lib/permissions";
 import { ANALYTICS_TTL_OPTIONS, analyticsService } from "@/services/db/analytics.service";
 
 function isAdminSession(user: { role?: string; isAdmin?: boolean } | null | undefined) {
@@ -12,6 +13,9 @@ async function requireAdmin() {
     return { error: NextResponse.json({ error: "Unauthorized" }, { status: 401 }) };
   }
   if (!isAdminSession(session.user as { role?: string; isAdmin?: boolean })) {
+    return { error: NextResponse.json({ error: "Forbidden - Admin only" }, { status: 403 }) };
+  }
+  if (!(await userHasPermission(session.user as any, "admin.panel"))) {
     return { error: NextResponse.json({ error: "Forbidden - Admin only" }, { status: 403 }) };
   }
   return { session };

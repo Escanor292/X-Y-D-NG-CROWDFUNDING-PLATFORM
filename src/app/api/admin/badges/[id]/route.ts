@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/lib/auth';
+import { userHasPermission } from '@/lib/permissions';
 import { requireAdmin } from '@/lib/badge/badge.policy';
 import {
   getBadgeById,
@@ -19,6 +20,7 @@ export async function GET(
   try {
     const session = await auth();
     requireAdmin(session?.user as any);
+    if (!(await userHasPermission(session?.user as any, "admin.badges"))) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
     const params = await context.params;
     const badge = await getBadgeById(params.id);
@@ -48,6 +50,7 @@ export async function PATCH(
   try {
     const session = await auth();
     requireAdmin(session?.user as any);
+    if (!(await userHasPermission(session?.user as any, "admin.badges"))) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
     const body = await request.json();
     const validated = updateBadgeSchema.parse(body);
@@ -84,6 +87,7 @@ export async function DELETE(
   try {
     const session = await auth();
     requireAdmin(session?.user as any);
+    if (!(await userHasPermission(session?.user as any, "admin.badges"))) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
     const params = await context.params;
     await deleteBadge(params.id);

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/lib/auth';
+import { userHasPermission } from '@/lib/permissions';
 import { prisma } from '@/lib/prisma';
 import { createAuditLog } from '@/lib/audit';
 import { normalizeRejectReason } from '@/lib/moderation/policy';
@@ -15,6 +16,7 @@ export async function POST(req: NextRequest) {
   if (!session?.user || !isAdmin(session.user)) {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   }
+  if (!(await userHasPermission(session?.user as any, "admin.moderation"))) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const body = await req.json().catch(() => ({}));
   const type = body.type as string;

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/lib/auth';
+import { userHasPermission } from '@/lib/permissions';
 import { prisma } from '@/lib/prisma';
 
 function isAdmin(user: any) {
@@ -11,6 +12,7 @@ export async function GET(req: NextRequest) {
   if (!session?.user || !isAdmin(session.user)) {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   }
+  if (!(await userHasPermission(session?.user as any, "admin.panel"))) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const q = (req.nextUrl.searchParams.get('q') || '').trim();
   if (q.length < 2) {

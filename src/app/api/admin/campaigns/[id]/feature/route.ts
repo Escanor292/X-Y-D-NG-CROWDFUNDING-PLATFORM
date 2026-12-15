@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
+import { userHasPermission } from "@/lib/permissions";
 import prisma from "@/lib/prisma";
 import { cacheInvalidatePrefix, CAMPAIGNS_CACHE_PREFIX } from "@/lib/redis-cache";
 import { createAuditLog } from "@/lib/audit";
@@ -18,6 +19,7 @@ export async function PATCH(
     if (!session?.user || !isAdmin(session.user)) {
       return NextResponse.json({ error: "You don't have permission to do this" }, { status: 403 });
     }
+    if (!(await userHasPermission(session?.user as any, "admin.review"))) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
     const { id } = await context.params;
     const body = await req.json().catch(() => ({}));

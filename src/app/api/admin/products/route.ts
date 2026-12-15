@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/lib/auth';
+import { userHasPermission } from '@/lib/permissions';
 import { prisma } from '@/lib/prisma';
 import { ensureRewardHideColumns } from '@/lib/moderation/takedown';
 import { getExtraFields } from '@/lib/moderation/review-columns';
@@ -14,6 +15,7 @@ export async function GET(request: NextRequest) {
     if (!session?.user || !isAdmin(session.user)) {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
+    if (!(await userHasPermission(session?.user as any, "admin.commerce"))) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     await ensureRewardHideColumns();
     const hidden = request.nextUrl.searchParams.get('hidden');
     const q = (request.nextUrl.searchParams.get('q') || '').trim();

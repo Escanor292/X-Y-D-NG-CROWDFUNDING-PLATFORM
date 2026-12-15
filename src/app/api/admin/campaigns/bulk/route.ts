@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/lib/auth';
+import { userHasPermission } from '@/lib/permissions';
 import { prisma } from '@/lib/prisma';
 import { applyCampaignReview } from '@/lib/moderation/campaign-review';
 import { MAX_BULK_REVIEW, normalizeRejectReason } from '@/lib/moderation/policy';
@@ -16,6 +17,7 @@ export async function PATCH(request: NextRequest) {
     if (!session?.user?.id || !isAdmin(session.user)) {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
+    if (!(await userHasPermission(session?.user as any, "admin.review"))) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
     const body = await request.json().catch(() => ({}));
     const ids = Array.isArray(body.ids) ? body.ids.filter((id: unknown) => typeof id === 'string') : [];

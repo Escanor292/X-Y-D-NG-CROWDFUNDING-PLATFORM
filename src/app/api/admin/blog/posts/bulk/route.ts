@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/lib/auth';
+import { userHasPermission } from '@/lib/permissions';
 import { prisma } from '@/lib/prisma';
 import { applyBlogReview, MAX_BULK_REVIEW, normalizeRejectReason } from '@/lib/blog/blog-review';
 import { notificationService } from '@/services/db/notification.service';
@@ -19,6 +20,7 @@ export async function PATCH(request: NextRequest) {
     if (!user?.isAdmin && user?.role !== 'ADMIN') {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
+    if (!(await userHasPermission(user as any, "admin.review"))) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
     const body = await request.json();
     const ids = Array.isArray(body.ids) ? body.ids.filter((id: unknown) => typeof id === 'string') : [];

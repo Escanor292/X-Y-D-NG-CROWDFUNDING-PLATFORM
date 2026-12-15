@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { randomUUID } from "crypto";
 import { auth } from "@/lib/auth";
+import { userHasPermission } from "@/lib/permissions";
 import { getPlatformSetting, setPlatformSetting } from "@/lib/platform-settings";
 import {
     BRAND_LIBRARY_KEY,
@@ -27,6 +28,7 @@ export async function GET() {
     const session = await auth();
     if (!session?.user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     if (!isAdmin(session.user)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    if (!(await userHasPermission(session?.user as any, "admin.system"))) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     const { items } = await readLibrary();
     return NextResponse.json({ items });
 }
@@ -35,6 +37,7 @@ export async function POST(request: NextRequest) {
     const session = await auth();
     if (!session?.user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     if (!isAdmin(session.user)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    if (!(await userHasPermission(session?.user as any, "admin.system"))) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
     const body = await request.json().catch(() => ({}));
     const { stored } = await readLibrary();

@@ -50,6 +50,8 @@ export async function userHasPermission(
 ): Promise<boolean> {
   if (user?.status === "BANNED") return false;
   const type = resolveAccountType(user);
+  // An admin account always has every permission, even if the permission matrix was edited.
+  if (type === "ADMIN") return true;
   const map = await getPermissionMap();
   return hasBit(map[type], key);
 }
