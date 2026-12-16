@@ -46,6 +46,7 @@ export type IntegrationSettings = {
   resendApiKey: string;
   resendFromEmail: string;
   emailFrom: string;
+  securityAlertEmail: string;
   // Escrow bank account
   escrowBankName: string;
   escrowBankBin: string;
@@ -92,6 +93,7 @@ const DEFAULTS: IntegrationSettings = {
   resendApiKey: "",
   resendFromEmail: "",
   emailFrom: "",
+  securityAlertEmail: "",
   escrowBankName: "Vietcombank",
   escrowBankBin: "970436",
   escrowAccountNumber: "0123456789",
@@ -132,6 +134,7 @@ function envFallback(): Partial<IntegrationSettings> {
     resendApiKey: (process.env.RESEND_API_KEY || "").trim(),
     resendFromEmail: (process.env.RESEND_FROM_EMAIL || "").trim(),
     emailFrom: (process.env.EMAIL_FROM || "").trim(),
+    securityAlertEmail: (process.env.SECURITY_ALERT_EMAIL || "").trim(),
     escrowBankName: (process.env.ESCROW_BANK_NAME || "").trim(),
     escrowBankBin: (process.env.ESCROW_BANK_BIN || "").trim(),
     escrowAccountNumber: (process.env.ESCROW_ACCOUNT_NUMBER || "").trim(),
@@ -188,6 +191,7 @@ export function normalizeIntegrationSettings(input: Partial<IntegrationSettings>
     resendApiKey: str(raw.resendApiKey, env.resendApiKey || DEFAULTS.resendApiKey, 240),
     resendFromEmail: str(raw.resendFromEmail, env.resendFromEmail || DEFAULTS.resendFromEmail, 240),
     emailFrom: str(raw.emailFrom, env.emailFrom || DEFAULTS.emailFrom, 240),
+    securityAlertEmail: str(raw.securityAlertEmail, env.securityAlertEmail || DEFAULTS.securityAlertEmail, 240),
     escrowBankName: str(raw.escrowBankName, env.escrowBankName || DEFAULTS.escrowBankName, 120),
     escrowBankBin: str(raw.escrowBankBin, env.escrowBankBin || DEFAULTS.escrowBankBin, 20),
     escrowAccountNumber: str(raw.escrowAccountNumber, env.escrowAccountNumber || DEFAULTS.escrowAccountNumber, 40),

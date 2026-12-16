@@ -2,6 +2,7 @@ import "server-only";
 import { prisma } from "@/lib/prisma";
 import { redisRateLimit } from "@/lib/redis";
 import { sendNotificationEmail } from "@/lib/mail";
+import { readIntegrationSettings } from "@/lib/integration-settings";
 
 const ALERT_WINDOW_SECONDS = 300; // 5 minutes
 const ALERT_THRESHOLD = 15;
@@ -38,7 +39,12 @@ export async function monitorSensitiveAccess(input: {
     })
     .catch(() => undefined);
 
-  const alertEmail = process.env.SECURITY_ALERT_EMAIL || process.env.PLATFORM_PHONE;
+  const settings = await readIntegrationSettings().catch(() => null);
+  const alertEmail =
+    (settings?.securityAlertEmail || "").trim() ||
+    (process.env.SECURITY_ALERT_EMAIL || "").trim() ||
+    (settings?.platformPhone || "").trim() ||
+    (process.env.PLATFORM_PHONE || "").trim();
   if (alertEmail && alertEmail.includes("@")) {
     await sendNotificationEmail({
       email: alertEmail,

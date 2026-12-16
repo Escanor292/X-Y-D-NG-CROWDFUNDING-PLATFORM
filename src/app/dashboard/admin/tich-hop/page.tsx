@@ -15,6 +15,7 @@ const EMPTY: IntegrationSettings = {
   resendApiKey: "",
   resendFromEmail: "",
   emailFrom: "",
+  securityAlertEmail: "",
   escrowBankName: "Vietcombank",
   escrowBankBin: "970436",
   escrowAccountNumber: "",
@@ -136,6 +137,7 @@ export default function AdminIntegrationPage() {
           <Field label="Resend API key"><SecretKeyInput value={settings.resendApiKey} onChange={(e) => set({ resendApiKey: e.target.value })} className="h-11" /></Field>
           <Field label="Resend from email"><Input value={settings.resendFromEmail} onChange={(e) => set({ resendFromEmail: e.target.value })} className="h-11" placeholder="onboarding@resend.dev" /></Field>
           <Field label="Email from (fallback)"><Input value={settings.emailFrom} onChange={(e) => set({ emailFrom: e.target.value })} className="h-11" /></Field>
+          <Field label="Email nhận cảnh báo bảo mật (Security / DPO)"><Input type="email" value={settings.securityAlertEmail} onChange={(e) => set({ securityAlertEmail: e.target.value })} className="h-11" placeholder="security@fund.fitlhu.com" /></Field>
         </Section>
 
         <Section title="Tài khoản escrow (nhận tiền người back)">
