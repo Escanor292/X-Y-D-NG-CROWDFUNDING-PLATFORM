@@ -8,7 +8,11 @@
 import { cacheGet, cacheSet } from "@/lib/redis-cache";
 import { getGhnRuntimeConfig } from "./ghn-settings";
 
-const GHN_BASE = "https://dev-online-gateway.ghn.vn/shiip/public-api";
+/** Mặc định chạy production. Đổi bằng env GHN_API_BASE_URL (vd. dev-online-gateway.ghn.vn) khi cần staging. */
+export const GHN_API_BASE = (
+  process.env.GHN_API_BASE_URL || "https://online-gateway.ghn.vn/shiip/public-api"
+).replace(/\/$/, "");
+const GHN_BASE = GHN_API_BASE;
 const MASTER_TTL_SECONDS = 60 * 60 * 12;
 const REQUEST_TIMEOUT_MS = 12_000;
 

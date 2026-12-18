@@ -5,8 +5,9 @@
  */
 
 import { getGhnRuntimeConfig } from "@/lib/shipping/ghn-settings";
+import { GHN_API_BASE } from "@/lib/shipping/ghn-api";
 
-const GHN_FEE_URL = "https://dev-online-gateway.ghn.vn/shiip/public-api/v2/shipping-order/fee";
+const GHN_FEE_URL = `${GHN_API_BASE}/v2/shipping-order/fee`;
 
 export interface CalculateGhnShippingFeeParams {
   fromDistrictId?: number;
