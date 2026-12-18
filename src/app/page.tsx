@@ -83,6 +83,7 @@ export default async function Home() {
 
   return (
     <main className="min-h-screen bg-background">
+      <div className="text-center text-4xl py-2">😊 Deploy test - smiley face marker</div>
       <HeroSection
         visual={{
           mode: brand.heroMode,
