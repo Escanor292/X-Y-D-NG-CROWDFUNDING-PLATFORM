@@ -1,3 +1,4 @@
+import nodemailer from "nodemailer";
 import { readIntegrationSettings } from "@/lib/integration-settings";
 import { getConfiguredBrandName } from "@/lib/brand-config";
 
@@ -13,6 +14,31 @@ export async function sendTransactionalEmail({
   html: string;
 }) {
   const settings = await readIntegrationSettings();
+
+  // Gmail SMTP (tạm thời, dùng khi chưa verify domain Resend)
+  const gmailUser = settings.gmailSmtpUser;
+  const gmailPass = settings.gmailSmtpAppPassword;
+  if (gmailUser && gmailPass) {
+    try {
+      const transporter = nodemailer.createTransport({
+        service: "gmail",
+        auth: { user: gmailUser, pass: gmailPass },
+      });
+      await transporter.sendMail({
+        from: gmailUser,
+        to: email,
+        subject,
+        text,
+        html,
+      });
+      return { delivered: true as const };
+    } catch (error) {
+      console.warn("[MAIL] Gmail SMTP send failed", error);
+      return { delivered: false as const, reason: "gmail-smtp-failed" as const };
+    }
+  }
+
+  // Resend (ưu tiên khi domain đã verify)
   const apiKey = settings.resendApiKey;
   const from = settings.resendFromEmail || settings.emailFrom;
 

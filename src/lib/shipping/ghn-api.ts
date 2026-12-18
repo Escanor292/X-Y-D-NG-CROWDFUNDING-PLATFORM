@@ -8,7 +8,7 @@
 import { cacheGet, cacheSet } from "@/lib/redis-cache";
 import { getGhnRuntimeConfig } from "./ghn-settings";
 
-const GHN_BASE = "https://online-gateway.ghn.vn/shiip/public-api";
+const GHN_BASE = "https://dev-online-gateway.ghn.vn/shiip/public-api";
 const MASTER_TTL_SECONDS = 60 * 60 * 12;
 const REQUEST_TIMEOUT_MS = 12_000;
 
@@ -167,6 +167,7 @@ export async function createGhnOrder(input: CreateGhnOrderInput): Promise<Create
 
   const serviceType = input.serviceType || settings.serviceType;
   const codAmount = Math.max(0, Math.round(Number(input.codAmount) || 0));
+  const weight = Math.max(1, Math.min(50_000, Number(input.weightGrams) || settings.defaultWeightGrams));
   const body = {
     // 1 = người gửi trả phí vận chuyển (phí đã thu ở bước thanh toán), 2 = người nhận trả.
     payment_type_id: 1,
@@ -182,10 +183,21 @@ export async function createGhnOrder(input: CreateGhnOrderInput): Promise<Create
     to_address: input.toAddress.slice(0, 240),
     to_ward_code: input.toWardCode,
     to_district_id: input.toDistrictId,
-    weight: Math.max(1, Math.min(50_000, Number(input.weightGrams) || settings.defaultWeightGrams)),
+    weight,
     length: 20,
     width: 15,
     height: 10,
+    content: "Quà tặng",
+    items: [
+      {
+        name: "Quà tặng",
+        quantity: 1,
+        weight,
+        length: 20,
+        width: 15,
+        height: 10,
+      },
+    ],
     service_type_id: serviceType === "EXPRESS" ? 1 : 2,
     ...(codAmount > 0 ? { cod_amount: codAmount } : {}),
   };
@@ -251,6 +263,37 @@ export const GHN_STATUS_LABELS: Record<string, string> = {
   damage: "Hàng hư hỏng",
   lost: "Thất lạc",
 };
+
+// ── Huỷ đơn (để tránh phí) ───────────────────────────────────────────────
+
+export async function cancelGhnOrder(orderCode: string): Promise<{ success: boolean; message: string }> {
+  const runtime = await getGhnRuntimeConfig();
+  if (!runtime.token) {
+    throw new GhnApiError("Chưa có token GHN. Nhập token ở Admin → Vận chuyển.", 400);
+  }
+  if (!runtime.shopId) {
+    throw new GhnApiError("Chưa có ShopId GHN. Điền ShopId rồi lưu trước.", 400);
+  }
+
+  // GHN v2 nhận danh sách mã đơn trong `order_codes` (không phải `order_code`).
+  const data = await ghnFetch<{ success?: boolean; message?: string } | unknown>(
+    "/v2/switch-status/cancel",
+    {
+      method: "POST",
+      token: runtime.token,
+      shopId: runtime.shopId,
+      body: { order_codes: [orderCode] },
+    },
+  );
+  const payload = (data && typeof data === "object" && !Array.isArray(data)
+    ? data
+    : {}) as { success?: boolean; message?: string };
+
+  return {
+    success: payload.success !== false,
+    message: String(payload.message || "Đã gửi yêu cầu huỷ đơn."),
+  };
+}
 
 export function ghnStatusLabel(status: string): string {
   return GHN_STATUS_LABELS[status] || status;

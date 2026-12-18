@@ -4,6 +4,7 @@ import { decryptField, encryptField } from "@/lib/compliance/field-crypto";
 const SECRET_KEYS = [
   "cloudinaryApiSecret",
   "resendApiKey",
+  "gmailSmtpAppPassword",
   "shopeeWebhookSecret",
   "cronSecret",
   "assistantTelemetryReadKey",
@@ -47,6 +48,9 @@ export type IntegrationSettings = {
   resendFromEmail: string;
   emailFrom: string;
   securityAlertEmail: string;
+  // Email (Gmail SMTP - tạm thời)
+  gmailSmtpUser: string;
+  gmailSmtpAppPassword: string;
   // Escrow bank account
   escrowBankName: string;
   escrowBankBin: string;
@@ -94,6 +98,8 @@ const DEFAULTS: IntegrationSettings = {
   resendFromEmail: "",
   emailFrom: "",
   securityAlertEmail: "",
+  gmailSmtpUser: "",
+  gmailSmtpAppPassword: "",
   escrowBankName: "Vietcombank",
   escrowBankBin: "970436",
   escrowAccountNumber: "0123456789",
@@ -135,6 +141,8 @@ function envFallback(): Partial<IntegrationSettings> {
     resendFromEmail: (process.env.RESEND_FROM_EMAIL || "").trim(),
     emailFrom: (process.env.EMAIL_FROM || "").trim(),
     securityAlertEmail: (process.env.SECURITY_ALERT_EMAIL || "").trim(),
+    gmailSmtpUser: (process.env.GMAIL_SMTP_USER || "").trim(),
+    gmailSmtpAppPassword: (process.env.GMAIL_SMTP_APP_PASSWORD || "").trim(),
     escrowBankName: (process.env.ESCROW_BANK_NAME || "").trim(),
     escrowBankBin: (process.env.ESCROW_BANK_BIN || "").trim(),
     escrowAccountNumber: (process.env.ESCROW_ACCOUNT_NUMBER || "").trim(),
@@ -192,6 +200,8 @@ export function normalizeIntegrationSettings(input: Partial<IntegrationSettings>
     resendFromEmail: str(raw.resendFromEmail, env.resendFromEmail || DEFAULTS.resendFromEmail, 240),
     emailFrom: str(raw.emailFrom, env.emailFrom || DEFAULTS.emailFrom, 240),
     securityAlertEmail: str(raw.securityAlertEmail, env.securityAlertEmail || DEFAULTS.securityAlertEmail, 240),
+    gmailSmtpUser: str(raw.gmailSmtpUser, env.gmailSmtpUser || DEFAULTS.gmailSmtpUser, 240),
+    gmailSmtpAppPassword: str(raw.gmailSmtpAppPassword, env.gmailSmtpAppPassword || DEFAULTS.gmailSmtpAppPassword, 240),
     escrowBankName: str(raw.escrowBankName, env.escrowBankName || DEFAULTS.escrowBankName, 120),
     escrowBankBin: str(raw.escrowBankBin, env.escrowBankBin || DEFAULTS.escrowBankBin, 20),
     escrowAccountNumber: str(raw.escrowAccountNumber, env.escrowAccountNumber || DEFAULTS.escrowAccountNumber, 40),

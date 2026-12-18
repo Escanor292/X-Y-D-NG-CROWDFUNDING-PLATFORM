@@ -16,6 +16,8 @@ const EMPTY: IntegrationSettings = {
   resendFromEmail: "",
   emailFrom: "",
   securityAlertEmail: "",
+  gmailSmtpUser: "",
+  gmailSmtpAppPassword: "",
   escrowBankName: "Vietcombank",
   escrowBankBin: "970436",
   escrowAccountNumber: "",
@@ -138,6 +140,12 @@ export default function AdminIntegrationPage() {
           <Field label="Resend from email"><Input value={settings.resendFromEmail} onChange={(e) => set({ resendFromEmail: e.target.value })} className="h-11" placeholder="onboarding@resend.dev" /></Field>
           <Field label="Email from (fallback)"><Input value={settings.emailFrom} onChange={(e) => set({ emailFrom: e.target.value })} className="h-11" /></Field>
           <Field label="Email nhận cảnh báo bảo mật (Security / DPO)"><Input type="email" value={settings.securityAlertEmail} onChange={(e) => set({ securityAlertEmail: e.target.value })} className="h-11" placeholder="security@fund.fitlhu.com" /></Field>
+        </Section>
+
+        <Section title="Email (Gmail SMTP - tạm thời)">
+          <p className="text-xs text-gray-500">Dùng khi chưa verify domain Resend. Cần bật xác minh 2 bước trong Google Account và tạo App Password 16 ký tự.</p>
+          <Field label="Gmail SMTP user"><Input value={settings.gmailSmtpUser} onChange={(e) => set({ gmailSmtpUser: e.target.value })} className="h-11" placeholder="tutefund@gmail.com" /></Field>
+          <Field label="Gmail SMTP app password"><SecretKeyInput value={settings.gmailSmtpAppPassword} onChange={(e) => set({ gmailSmtpAppPassword: e.target.value })} className="h-11" /></Field>
         </Section>
 
         <Section title="Tài khoản escrow (nhận tiền người back)">

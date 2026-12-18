@@ -5,7 +5,7 @@ import { prisma } from "@/lib/prisma";
 import { isAdminActor } from "@/lib/payment/simulate-checkout";
 import { createBackerInvoice } from "@/lib/invoice-generator";
 import { onPledgeSuccess } from "@/lib/tax/on-pledge-success";
-import { GhnApiError, createGhnOrder, getGhnOrderDetail, mapGhnStatus } from "@/lib/shipping/ghn-api";
+import { GhnApiError, cancelGhnOrder, createGhnOrder, getGhnOrderDetail, mapGhnStatus } from "@/lib/shipping/ghn-api";
 
 const GHN_PROVIDER = "Giao Hàng Nhanh (GHN)";
 
@@ -88,6 +88,45 @@ export async function POST(request: Request, context: { params: Promise<{ pledge
       totalFee: created.totalFee,
       expectedDeliveryTime: created.expectedDeliveryTime,
       message: `Đã tạo vận đơn GHN ${created.orderCode}.`,
+    });
+  } catch (error) {
+    return fail(error);
+  }
+}
+
+/** Huỷ vận đơn GHN để không bị tính phí. Chỉ admin được phép. */
+export async function DELETE(_request: Request, context: { params: Promise<{ pledgeId: string }> }) {
+  const session = await auth();
+  if (!session?.user || !isAdminActor(session.user)) {
+    return NextResponse.json({ error: "Only admins can cancel a GHN shipment" }, { status: 403 });
+  }
+
+  const { pledgeId } = await context.params;
+  const pledge = await prisma.pledges.findUnique({ where: { id: pledgeId } });
+  if (!pledge) return NextResponse.json({ error: "Order not found" }, { status: 404 });
+
+  const orderCode = (pledge.trackingNumber || "").trim();
+  if (!orderCode) {
+    return NextResponse.json({ error: "Đơn chưa có mã vận đơn GHN để huỷ." }, { status: 400 });
+  }
+  if (pledge.fulfillmentStatus === "DELIVERED") {
+    return NextResponse.json({ error: "Đơn đã giao không huỷ được." }, { status: 400 });
+  }
+
+  try {
+    const result = await cancelGhnOrder(orderCode);
+    await prisma.pledges.update({
+      where: { id: pledge.id },
+      data: {
+        trackingNumber: null,
+        shippingProvider: null,
+        handedToCarrierAt: null,
+        updatedAt: new Date(),
+      },
+    });
+    return NextResponse.json({
+      success: true,
+      message: result.message || `Đã huỷ vận đơn GHN ${orderCode}.`,
     });
   } catch (error) {
     return fail(error);

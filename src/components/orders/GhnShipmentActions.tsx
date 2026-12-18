@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { ExternalLink, Loader2, PackageCheck, RefreshCw, Truck } from "lucide-react";
+import { ExternalLink, Loader2, PackageCheck, RefreshCw, Truck, XCircle } from "lucide-react";
 
 type Province = { id: number; name: string };
 type District = { id: number; name: string; provinceId: number };
@@ -49,6 +49,7 @@ export default function GhnShipmentActions({
   const [loadingOptions, setLoadingOptions] = useState(false);
   const [creating, setCreating] = useState(false);
   const [syncing, setSyncing] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
   const [logs, setLogs] = useState<LogEntry[]>([]);
   const [carrierStatus, setCarrierStatus] = useState("");
 
@@ -144,6 +145,24 @@ export default function GhnShipmentActions({
     }
   };
 
+  const cancelShipment = async () => {
+    if (!window.confirm(`Huỷ vận đơn GHN ${trackingNumber}? Huỷ để tránh bị tính phí.`)) return;
+    setCancelling(true);
+    try {
+      const res = await fetch(`/api/orders/${pledgeId}/ghn`, { method: "DELETE" });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Không huỷ được vận đơn GHN");
+      toast.success(data.message || "Đã huỷ vận đơn GHN");
+      setLogs([]);
+      setCarrierStatus("");
+      router.refresh();
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Không huỷ được vận đơn GHN");
+    } finally {
+      setCancelling(false);
+    }
+  };
+
   if (trackingNumber && !isGhnTracking) return null;
 
   return (
@@ -172,15 +191,26 @@ export default function GhnShipmentActions({
               <span className="font-mono font-bold text-slate-900">{trackingNumber}</span>
               {carrierStatus ? <span className="ml-2 text-xs font-semibold text-emerald-700">{carrierStatus}</span> : null}
             </div>
-            <button
-              type="button"
-              onClick={syncShipment}
-              disabled={syncing}
-              className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-800 disabled:opacity-60"
-            >
-              {syncing ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <RefreshCw className="h-3.5 w-3.5" />}
-              Đồng bộ trạng thái GHN
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={syncShipment}
+                disabled={syncing}
+                className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-800 disabled:opacity-60"
+              >
+                {syncing ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <RefreshCw className="h-3.5 w-3.5" />}
+                Đồng bộ trạng thái GHN
+              </button>
+              <button
+                type="button"
+                onClick={cancelShipment}
+                disabled={cancelling}
+                className="inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-white px-4 py-2 text-xs font-bold text-rose-700 hover:bg-rose-50 disabled:opacity-60"
+              >
+                {cancelling ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <XCircle className="h-3.5 w-3.5" />}
+                Huỷ vận đơn GHN
+              </button>
+            </div>
           </div>
 
           {logs.length > 0 ? (
